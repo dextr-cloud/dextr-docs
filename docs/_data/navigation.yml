@@ -114,5 +114,7 @@ docs:
         url: /update-lambda/
       - title: "Turning Off Exclusive Control of Audio Devices"
         url: /Turning-Off-Exclusive-Control-of-Audio-Devices/
+      - title: "Endpoint Test Troubleshooting"
+        url: /endpoint-test-troubleshooting/
       - title: "ConnectPath Log Generation"
         url: /ConnectPath-Log-Generation/

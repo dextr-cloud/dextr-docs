@@ -52,6 +52,9 @@ For Issues with Recordings not showing up, Verify that:
 For Issues with SAML Integration, Verify that:
 - SamlLoginUrl field has the Single Sign On login URL
 
+For Issues with the Amazon Connect Endpoint Test Utility:
+- See [Endpoint Test Troubleshooting](/endpoint-test-troubleshooting/) for what each failed check means and how to fix it
+
 ***Data Collection Guidance***
 
 When reporting issues with ConnectPath, it's helpful to collect and provide the following details so that we may be more responsive in addressing your concerns:
