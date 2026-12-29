@@ -1,270 +1,289 @@
 {
-	"info": {
-		"_postman_id": "921bda19-6310-47e5-b9cb-2d0325bea5df",
-		"name": "ContactsDirectory",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "19216645"
-	},
-	"item": [
-		{
-			"name": "CreateDirectory",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "x",
-							"type": "string"
-						}
-					]
-				},
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "        {\n            \"CellPhone\": \"+1234567890\",\n            \"HomePhone\": \"+1234567890\",\n            \"Email\": \"x@x.x\",\n            \"IsGlobal\": false,\n            \"WorkPhone\": \"+1234567890\",\n            \"Name\": \"Sample\"\n        }",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "https://external.us-east-1.api.dextr.cloud/flex/api/directory",
-					"protocol": "https",
-					"host": [
-						"us-east-1",
-						"api",
-						"dextr",
-						"cloud"
-					],
-					"path": [
-						"flex",
-						"api",
-						"directory"
-					],
-					"query": [
-						{
-							"key": "InstanceId",
-							"value": "x",
-							"disabled": true
-						},
-						{
-							"key": "Name",
-							"value": "Sample",
-							"disabled": true
-						},
-						{
-							"key": "Email",
-							"value": "x@x.x",
-							"disabled": true
-						},
-						{
-							"key": "HomePhone",
-							"value": "+1234567890",
-							"disabled": true
-						},
-						{
-							"key": "WorkPhone",
-							"value": "+1234567890",
-							"disabled": true
-						},
-						{
-							"key": "CellPhone",
-							"value": "+1234567890",
-							"disabled": true
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "DeleteDriectory",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "x",
-							"type": "string"
-						}
-					]
-				},
-				"method": "DELETE",
-				"header": [],
-				"url": {
-					"raw": "https://external.us-east-1.api.dextr.cloud/flex/api/directory/x",
-					"protocol": "https",
-					"host": [
-						"us-east-1",
-						"api",
-						"dextr",
-						"cloud"
-					],
-					"path": [
-						"flex",
-						"api",
-						"directory",
-						"x"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "GetDirectory",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "x",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://external.us-east-1.api.dextr.cloud/flex/api/directory/",
-					"protocol": "https",
-					"host": [
-						"us-east-1",
-						"api",
-						"dextr",
-						"cloud"
-					],
-					"path": [
-						"flex",
-						"api",
-						"directory",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "ListDirectory",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "x",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://external.us-east-1.api.dextr.cloud/flex/api/directory/x",
-					"protocol": "https",
-					"host": [
-						"us-east-1",
-						"api",
-						"dextr",
-						"cloud"
-					],
-					"path": [
-						"flex",
-						"api",
-						"directory",
-						"x"
-					],
-					"query": [
-						{
-							"key": "WorkPhone",
-							"value": "+1234567890",
-							"disabled": true
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "BatchDirectory",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "x",
-							"type": "string"
-						}
-					]
-				},
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "[\n  {\n  \"Name\": \"Sample\",  \n     \"Email\": \"x@x.x\",  \n     \"HomePhone\": \"+1234567890\",  \n     \"WorkPhone\": \"+1234567890\",  \n     \"CellPhone\": \"+1234567890\"  \n}  \n]",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "https://external.us-east-1.api.dextr.cloud/flex/api/directory/batch",
-					"protocol": "https",
-					"host": [
-						"us-east-1",
-						"api",
-						"dextr",
-						"cloud"
-					],
-					"path": [
-						"flex",
-						"api",
-						"directory",
-						"batch"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "batch status",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "x",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://external.us-east-1.api.dextr.cloud/flex/api/batch/",
-					"protocol": "https",
-					"host": [
-						"us-east-1",
-						"api",
-						"dextr",
-						"cloud"
-					],
-					"path": [
-						"flex",
-						"api",
-						"batch",
-						""
-					]
-				}
-			},
-			"response": []
-		}
-	]
+  "info": {
+    "name": "ConnectPath Directory API",
+    "description": "Before you start, set the region and token variables of this collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{token}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "region",
+      "value": "us-east-1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "entryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "batchId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "List entries",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://external.{{region}}.api.dextr.cloud/flex/api/directory",
+          "protocol": "https",
+          "host": [
+            "external",
+            "{{region}}",
+            "api",
+            "dextr",
+            "cloud"
+          ],
+          "path": [
+            "flex",
+            "api",
+            "directory"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get an entry",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://external.{{region}}.api.dextr.cloud/flex/api/directory/{{entryId}}",
+          "protocol": "https",
+          "host": [
+            "external",
+            "{{region}}",
+            "api",
+            "dextr",
+            "cloud"
+          ],
+          "path": [
+            "flex",
+            "api",
+            "directory",
+            "{{entryId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create an entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Name\": \"Reception\",\n  \"WorkPhone\": \"+15555550100\",\n  \"Email\": \"reception@example.com\",\n  \"IsGlobal\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://external.{{region}}.api.dextr.cloud/flex/api/directory",
+          "protocol": "https",
+          "host": [
+            "external",
+            "{{region}}",
+            "api",
+            "dextr",
+            "cloud"
+          ],
+          "path": [
+            "flex",
+            "api",
+            "directory"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update an entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Id\": \"{{entryId}}\",\n  \"Name\": \"Front desk\",\n  \"WorkPhone\": \"+15555550100\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://external.{{region}}.api.dextr.cloud/flex/api/directory",
+          "protocol": "https",
+          "host": [
+            "external",
+            "{{region}}",
+            "api",
+            "dextr",
+            "cloud"
+          ],
+          "path": [
+            "flex",
+            "api",
+            "directory"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete an entry",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://external.{{region}}.api.dextr.cloud/flex/api/directory/{{entryId}}",
+          "protocol": "https",
+          "host": [
+            "external",
+            "{{region}}",
+            "api",
+            "dextr",
+            "cloud"
+          ],
+          "path": [
+            "flex",
+            "api",
+            "directory",
+            "{{entryId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create several entries",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"Name\": \"Reception\",\n    \"WorkPhone\": \"+15555550100\",\n    \"Email\": \"reception@example.com\",\n    \"IsGlobal\": true\n  }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://external.{{region}}.api.dextr.cloud/flex/api/directory/batch",
+          "protocol": "https",
+          "host": [
+            "external",
+            "{{region}}",
+            "api",
+            "dextr",
+            "cloud"
+          ],
+          "path": [
+            "flex",
+            "api",
+            "directory",
+            "batch"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List batches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://external.{{region}}.api.dextr.cloud/flex/api/batch",
+          "protocol": "https",
+          "host": [
+            "external",
+            "{{region}}",
+            "api",
+            "dextr",
+            "cloud"
+          ],
+          "path": [
+            "flex",
+            "api",
+            "batch"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Check a batch",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://external.{{region}}.api.dextr.cloud/flex/api/batch/{{batchId}}",
+          "protocol": "https",
+          "host": [
+            "external",
+            "{{region}}",
+            "api",
+            "dextr",
+            "cloud"
+          ],
+          "path": [
+            "flex",
+            "api",
+            "batch",
+            "{{batchId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
 }

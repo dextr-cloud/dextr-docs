@@ -1,329 +1,550 @@
 {
-  "swagger" : "2.0",
-  "info" : {
-    "version" : "2022-11-21T09:31:41Z",
-    "title" : "directory-api"
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ConnectPath Directory API",
+    "version": "1.1.0",
+    "description": "Create, find, update and delete entries in the ConnectPath directory. A token acts as the user who created it."
   },
-  "host" : "external.us-east-1.api.dextr.cloud",
-  "basePath" : "/flex",
-  "schemes" : [ "https" ],
-  "paths" : {
-    "/api/batch/{batchId}" : {
-      "get" : {
-        "parameters" : [ {
-          "name" : "batchId",
-          "in" : "path",
-          "required" : true,
-          "type" : "string"
-        } ],
-        "responses" : {
-            "200": {
-            "description" : "Item Object"
-            },
-            "404" : {
-            "description": "Batch not found"
-          },
-          "401" : {
-            "description": "Unauthorized"
-          },
-            "500" : {
-            "description": "Something went wrong"
-          }
-         },
-        "security" : [ {
-          "publicAPIAuthorizer" : [ ]
-        } ]
-      },
-      "options" : {
-        "consumes" : [ "application/json" ],
-        "produces" : [ "application/json" ],
-        "parameters" : [ {
-          "name" : "batchId",
-          "in" : "path",
-          "required" : true,
-          "type" : "string"
-        } ],
-        "responses" : {
-          "200" : {
-            "description" : "OK",
-            "headers" : {
-              "Access-Control-Allow-Origin" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Methods" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Headers" : {
-                "type" : "string"
-              }
-            }
-          },
-          "404" : {
-            "description": "Batch not found"
-          },
-           "500" : {
-            "description": "Something went wrong"
-          }
-
+  "externalDocs": {
+    "description": "ConnectPath API documentation",
+    "url": "https://docs.connectpath.cx/api/"
+  },
+  "servers": [
+    {
+      "url": "https://external.{region}.api.dextr.cloud/flex",
+      "variables": {
+        "region": {
+          "default": "us-east-1",
+          "description": "The AWS Region of your ConnectPath instance. See Regional API Endpoint in ConnectPath."
         }
       }
+    }
+  ],
+  "security": [
+    {
+      "token": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Directory"
     },
-    "/api/directory" : {
-      "get" : {
-        "responses" : {
-           "200": {
-            "description" : "Items List"
-            },
-            "500" : {
-            "description": "Something went wrong"
+    {
+      "name": "Batches",
+      "description": "Check the progress of batch requests."
+    }
+  ],
+  "paths": {
+    "/api/directory": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "operationId": "listEntries",
+        "summary": "List entries",
+        "description": "Returns global entries and the entries that belong to the user who created the token.",
+        "parameters": [
+          {
+            "name": "Name",
+            "in": "query",
+            "required": false,
+            "description": "Return only entries with exactly this name.",
+            "schema": {
+              "type": "string"
+            }
           },
-          "401" : {
-            "description": "Unauthorized"
+          {
+            "name": "WorkPhone",
+            "in": "query",
+            "required": false,
+            "description": "Return only entries with exactly this number. Encode the plus sign as %2B.",
+            "schema": {
+              "type": "string"
+            }
           }
-         },
-        "security" : [ {
-          "publicAPIAuthorizer" : [ ]
-        } ]
-      },
-      "post" : {
-        "parameters" : [ {
-            "in": "body",
-            "name": "directory",
-            "description": "the directory to create",
-            "schema":
-              {
-                "type": "object",
-                "required": ["Name, Workphone"],
-                "properties":
-                 {
-                   "Name":
-                      {"type": "string" },
-                    "Email":
-                      {"type": "string" },
-                    "WorkPhone":
-                      {"type": "string"},
-                    "HomePhone":
-                      {"type": "string"},
-                    "CellPhone":
-                      {"type": "string"},
-                    "IsGlobal":
-                      {"type": "boolean"}
-
-                 }
-         }
-        }],
-        "responses" : {
+        ],
+        "responses": {
           "200": {
-            "description" : "Entry Created"
-            },
-            "401" : {
-            "description": "Unauthorized"
-          },
-            "500" : {
-            "description": "Something went wrong"
-          },
-          "400" : {
-            "description": "Invalid request"
-          }
-         },
-        "security" : [ {
-          "publicAPIAuthorizer" : [ ]
-        } ]
-      },
-      "options" : {
-        "consumes" : [ "application/json" ],
-        "produces" : [ "application/json" ],
-        "responses" : {
-          "200" : {
-            "description" : "200 response",
-            "headers" : {
-              "Access-Control-Allow-Origin" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Methods" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Headers" : {
-                "type" : "string"
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/batch" : {
-      "get" : {
-        "responses" : {
-           "200": {
-            "description" : "Items List"
-            },
-            "500" : {
-            "description": "Something went wrong"
-          },
-          "401" : {
-            "description": "Unauthorized"
-          }
-         },
-        "security" : [ {
-          "publicAPIAuthorizer" : [ ]
-        } ]
-      },
-      "options" : {
-        "consumes" : [ "application/json" ],
-        "produces" : [ "application/json" ],
-        "responses" : {
-          "200" : {
-            "description" : "200 response",
-            "headers" : {
-              "Access-Control-Allow-Origin" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Methods" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Headers" : {
-                "type" : "string"
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/directory/batch" : {
-      "post" : {
-        "parameters" :  [{
-            "in": "body",
-            "name": "directory",
-            "description": "the directory to create",
-            "schema":
-              {
-                "type": "array",
-                "required": ["Name, Workphone"],
-                "items": {
-                "properties":
-                  {
-                    "Name":
-                        {"type": "string" },
-                      "Email":
-                        {"type": "string" },
-                      "Workphone":
-                        {"type": "string"},
-                      "Homehone":
-                        {"type": "string"},
-                      "CellPhone":
-                        {"type": "string"},
-                      "IsGlobal":
-                        {"type": "boolean"}
-
+            "description": "The entries.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Count": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Entry"
+                      }
                     }
                   }
-         }
-        }],
-        "responses" : {
-          "200": {
-            "description" : "Batch Object"
-            },
-            "500" : {
-            "description": "Something went wrong"
+                },
+                "example": {
+                  "Count": 1,
+                  "Items": [
+                    {
+                      "Name": "Reception",
+                      "WorkPhone": "+15555550100",
+                      "Email": "reception@example.com",
+                      "IsGlobal": true,
+                      "Id": "55555555-6666-7777-8888-999999999999",
+                      "InstanceId": "44444444-5555-6666-7777-888888888888",
+                      "UserId": "11111111-2222-3333-4444-555555555555"
+                    }
+                  ]
+                }
+              }
+            }
           },
-          "401" : {
-            "description": "Unauthorized"
+          "401": {
+            "description": "The token is missing, not valid, expired or deleted."
+          },
+          "500": {
+            "description": "The request failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Something went wrong"
+                }
+              }
+            }
           }
-         },
-        "security" : [ {
-          "publicAPIAuthorizer" : [ ]
-        } ]
+        }
       },
-      "options" : {
-        "consumes" : [ "application/json" ],
-        "produces" : [ "application/json" ],
-        "responses" : {
-          "200" : {
-            "description" : "200 response",
-            "headers" : {
-              "Access-Control-Allow-Origin" : {
-                "type" : "string"
+      "post": {
+        "tags": [
+          "Directory"
+        ],
+        "operationId": "createOrUpdateEntry",
+        "summary": "Create or update an entry",
+        "description": "Without Id, this creates an entry. With Id, it updates one. You can update only entries that belong to the user who created the token.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/NewEntry"
+                  },
+                  {
+                    "$ref": "#/components/schemas/EntryUpdate"
+                  }
+                ]
               },
-              "Access-Control-Allow-Methods" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Headers" : {
-                "type" : "string"
+              "examples": {
+                "create": {
+                  "summary": "Create an entry",
+                  "value": {
+                    "Name": "Reception",
+                    "WorkPhone": "+15555550100",
+                    "Email": "reception@example.com",
+                    "IsGlobal": true
+                  }
+                },
+                "update": {
+                  "summary": "Rename an entry",
+                  "value": {
+                    "Id": "55555555-6666-7777-8888-999999999999",
+                    "Name": "Front desk",
+                    "WorkPhone": "+15555550100"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The entry was created (Entry Created) or updated (Updated).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Entry Created"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is not valid, or the name or work phone is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequest"
+                },
+                "example": {
+                  "statusCode": 400,
+                  "message": "WorkPhone already exist"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, not valid, expired or deleted."
+          },
+          "500": {
+            "description": "The request failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Something went wrong"
+                }
               }
             }
           }
         }
       }
     },
-    "/api/directory/{id}" : {
-      "get" : {
-        "parameters" : [ {
-          "name" : "id",
-          "in" : "path",
-          "required" : true,
-          "type" : "string"
-        } ],
-        "responses" : {
+    "/api/directory/batch": {
+      "post": {
+        "tags": [
+          "Directory"
+        ],
+        "operationId": "createEntries",
+        "summary": "Create several entries",
+        "description": "Creates entries in the background. Set IsGlobal on every entry.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/NewEntry"
+                }
+              },
+              "examples": {
+                "create": {
+                  "summary": "Create two entries",
+                  "value": [
+                    {
+                      "Name": "Reception",
+                      "WorkPhone": "+15555550100",
+                      "Email": "reception@example.com",
+                      "IsGlobal": true
+                    },
+                    {
+                      "Name": "Billing",
+                      "WorkPhone": "+15555550101",
+                      "IsGlobal": true
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
           "200": {
-            "description" : "Item Object"
-            },
-            "404" : {
-            "description": "Item not found"
+            "description": "ConnectPath accepted the batch. It has not finished yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchAccepted"
+                },
+                "example": {
+                  "BatchStatus": "Pending",
+                  "BatchId": 1767225600000,
+                  "BatchType": "directory",
+                  "InstanceId": "44444444-5555-6666-7777-888888888888"
+                }
+              }
+            }
           },
-          "401" : {
-            "description": "Unauthorized"
+          "401": {
+            "description": "The token is missing, not valid, expired or deleted."
           },
-            "500" : {
-            "description": "Something went wrong"
+          "500": {
+            "description": "The body is not valid, or the request failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Something went wrong"
+                }
+              }
+            }
           }
-         },
-        "security" : [ {
-          "publicAPIAuthorizer" : [ ]
-        } ]
-      },
-      "delete" : {
-        "parameters" : [ {
-          "name" : "id",
-          "in" : "path",
-          "required" : true,
-          "type" : "string"
-        } ],
-        "responses" : {
-           "200": {
-            "description" : "Entry deleted"
+        }
+      }
+    },
+    "/api/directory/{id}": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "operationId": "getEntry",
+        "summary": "Get an entry",
+        "description": "Works only for entries that belong to the user who created the token.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The entry ID (Id).",
+            "schema": {
+              "type": "string"
             },
-            "404" : {
-            "description": "Item not found or has been already deleted"
-          },
-            "500" : {
-            "description": "Something went wrong"
+            "example": "55555555-6666-7777-8888-999999999999"
           }
-         },
-        "security" : [ {
-          "publicAPIAuthorizer" : [ ]
-        } ]
+        ],
+        "responses": {
+          "200": {
+            "description": "The entry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entry"
+                },
+                "example": {
+                  "Name": "Reception",
+                  "WorkPhone": "+15555550100",
+                  "Email": "reception@example.com",
+                  "IsGlobal": true,
+                  "Id": "55555555-6666-7777-8888-999999999999",
+                  "InstanceId": "44444444-5555-6666-7777-888888888888",
+                  "UserId": "11111111-2222-3333-4444-555555555555"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, not valid, expired or deleted."
+          },
+          "404": {
+            "description": "There is no entry with this ID for this user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Item not found"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The request failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Something went wrong"
+                }
+              }
+            }
+          }
+        }
       },
-      "options" : {
-        "consumes" : [ "application/json" ],
-        "produces" : [ "application/json" ],
-        "parameters" : [ {
-          "name" : "id",
-          "in" : "path",
-          "required" : true,
-          "type" : "string"
-        } ],
-        "responses" : {
-          "200" : {
-            "description" : "200 response",
-            "headers" : {
-              "Access-Control-Allow-Origin" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Methods" : {
-                "type" : "string"
-              },
-              "Access-Control-Allow-Headers" : {
-                "type" : "string"
+      "delete": {
+        "tags": [
+          "Directory"
+        ],
+        "operationId": "deleteEntry",
+        "summary": "Delete an entry",
+        "description": "Works only for entries that belong to the user who created the token.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The entry ID (Id).",
+            "schema": {
+              "type": "string"
+            },
+            "example": "55555555-6666-7777-8888-999999999999"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The entry was deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Entry deleted"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, not valid, expired or deleted."
+          },
+          "404": {
+            "description": "There is no entry with this ID for this user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Item not found or has been already deleted"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The request failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Something went wrong"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/batch": {
+      "get": {
+        "tags": [
+          "Batches"
+        ],
+        "operationId": "listBatches",
+        "summary": "List batches",
+        "description": "Lists user batches and directory batches.",
+        "responses": {
+          "200": {
+            "description": "The batches.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Batch"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "Items": [
+                    {
+                      "id": "1767225600000",
+                      "InstanceId": "44444444-5555-6666-7777-888888888888",
+                      "Status": "Completed",
+                      "Summary": {
+                        "successCount": 2,
+                        "failureCount": 0,
+                        "totalCount": 2
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, not valid, expired or deleted."
+          },
+          "500": {
+            "description": "The request failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Something went wrong"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/batch/{batchId}": {
+      "get": {
+        "tags": [
+          "Batches"
+        ],
+        "operationId": "getBatch",
+        "summary": "Check a batch",
+        "description": "Repeat until Status is Completed. Then check Summary and FailedResults.",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "description": "The BatchId from the batch request.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1767225600000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The batch.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                },
+                "example": {
+                  "id": "1767225600000",
+                  "InstanceId": "44444444-5555-6666-7777-888888888888",
+                  "Status": "Completed",
+                  "Summary": {
+                    "successCount": 2,
+                    "failureCount": 0,
+                    "totalCount": 2
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, not valid, expired or deleted."
+          },
+          "404": {
+            "description": "There is no batch with this ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Batch not found"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The request failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Something went wrong"
+                }
               }
             }
           }
@@ -331,12 +552,254 @@
       }
     }
   },
-  "securityDefinitions" : {
-    "publicAPIAuthorizer" : {
-      "type" : "apiKey",
-      "name" : "Authorization",
-      "in" : "header",
-      "x-amazon-apigateway-authtype" : "custom"
+  "components": {
+    "securitySchemes": {
+      "token": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Your ConnectPath API token. You can send it alone or after the word Bearer."
+      }
+    },
+    "schemas": {
+      "Message": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "InvalidRequest": {
+        "type": "object",
+        "description": "The request body did not pass validation, or a value is already in use.",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "errorType": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong with the body."
+                }
+              }
+            }
+          }
+        }
+      },
+      "BatchAccepted": {
+        "type": "object",
+        "properties": {
+          "BatchStatus": {
+            "type": "string",
+            "enum": [
+              "Pending"
+            ]
+          },
+          "BatchId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Use this to check the batch."
+          },
+          "BatchType": {
+            "type": "string",
+            "enum": [
+              "user",
+              "directory"
+            ]
+          },
+          "InstanceId": {
+            "type": "string",
+            "description": "Your Amazon Connect instance ID."
+          }
+        }
+      },
+      "Batch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The batch ID."
+          },
+          "InstanceId": {
+            "type": "string"
+          },
+          "Status": {
+            "type": "string",
+            "enum": [
+              "Processing",
+              "Completed"
+            ]
+          },
+          "Summary": {
+            "type": "object",
+            "properties": {
+              "successCount": {
+                "type": "integer"
+              },
+              "failureCount": {
+                "type": "integer"
+              },
+              "totalCount": {
+                "type": "integer"
+              }
+            }
+          },
+          "CreatedAt": {
+            "description": "A date and time, or milliseconds since 1 January 1970.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "UpdatedAt": {
+            "description": "A date and time, or milliseconds since 1 January 1970.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "FailedResults": {
+            "type": "array",
+            "description": "The entries that failed, with the reason.",
+            "items": {
+              "type": "object"
+            }
+          },
+          "CompletedResuts": {
+            "type": "array",
+            "description": "The entries that worked. The name is spelled this way in the response.",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "NewEntry": {
+        "type": "object",
+        "required": [
+          "Name",
+          "WorkPhone"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "Name": {
+            "type": "string",
+            "description": "Must be unique in your instance."
+          },
+          "WorkPhone": {
+            "type": "string",
+            "description": "A plus sign and 11 to 15 digits. Must be unique in your instance.",
+            "pattern": "^\\+\\d{11,15}$"
+          },
+          "CellPhone": {
+            "type": "string"
+          },
+          "HomePhone": {
+            "type": "string"
+          },
+          "Email": {
+            "type": "string",
+            "description": "If you send it, it must be a valid email address."
+          },
+          "IsGlobal": {
+            "type": "boolean",
+            "description": "true shows the entry to everyone. false shows it only to the user who created the token. The default is true for one entry. In a batch there is no default, so always send it."
+          }
+        }
+      },
+      "EntryUpdate": {
+        "type": "object",
+        "required": [
+          "Id",
+          "Name",
+          "WorkPhone"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "Id": {
+            "type": "string",
+            "description": "The entry ID."
+          },
+          "Name": {
+            "type": "string",
+            "description": "Must be unique in your instance."
+          },
+          "WorkPhone": {
+            "type": "string",
+            "description": "A plus sign and 11 to 15 digits. Must be unique in your instance.",
+            "pattern": "^\\+\\d{11,15}$"
+          },
+          "CellPhone": {
+            "type": "string"
+          },
+          "HomePhone": {
+            "type": "string"
+          },
+          "Email": {
+            "type": "string",
+            "description": "If you send it, it must be a valid email address."
+          },
+          "IsGlobal": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string",
+            "description": "Must be unique in your instance."
+          },
+          "WorkPhone": {
+            "type": "string",
+            "description": "A plus sign and 11 to 15 digits. Must be unique in your instance.",
+            "pattern": "^\\+\\d{11,15}$"
+          },
+          "CellPhone": {
+            "type": "string"
+          },
+          "HomePhone": {
+            "type": "string"
+          },
+          "Email": {
+            "type": "string",
+            "description": "If you send it, it must be a valid email address."
+          },
+          "IsGlobal": {
+            "type": "boolean"
+          },
+          "InstanceId": {
+            "type": "string"
+          },
+          "UserId": {
+            "type": "string",
+            "description": "The user who owns the entry."
+          }
+        }
+      }
     }
   }
 }

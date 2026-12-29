@@ -7,43 +7,49 @@ sidebar:
   nav: "docs"
 ---
 
-### Welcome to ConnectPath! 
+ConnectPath is an agent and supervisor desktop for Amazon Connect. Agents handle calls, chats, email, SMS and tasks in one browser tab. Supervisors watch queues, help agents and review past contacts in the same place.
 
-ConnectPath, formerly Dextr Flex is an Unified-communications-as-a-service (UCaaS) portal that enables a fully featured Agent, Supervisor and Real Time Metric display for Amazon Connect Contact Center, enabling popular features requested from the most demanding Call Center Managers.
+These docs explain how to set up and use ConnectPath. To learn about pricing or start a trial, see the [ConnectPath website](https://www.connectpath.cx).
 
-![Supercharge your Amazon Call Center](/assets/images/supercharge.png)
+## Where to start
 
- The Dashboard provides features that range from omni-channel solutions including Voice, SMS, and Email routing to monitoring and coaching, call disposition code, team status displays, team chat and voice calls, holiday schedules and “ad hoc” queue closings for team meetings with custom caller prompts. ConnectPath enables supervisors to monitor and coach team members during an active phone call.  Collaboration is achieved by enabling Agent to Agent chat or voice calls. 
+| If you are | Start here |
+|---|---|
+| Setting up ConnectPath for the first time | [Onboarding](/onboarding/) and [System Requirements](/system-requirements/) |
+| An agent | [Login](/login/), [Home](/home/), [Engage](/engage/) and [My Preferences](/my-preferences/) |
+| A supervisor | [Home](/home/), [Team Status](/teamStatus/), [Queue Management](/queue-management/) and [Silent Monitoring](/Enabling-Silent-Monitoring/) |
+| An administrator | [Settings](/settings/), [Permission Groups](/Permission-Groups/) and [Instance Details](/instance-details/) |
 
- - - - -
+## What you can do
 
-### Introduction
+**Handle contacts**
 
-ConnectPath is “permission based” which means that an user dashboard with the Agent security profile may not have all of the TABS and Options outlined in this Guide, so check with your ConnectPath Administrator as to which permissions your dashboard may have.  
+- [Phone](/engage-phone/): make calls, transfer and hold conferences.
+- [Chat](/engage-chat/), [Email](/engage-email/) and [SMS](/engage-sms/): reply to customers without leaving ConnectPath.
+- [Tasks](/tasks/): create, schedule and transfer work.
+- [Video](/Video-Channels/): meet customers on a video call.
+- [Contact panel](/contact-panel/): see contact details, Customer Profiles, Cases and guided flows next to the contact.
+- [Live Lens](/live-lens/): follow a call transcript and AI summary.
+- [Dispositions](/dispositions/), [Scripts](/Configuring-Scripts/) and [Smart Replies](/smart-replies/): record outcomes and answer faster.
 
-All users Dashboard will have the Home, Engage, Activity and Directory tabs, though these also populate with permission-based options. ConnectPath Administrators will have an expanded Setting tab that includes a Security tab for issuing permissions to users. 
+**Supervise**
 
-ConnectPath also can be shaped and moved around to suit your screen real estate requirements, since the dashboard is auto sized depending on the device you are using to view it (e.g. iPad, Smart Phone, computer screen).   
+- [Home](/home/): real-time and historical metrics for queues and agents.
+- [SwarmControl](/swarmcontrol/): AI agent and human voice contacts on one supervisor grid.
+- [Active Contacts Registry](/active-contacts-registry/): every ongoing contact in your instance.
+- [Announcements](/announcements/): send messages to the agents in chosen queues.
+- [Activity Search](/activity/) and [Historical Reports V2](/Historical-Reports-V2/): look back at past contacts.
 
-<figure>
-   <img src="{{ '/assets/images/dextr-features.gif' }}" alt="ConnectPath Features">
-</figure>
+**Reach out**
 
-- - - -
+- [Proactive Outbound Engagement](/proactive-outbound-engagement/): call lists of customers and connect answered calls to agents.
 
-### SwarmControl
+## What you see depends on your permissions
 
-SwarmControl puts your Amazon Connect Agentic CX Designer (ACXD) AI agents and your human voice contacts on one supervisor grid. Supervisors watch live transcripts and can whisper, nudge, override, intercept, or approve actions on AI conversations. See [SwarmControl](/swarmcontrol/) to get started, and [connect your ACXD agents](/swarmcontrol-acxd-setup/) to add supervision to agents you already run.
+ConnectPath shows only the pages you are allowed to use. **Customer Engagement** is always in the side navigation. Other pages, including **Home**, **Queues**, **Activity Search** and **Directory**, appear only if your permission group allows them.
 
+If a page or button in these docs is missing for you, ask your ConnectPath administrator. Administrators manage access in **Settings > Access Control > User Permissions**. See [Permission Groups](/Permission-Groups/).
 
-- - - -
+## Stay up to date
 
-### What is ConnectPath docs?
-
-ConnectPath docs is the ConnectPath documentation site. In this page, you'll be able to learn all the features present in ConnectPath and how to use them. You can also keep track of the Release Notes, so when an update is released and ConnectPath version is upgraded, you can check the [Release notes](/release-notes/) to stay tuned for the new features.
-
-For an in-depth explanation about ConnectPath features, click any of the items listed in the Menu on your left side. If you're just getting started and haven't finished the onboarding process, you can check the [Onboarding](/onboarding/) section. 
-
-### ConnectPath Main Site
-
-For more information about ConnectPath regarding pricing and a trial version, please visit [ConnectPath main site](https://www.connectpath.cx).
+The [Release Notes](/release-notes/) list what changed in each version. Your version number is next to **Settings** at the bottom of the side navigation.

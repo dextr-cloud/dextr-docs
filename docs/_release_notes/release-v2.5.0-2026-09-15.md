@@ -19,9 +19,9 @@ nav: "docs"
 
 ---
 
-### Legacy Historical Reporting and Legacy Agent Activity deprecation
+### Legacy Historical Reporting and Legacy Activity Search deprecation
 
-Legacy Historical Reporting and Legacy Agent Activity are being deprecated and will no longer be available as of the first release in Jan 2027.
+Legacy Historical Reporting and Legacy Activity Search are being deprecated and will no longer be available as of the first release in Jan 2027.
 
 ---
 

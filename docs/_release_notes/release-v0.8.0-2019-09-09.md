@@ -24,23 +24,17 @@ There are a number of updates in this version that we hope you like, and some of
 
 Simply right click a team member who is on a call and you will see two new options: Silent Monitor and Whisper Coach. 
 
-[![Silent Monitor](/assets/images/silent-monitor.jpg)](/assets/images/silent-monitor.jpg)
-
 ----
 
 ### Agent's current status is more prominent 
 
 We found sometimes agents did not know they were offline. There is a much clearer colored area in the header showing current status. 
 
-![Prominent Status](/assets/images/status-prominent.jpg)
-
 ----
 
 ### Show phone type in header 
 
 Easily see if configured for soft phone or desk phone.
-
-![Phone Type Header Icon](/assets/images/deskphone-softphone.jpg)
 
 ----
 
@@ -54,9 +48,7 @@ If enabled by admin, you're now able to write a disposition after a call.
 
 ### Team status drawer shows all users in a Connect instance 
 
-Now that there are favoriting and filtering methods, we can organize this list as necessary. You can do so by clicking the following button shown in the picture:
-
-[![All Users](/assets/images/all-users.jpg)](/assets/images/all-users.jpg)
+Now that there are favoriting and filtering methods, we can organize this list as necessary. You can do so by clicking the people icon at the top of the list.
 
 ----
 

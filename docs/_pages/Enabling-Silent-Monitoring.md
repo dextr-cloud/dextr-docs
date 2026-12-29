@@ -1,96 +1,85 @@
 ---
-title: "Enabling Native Amazon Connect Silent Monitoring and Barge-In"
+title: "Monitor and Barge In on Contacts"
 permalink: /Enabling-Silent-Monitoring/
 layout: single
 toc: true
 toc_sticky: true
-sidebar: 
+sidebar:
   nav: "docs"
 ---
 
-Enabling Native Amazon Connect Silent Monitoring and Barge-In
+Supervisors can listen to a live contact and join it when needed. There are two ways to do this:
 
-ConnectPath now supports Native Amazon Connect Silent Monitoring and
-Barge-In. Before the introduction of this feature, ConnectPath supported
-Custom Monitoring and Whisper, which was specific to ConnectPath. Native
-Amazon Connect Silent Monitoring and Barge-In might be preferable to the
-Custom Monitoring and Whisper capabilities implemented in ConnectPath as
-it utilizes the familiar Engage user interface to control the session
-and utilizes existing Amazon Connect infrastructure, which may be
-preferrable in certain customer configurations. ConnectPath will
-automatically detect the Instance Configuration and Amazon Connect User
-Permissions prior to displaying these options and regardless of which of
-the options is preferred, the User Permission for Silent Monitor must
-also be enabled.
+| | Amazon Connect monitoring | ConnectPath monitoring |
+| --- | --- | --- |
+| Menu options | **Silent Monitor**, or **Silent Monitor/Barge** | **Silent Monitor** and **Whisper Coach** |
+| Contacts | Voice and chat | Voice only |
+| Join the conversation | Yes, with **Barge** | No. **Whisper Coach** lets you talk to the agent. The customer cannot hear you. |
+| Turned on in | Amazon Connect | ConnectPath **Instance Details** |
 
-To get started, you will want to check that the User Permission has been
-set for the users you wish to be able to either approach (referred to as
-supervisors throughout this document):
+You can use both. If a supervisor has Amazon Connect monitoring permission, the **Silent Monitor** option uses Amazon Connect.
 
-![](./Enabling-Silent-Monitoring/media/image1.png)
+## Give supervisors permission
 
-Upon enabling this permission, supervisors will see the following when
-right-clicking on an agent, on a call, under the Team Status drawer.
-Note that two options are present, Silent Monitor and Whisper Coach,
-which indicates the permission was set correctly but either the Amazon
-Connect Instances does not have Monitor and Barge-In enabled or the
-supervisor is not in an Amazon Connect Security Profile that enables
-access to these features:
+Every supervisor needs this, for both kinds of monitoring.
 
-![](./Enabling-Silent-Monitoring/media/image2.png)
+1. Go to **Settings > Access Control > User Permissions** and edit the supervisor's permission group.
+2. Under **Communication and Presence**, turn on **Silent Monitor**.
+3. Save.
 
-To enable these features, you'll first need to enable the Native Amazon
-Connect Monitoring and Barge-In capabilities by going to the AWS
-Console, selecting the Amazon Connect Instance you wish to enable this
-feature on, and checking the box under Enhanced calling and monitoring
-capabilities labeled "Enable Multi-Party Calls and Enhanced Monitoring".
-Enabling this will also enable your Amazon Connect Instance to support
-Multi-Party Calling, which ConnectPath will take advantage of within the
-Engage page. Depending on the vintage of your Amazon Connect Instance,
-you may have additional steps you will need to follow, which are covered
-under
-<https://docs.aws.amazon.com/connect/latest/adminguide/monitor-barge.html>.
+## Set up Amazon Connect monitoring
 
-![](./Enabling-Silent-Monitoring/media/image3.png)
+1. In the AWS console, open Amazon Connect and select your instance.
+2. Open the telephony and chat options.
+3. Select **Enable Multi-Party Calls and Enhanced Monitoring for Voice**. This also turns on multi-party calls for your agents.
+4. To monitor and join chats, also select **Enable Multi-Party Chats and Enhanced Monitoring for Chat**.
+5. Save.
+6. In the Amazon Connect admin website, edit the supervisor's security profile and turn on:
+   - **Real-time contact monitoring**, to listen.
+   - **Real-time contact barge-in**, to join.
+7. Ask the supervisor to sign out of ConnectPath and sign in again.
 
-Supervisors who wish to use this feature will also need their Amazon
-Connect Security Profile(s) updated to provide permissions to Real-time
-contact monitoring and Real-time contact barge-in:
+Older instances can need extra steps. See [Barge into live conversations](https://docs.aws.amazon.com/connect/latest/adminguide/monitor-barge.html) in the AWS documentation.
 
-![](./Enabling-Silent-Monitoring/media/image4.png)
+## Set up ConnectPath monitoring
 
-After both changes have been made, when a supervisor right clicks on a
-user who is on an active call in the Team Status Drawer, the options
-will be different. In this case, Silent Monitor/Barge and Whisper Coach
-are displayed instead. Selecting Silent Monitor/Barge will utilize the
-Native Amazon Connect functionality whereas Whisper Coach will utilize
-the Custom ConnectPath functionality:
+You need the **General** permission with **Edit**.
 
-![](./Enabling-Silent-Monitoring/media/image5.png)
+1. Go to **Settings > Setup > Instance Details**.
+2. Turn on **Enable Voice call Monitoring**.
+3. Ask supervisors to sign out of ConnectPath and sign in again.
 
-Upon Clicking Silent Monitor/Barge, the supervisor will see the
-following on the Engage Page, receive an Auto-Accepted Contact and be
-placed in a busy status:
+## Monitor a call
 
-![](./Enabling-Silent-Monitoring/media/image6.png)
+1. Open the Team Status drawer.
+2. Right-click an agent who is on a call and is using ConnectPath.
+3. Choose an option:
+   - **Silent Monitor/Barge** or **Silent Monitor**: listen to the call.
+   - **Whisper Coach**: talk to the agent only.
 
-The supervisor may then click Exit to end the Silent Monitor session or
-Barge to introduce themselves into the call, as if they were conferenced
-in. Upon clicking Barge, the supervisor will see the following options:
+With Amazon Connect monitoring, the call opens on your **Engage** page and is accepted for you.
 
-![](./Enabling-Silent-Monitoring/media/image7.png)
+- To join the conversation, choose **Barge**. The agent and the customer can now hear you, as in a conference call.
+- To go back to listening, choose **Silent Monitor**.
+- To stop listening, choose **Exit**.
 
-Note that Exit turns into End Call, and additional options are enabled
-for the supervisor, again, enabling them to participate in the call as
-if they were conferenced in.
+The agent can handle the call as usual while you are on it.
 
-When the supervisor enables Barge, the agent will note their Engage page
-changes as well, again, as if the supervisor were conferenced in,
-however, the agent may proceed to handle the call as if it were any
-other conference call and additional actions are not required on behalf
-of the agent:
+## Monitor a chat
 
-![](./Enabling-Silent-Monitoring/media/image8.png)
+Chats need Amazon Connect monitoring.
 
-That concludes the configuration and usage of the Native Amazon Connect
-Monitoring and Barge-In capabilities.
+1. Find the chat in the Team Status drawer, or on the [Active Contacts Registry](/active-contacts-registry/) page.
+2. Start monitoring. The chat opens on your **Engage** page.
+3. Use the button in the chat to change between **Click To Barge** and **Click To Silent Monitor**.
+
+You cannot monitor your own contacts, and you cannot transfer a contact that you are monitoring.
+
+## If an option is missing
+
+| Problem | What to check |
+| --- | --- |
+| No monitoring options on an agent | The agent must be on a contact and signed in to ConnectPath. Your permission group must have **Silent Monitor** turned on. |
+| No **Whisper Coach** | **Enable Voice call Monitoring** must be on in **Instance Details**, and the contact must be a call. |
+| **Silent Monitor** without **Barge** | Your Amazon Connect security profile needs **Real-time contact barge-in**. |
+| A change has no effect | Sign out of ConnectPath and sign in again. |

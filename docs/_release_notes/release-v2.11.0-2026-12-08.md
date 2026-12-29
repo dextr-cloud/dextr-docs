@@ -15,7 +15,7 @@ nav: "docs"
 
 ## ConnectPath Release Notes, December 8th 2026
 
-Reminder: As noted in the 2.10.1 release notes, we are beginning the process of updating the ConnectPath components that reside within your AWS account. If you update your stack yourself between releases, by going to [https://go.connectpath.cx/admin/](https://go.connectpath.cx/admin/) and selecting Upgrade/Install, your instance will be skipped. Instructions for logging into the Admin Portal with the new authentication process are attached. If you'd rather do the upgrade yourself, you can opt out by emailing connectpathsupport@cloudhesive.com with the date your instance will be updated by. We know many customers minimize change at this time of year for business reasons, so we're flexible on timing. Going forward, if you update within 14 days of each release, we'll skip your instance.
+Reminder: As noted in the 2.10.1 release notes, we are beginning the process of updating the ConnectPath components that reside within your AWS account. If you update your stack yourself between releases, by going to [https://go.connectpath.cx/admin/](https://go.connectpath.cx/admin/) and selecting Upgrade/Install, your instance will be skipped. For how to sign in to the Admin portal with the new authentication process, see [ConnectPath Admin portal](/admin-portal/). If you'd rather do the upgrade yourself, you can opt out by emailing connectpathsupport@cloudhesive.com with the date your instance will be updated by. We know many customers minimize change at this time of year for business reasons, so we're flexible on timing. Going forward, if you update within 14 days of each release, we'll skip your instance.
 
 ## New and Improved
 

@@ -1,107 +1,54 @@
 ---
+title: "Set Up Live Look in Your Flows"
 permalink: /update-live-look/
-title: "Implementing Live Look in your Amazon Connect Instance"
+layout: single
+toc: true
+toc_sticky: true
+sidebar:
+  nav: "docs"
 ---
 
-Prior to January 10th, 2023, your Amazon Connect Contact Flows needed
-to invoke a Lambda Function (addCallToQueue) after setting the queue and
-immediately before transferring to said queue to provide accurate
-information in Live Look -- including counts and contact details.
+Live Look shows the contacts that are waiting in queue. To show the right queue and customer for each contact, set a few contact attributes in your Amazon Connect flows.
 
-Similarly, at the time of onboarding your Amazon Connect Instance on to
-ConnectPath, an Event Bridge rule was required to send Amazon Connect events
-to the Kinesis Stream ingested by ConnectPath. This ensured both the
-timeliness of events (such as calls being routed to queue and
-subsequently answered by an agent) as well as the depth of data in those
-events (which was provided by the above referenced Lambda Function.
+You do not need a Lambda function for this. If your flows still call the `addCallToQueue` function, you can replace it with these attributes.
 
-You can verify the Event Bridge Rule, Connect Instance, Kinesis Streams
-and Lambda functions are healthy by clicking the Gear Icon and selecting
-Integrations / Extensions. Under Amazon Kinesis you should see three
-green traffic lights as displayed below:
+## Attributes
 
-![](./update-live-look/media/image1.png)
+Add a **Set contact attributes** block after the queue is set and before the contact is transferred to the queue. Each attribute is **User defined**. The names start with two lowercase letters L.
 
-With January 10th, 2023's release (0.9.96c) the addCallToQueue Lambda Function
-is no longer required (the Event Bridge rule remains required), and has
-instead been replaced with 4 User defined attributes.
+| Attribute | Value | Shows in Live Look |
+| --- | --- | --- |
+| `ll_queue_name` | System, **Queue name** | The queue |
+| `ll_queue_arn` | System, **Queue ARN** | Links the contact to the queue |
+| `ll_customer_endpoint` | System, **Customer endpoint**. For callbacks and chats, see below. | The customer's phone number or address |
+| `ll_customer_id` | Any value that you choose, such as a customer name, an account number, or a line of business | The customer ID |
 
-These User defined attributes provide improvements over the Lambda
-Function by:
+## Add the attributes to a flow
 
-1)  Reducing Costs -- one less Lambda Function requiring invocation
+1. In Amazon Connect, open the flow that sends contacts to a queue.
+2. After the **Set working queue** block, add a **Set contact attributes** block.
+3. Add the four attributes from the table.
+4. Connect both **Success** and **Error** to the next block, so that a problem with an attribute does not stop the contact.
+5. Continue to **Transfer to queue**.
+6. Save and publish the flow.
 
-2)  Increasing Flexibility -- you can define the Caller's Endpoint, the
-    Queue Name/ARN and a Floating Attribute of your choosing
+If several flows send contacts to queues, put the block in a flow module and use the module in each flow.
 
-3)  Increased Reliability -- certain contact conditions (such as
-    Callbacks) would not invoke the Lambda Function, requiring us to
-    fall back on other mechanisms to identify Callbacks
+### Chats
 
-The name and purpose of these attributes is as follows (note that ll is two lower case letter L's):
+The system customer endpoint is not useful for a chat. Set `ll_customer_endpoint` to a value that your chat widget sends, such as the customer's email address.
 
--   User defined key ll_queue_name value of System Queue Name
+If one flow handles calls and chats, set the other three attributes first. Then use **Check contact attributes** on the system attribute **Channel**, and set `ll_customer_endpoint` in each branch.
 
--   User defined key ll_queue_arn value of System Queue ARN
+![A flow sets the queue, sets three attributes, checks the channel, and then sets the customer endpoint differently for chat and voice](./update-live-look/media/image5.png)
 
--   User defined key ll_customer_endpoint value of System Customer
-    Endpoint, OR, if you are using callbacks, User defined value of the
-    entered callback number, OR if you are using Chat, User defined
-    value provided in the chat request
+### Callbacks
 
--   User defined key ll_customer_id value of your choosing
+A customer can ask to be called back on a different number. In the flow that takes the number, set `ll_customer_endpoint` again after the customer enters it. Use the system attribute **Stored customer input**. You do not need to set the other attributes again.
 
-These can be implemented in-line in your Contact Flows, or a Contact
-Flow module (recommended) and can be scenario based to cover Inbound
-Voice (normal course of action), Callback (where you may choose to
-utilize the caller-entered phone number) or Chat (where you may choose
-to map an attribute sent in the chat request as the caller's endpoint).
+## Test it
 
-Common scenarios we find with customers wishing to use the
-ll_customer_id key would be to indicate a specific customer's name or
-account, or a line of business within your organization.
+1. Call a number that uses the flow, and wait in the queue.
+2. On the ConnectPath **Home** page, open **Live-look** and find the call. Check the queue, the customer endpoint, and the customer ID.
 
-A simplistic example of a Contact Flow in which a Queue is set,
-Attributes are set and the Contact is Transferred to Queue looks like
-this:
-
-![](./update-live-look/media/image2.png)
-
-An exploded view of how the 4 contact attributes are set looks like
-this:
-
-![](./update-live-look/media/image3.png)
-
-And finally, an example of the Live Look screen, with all four
-attributes defined, with three types of contacts in queue looks like
-this:
-
-![](./update-live-look/media/image4.png)
-
-An advanced version of the Contact Flow, in which you override the
-Customer Endpoint based on the Channel it comes in on looks like this:
-
-![](./update-live-look/media/image5.png)
-
-Note in the above screenshot we set 3 of the 4 contact attributes before
-branching based on the Channel, and once branched on the Channel we set
-the final attribute, the customer endpoint.
-
-An exploded view of how the 3 contact attributes are set looks like
-this (the 4th, set in another block, has been omitted for brevity).
-
-![](./update-live-look/media/image6.png)
-
-Similarly, to address cases where a customer may provide a callback
-number that differs from the number that the customer called in on, the
-following would be done in the Customer queue flow:
-
-![](./update-live-look/media/image7.png)
-
-Note that we do not have to set all 4 attributes as they were set in the
-inbound flow and only one needs to be overridden (ll_customer_endpoint).
-
-An exploded view of how the 1 contact attribute is set looks like
-this:
-
-![](./update-live-look/media/image8.png)
+If the call does not appear, go to **Settings > Addons > Integrations / Extensions** and look at the **Amazon Connect Event Streams** card. **CTR**, **Agent**, and **Contact** should each show a recent event within one minute of a call. If they do not, check data streaming on your Amazon Connect instance. See [Onboarding](/onboarding/) or [Use an Existing Kinesis Stream](/kinesis/).

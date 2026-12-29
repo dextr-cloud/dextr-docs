@@ -4,74 +4,80 @@ permalink: /users/
 layout: single
 toc: true
 toc_sticky: true
-sidebar: 
+sidebar:
   nav: "docs"
 ---
 
-This TAB will only appear when you have an **Administrator security profile**. You can create, modify and delete users as well as setting up the options for that user.
+Add, edit and delete the people who use ConnectPath. Go to **Settings** > **Access Control** > **Add / Remove Users**.
 
-[![Users dashboard](/assets/images/Users/users-dashboard.jpg)](/assets/images/Users/users-dashboard.jpg)
+ConnectPath users are Amazon Connect users. When you add or change a user here, the user is also changed in Amazon Connect.
 
-----
+## Before you start
 
-### Section 1 - Users creation
+You need the **Users** permission in your [permission group](/Permission-Groups/):
 
-By clicking the **+Users** button you will start the user creation process. 
+| Permission | Lets you |
+| --- | --- |
+| View | See the list of users |
+| Create | Add users and sync users from Amazon Connect |
+| Edit | Change a user |
+| Remove | Delete a user |
 
-[![Users Creation](/assets/images/Users/users-creation.jpg)](/assets/images/Users/users-creation.jpg)
+## Find a user
 
-----
+Type at least three characters of a username, first name or last name in the search box.
 
-#### 1.1 - Name fields & Routing Profile
+## Sync users from Amazon Connect
 
-Fill the fields (Name, Email and Password), then assign a Routing profile. A Routing Profile links queues to agents and each agent is assigned to one routing profile. 
+If you already have users in Amazon Connect, bring them in with one step.
 
-For more information on creating routing profiles from Amazon Connect, you can check [Amazon Connect documentation](https://docs.aws.amazon.com/connect/latest/adminguide/routing-profiles.html).
+1. Choose **Sync users**.
+2. Confirm.
+3. Wait for the email that tells you the sync is finished.
 
-![Routing profile](/assets/images/routing-profile.jpg)
+To add many users at once, create them in Amazon Connect and then sync. You can also use the [API](/api/).
 
-----
+## Add a user
 
-#### 1.2 - Security Profile
+1. Choose **Add User**.
+2. Fill in the form. See [Field reference](#field-reference).
+3. Choose **Next**.
+4. Check the details under **Review User**. Choose **Previous** to change something.
+5. Choose **Submit**.
 
-Security Profiles will grant agents a level of permission to either view, update and create resources or specific tasks.
+## Field reference
 
-![Security profile](/assets/images/Users/security-profile.jpg)
+| Field | Notes |
+| --- | --- |
+| **First Name**, **Last Name** | The user's name. |
+| **Login Name** | Up to 58 characters, or 55 if your instance uses SAML. You cannot change it later. |
+| **Email** | Not shown if your instance uses SAML. |
+| **Password**, **Verify Password** | At least 8 characters, with an uppercase letter, a lowercase letter and a number. Not shown if your instance uses SAML, or when you edit a user. |
+| **Tags** | Up to 50 tags. Each key must be different. A key can have 128 characters and a value 256. |
+| **Routing Profile** | The queues and channels the user works in. |
+| **Automatically create an Agent Quick Connect** | Lets others transfer contacts to this user. Choose the queues in **Queues to add Quick Connect to**. Shown only when you add a user. |
+| **Permission Group** | What the user can see and do in ConnectPath. See [Permission Groups](/Permission-Groups/). |
+| **Phone Type** | **Soft Phone** takes calls in the browser. **Desk Phone** sends calls to a phone number, which you must enter. |
+| **After Call Work (ACW) Timeout** | How long the user has to finish work after a contact. Set it to 0 for no limit. [Mandatory dispositions](/dispositions/#make-dispositions-mandatory) need 0. |
+| **Auto-Accept Call** | Connects calls to the user without a click. |
 
-----
+## Edit a user
 
-#### 1.3 - Phone Type
+1. Choose edit next to the user.
+2. Make your changes, then choose **Next**.
+3. Check them and choose **Submit**.
 
-You can set the user phone as either Softphone/Desktop, and enable the Auto-Accept call option (by default this is set to OFF).
+Most permission changes apply within a few seconds. If a user doesn't see a change, they can sign out and sign in again.
 
-![Phone type](/assets/images/Users/phone-type.jpg)
+## Delete a user
 
-----
+1. Choose delete next to the user.
+2. Confirm.
 
-#### 1.4 - Summary & Submit
+ConnectPath deletes the user in the background and sends you an email when it is finished.
 
-The Summary with all the data will show up as the next step. When clicking the **Submit** button, the user will appear as an **Activated User**.
+## Related pages
 
-[![Review user](/assets/images/Users/review-user.jpg)](/assets/images/Users/review-user.jpg)
-
-----
-
-### Section 2 - Editing users
-
-By clicking the pencil icon in the **Action** column, you can edit all the agent fields with the exception of **Phone type** (this is changed in [Settings](/settings/)). Once finished, you can click the check button to save your changes, or you can also press the "x" button to undo them.
-
-[![Users Creation](/assets/images/Users/users-edit.jpg)](/assets/images/Users/users-edit.jpg)
-
-----
-
-### Section 3 -  Deleting users
-
-This is done by clicking the trashcan icon right beside the edit button. If you delete an user, they'll be forced to log out of ConnectPath.
-
-[![Deleting User](/assets/images/Users/deleting-users.jpg)](/assets/images/Users/deleting-users.jpg)
-
-<style>
-   h4 {
-      font-size: 18px;
-   }
-</style>
+- [Change Your Routing Profile](/Routing-Profile-Management/)
+- [Permission Groups](/Permission-Groups/)
+- [Team Status](/teamStatus/)

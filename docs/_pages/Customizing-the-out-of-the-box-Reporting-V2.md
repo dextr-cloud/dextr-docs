@@ -8,118 +8,77 @@ sidebar:
   nav: "docs"
 ---
 
+You can copy a ConnectPath dashboard, change the copy in Amazon QuickSight, and show it in ConnectPath next to the originals.
 
-Customizing the out of the box Reporting V2 (QuickSight) Dashboards
+> **Always save your changes as a new dashboard.** Re-deploying Historical Reports V2 deletes and recreates the ConnectPath dashboards. Changes saved over one of them are lost.
 
-This document will walk you through the customization of the out of the
-box Reporting V2 (QuickSight) Dashboards
+## Before you start
 
+You need:
 
-To begin, you will first need to log into Quicksight.
+- [Historical Reports V2](/Historical-Reports-V2/) installed.
+- A QuickSight user who is an administrator.
+- **General** > **Edit** permission in ConnectPath, to give your users access.
 
- 
+AWS changes the QuickSight console from time to time, so labels may differ slightly from the ones here.
 
-Click the People menu on the top right and then click Manage QuickSight:
+## Name your dashboard
 
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image1.png)
+ConnectPath finds your dashboards by name. Use this format:
 
- 
+`<instance alias>-connectpath-<name>`
 
-Click Manage Assets:
+For example, if your instance alias is `example-co`, name the dashboard `example-co-connectpath-weekly-summary`. It appears in ConnectPath as `connectpath-weekly-summary`.
 
- 
+**If the name does not contain your instance alias, the dashboard does not appear in ConnectPath.**
 
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image2.png)
+## Get access to the ConnectPath dashboards
 
- 
+At first, the ConnectPath dashboards are not shared with your own QuickSight user.
 
-Click Dashboards:
+1. Sign in to QuickSight as an administrator, in the same Region as your Amazon Connect instance.
+2. Open the menu for your user at the top right and choose **Manage QuickSight**.
+3. Choose **Manage assets**, then **Dashboards**.
+4. Select the dashboards whose names start with your instance alias.
+5. Choose **Share**, enter your user name, and choose **Share** again.
+6. Go back to the QuickSight home page, choose **Dashboards**, and open the dashboard you want to copy.
+7. Choose the share icon at the top right, then **Share dashboard**.
+8. Find your user and turn on **Allow "save as"**. Choose **Confirm**.
 
- 
+## Make your copy
 
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image3.png)
+1. Wait a minute, then refresh the dashboard. A **Save as** option appears at the top right.
+2. Choose it. You are now prompted to save the dashboard as an analysis. Enter a name and save it.
+3. Make your changes in the analysis.
+4. Publish the analysis as a **new** dashboard. Do not replace an existing one.
+5. Enter a name in the format in [Name your dashboard](#name-your-dashboard), and publish it.
 
- 
+AWS describes these steps in [Copying a dashboard](https://docs.aws.amazon.com/quick/latest/userguide/copying-a-dashboard.html).
 
-Select the dashboards that begin with the name of the Connect instance
-you wish to manage the dashboards for:
+## Share it with ConnectPath
 
- 
+With **Per Session** pricing, which is the default, ConnectPath opens every dashboard as one read-only QuickSight user. Your new dashboard must be shared with that user.
 
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image4.png)
+1. In ConnectPath, go to **Settings** > **Setup** > **Instance Details** and find **QuickSight Readonly User ID**. It looks like `connectpath_<instance alias>_view_user`.
+2. In QuickSight, open your new dashboard and choose **Share dashboard**.
+3. Add that user as a viewer.
 
- 
+You don't need this step with **Prepaid Capacity** pricing.
 
-Click Share, Type your username, Click Share:
+## Give your users access
 
- 
+1. In ConnectPath, go to **Settings** > **Access Control** > **Historical Reports Permissions**.
+2. Choose a group and select **Access** for the new dashboard.
+3. Choose **Save**, and repeat for each group that needs it.
+4. Open **Historical Reporting V2** from the menu and check that the dashboard opens.
 
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image5.png)
+## Troubleshooting
 
- 
+| Problem | What to check |
+|---|---|
+| The dashboard is not in the list | Its name contains your instance alias, exactly as it appears in the ConnectPath dashboard names. |
+| The dashboard is greyed out | It is selected for the user's group in **Historical Reports Permissions**. |
+| The dashboard is listed but does not open | It is shared with the read-only user. See [Share it with ConnectPath](#share-it-with-connectpath). |
+| There is no **Save as** option | **Allow "save as"** is on for your user. Wait a minute and refresh. |
 
-Click Done:
-
- 
-
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image6.png)
-
- 
-
-Click Manage QuickSight in the top left corner:
-
- 
-
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image7.png)
-
- 
-
-Click dashboards, click on the dashboard that you wish to edit the
-analysis for:
-
- 
-
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image8.png)
-
- 
-
-Click the sharing icon in the top right corner and then share dashboard:
-
- 
-
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image9.png)
-
- 
-
-Find your user, click on the allow save as toggle, click confirm:
-
- 
-
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image10.png)
-
- 
-
-Wait a minute, click refresh and you will now see a disk icon. Click on
-the disk icon and you are not prompted to save the analysis. Give the
-analysis a name and click save:
-
- 
-
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image11.png)
-
- 
-
-Make your changes, click publish, give the dashboard a name in this
-format (instancealias-connectpath-NAME) where instance alias is your
-instance alias and NAME is the name of the dashboard you want to be
-present in ConnectPath, and click publish dashboard:
-
- 
-
-![](Customizing-the-out-of-the-box-Reporting-V2/media/image12.png)
-
- 
-
-After the above steps are completed, you will now see the Dashboard in
-ConnectPath and may assign permissions to the groups that wish to access
-said Dashboard.
+If you still need help, contact [ConnectPath support](mailto:connectpathsupport@cloudhesive.com).

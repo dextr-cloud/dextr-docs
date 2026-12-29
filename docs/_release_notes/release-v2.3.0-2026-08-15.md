@@ -3,7 +3,7 @@ title: "v2.3.0"
 excerpt_separator: "<!--more-->"
 collection: release_notes
 permalink: /:categories/:title/
-date: 2026-08-15T00:00:00.000Z
+date: 2026-08-18T00:00:00.000Z
 layout: single
 toc: true
 toc_sticky: true
@@ -13,7 +13,7 @@ sidebar:
 nav: "docs"
 ---
 
-## ConnectPath Release Notes, August 15th 2026
+## ConnectPath Release Notes, August 18th 2026
 
 ## New and Improved
 

@@ -8,205 +8,113 @@ sidebar:
   nav: "docs"
 ---
 
-### Configuring the Microsoft Teams Integration in ConnectPath
+With the Microsoft Teams integration you can:
 
-The Microsoft Teams Integration provides the following capabilities:
+- See your Microsoft Teams users in [Team Status](/teamStatus/), with their presence, phone numbers and status message.
+- Update an agent's Teams presence when their Amazon Connect status changes.
+- Update an agent's Amazon Connect status when their Teams presence changes. This is optional.
 
-1)  Users of ConnectPath can see users of Teams (and their Teams status)
-    in the ConnectPath Team Status Drawer.
+ConnectPath matches a Teams user to an agent by email address. The two addresses must be the same.
 
-2)  Teams users who have a directly dialable phone number can be called
-    from ConnectPath, following the same rules as an outbound call
-    originated from ConnectPath (e.g., recording can be enabled,
-    disabled, etc.).
+## Before you start
 
-3)  Users of ConnectPath, who are also logged into Teams, will have
-    their status in Teams (or their status in ConnectPath updated as
-    their status changes in each platform, which is mappable by an
-    administrator. For example, a user who is Connected in ConnectPath
-    could be made Busy in Teams to avoid unnecessary distractions.
+You need:
 
-4)  Users of Teams can see ConnectPath users if those users are also
-    logged into Teams, and their corresponding status.
+- Edit permission for **Integrations** in ConnectPath. See [Permission Groups](/Permission-Groups/).
+- A Microsoft Entra administrator who can register an application and grant admin consent.
+- One Teams user whose ConnectPath email is the same as their Teams email. This person signs in once for the whole team.
 
-5)  Users of Teams may call a ConnectPath user if the Teams user has
-    privilege to dial out via the PSTN and the ConnectPath user has
-    either a direct dial or direct dial with extension telephone number
-    which can follow the same rules as an inbound contact to ConnectPath
-    (e.g., recording can be enabled, disabled, etc.).
+## Step 1: Register an application in Microsoft Entra
 
-6)  Synchronization of status can be bidirectional or one-way,
-    bidirectional synchronization allows specific rules to be set
-    depending on the source of the status change.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) and open **App registrations**.
+2. Choose **New registration** and enter a name, such as `ConnectPath Teams`.
+3. Under the supported account types, choose the option for your organization only.
+4. Under **Redirect URI**, choose the **Web** platform and enter this address. Replace `REGION` with the AWS Region of your ConnectPath instance, such as `us-east-1`.
 
-This document consists of three parts:
+   ```
+   https://REGION.api.dextr.cloud/flex/api/office365/authorization
+   ```
 
-1)  Setup instructions for Teams, which are comprised of creating an
-    Application Registration in Azure AD.
+5. Choose **Register**.
+6. On the **Overview** page, copy the **Application (client) ID** and the **Directory (tenant) ID**.
 
-2)  Setup instructions for ConnectPath.
+### Create a client secret
 
-3)  Usage instructions for day-to-day operation of the Integration.
+1. Open **Certificates & secrets** and choose **New client secret**.
+2. Enter a description, choose when it expires, and choose **Add**.
+3. Copy the **Value** now. Microsoft doesn't show it again. Don't copy the **Secret ID**.
 
-A few notes on this Integration:
+The integration stops working when the secret expires. Set yourself a reminder to replace it before then. See [Replace the client secret](#replace-the-client-secret).
 
-1)  Microsoft does not currently require additional entitlement to the
-    APIs required to integrate to Teams
+### Add permissions
 
-2)  If a user is in Azure AD but does not have a Teams license, they
-    will not be displayed.
+1. Open **API permissions**, choose **Add a permission** and then **Microsoft Graph**.
+2. Add these permissions:
 
-3)  Newly created users may take up to an hour to show up in the Team
-    Status Drawer
+   | Type | Permissions |
+   |---|---|
+   | Delegated | `offline_access`, `User.Read`, `Presence.Read.All` |
+   | Application | `User.Read.All`, `Presence.ReadWrite.All` |
 
-4)  A ConnectPath user may be listed twice in the Team Status drawer if
-    they have not yet logged into ConnectPath.
+3. Choose **Grant admin consent for** your organization, and confirm.
 
-5)  Every hour we force synchronization which will result in us
-    resetting the status to the same status (but reset the timer),
-    similarly, when placing an agent into Available in ConnectPath, we
-    will briefly place the agent Offline first.
+## Step 2: Set up the integration in ConnectPath
 
-6)  When the integration is enabled, we will limit the Team status
-    drawer to 300 users but will synchronize status for all users that
-    have Teams licenses. This is a temporary measure to reduce potential
-    performance issues stemming from use of the Integration.
+1. Go to **Settings** > **Addons** > **Integrations / Extensions**.
+2. On the **Microsoft Office 365** card, choose **CONFIGURE**.
+3. Fill in the first step:
 
-7)  Short lived statuses (under 15 seconds) will be ignored when it
-    comes to synchronization of statuses between the two systems.
+   | Field | What to enter |
+   |---|---|
+   | **Name** | A name for the integration |
+   | **Client Secret** | The secret **Value** |
+   | **Client ID** | The **Application (client) ID** |
+   | **Tenant ID** | The **Directory (tenant) ID** |
+   | **Services to integrate** | Select **Teams**. Select **SMTP** only if you also [send email through Office 365](/Microsoft-Office-365-OAUTH/). |
 
-8)  We attempt to detect potential status loops when bidirectional
-    status synchronization is enabled.
+4. Choose what each Amazon Connect status sets in Teams.
+   - You can choose **Available**, **Away**, **Busy** or **Do not disturb**.
+   - These three are fixed: Available sets **Available**, Connected sets **Busy**, and Offline sets **Away**.
+5. To let Teams change Amazon Connect statuses, select **Change statuses in Connect from Teams** and choose an Amazon Connect status for each Teams status. To leave this off, clear the checkbox.
+6. Save the integration.
 
-9)  Microsoft Teams has some automatic statuses (like Away, Offline,
-    etc.) that should be taken into consideration when configuring
-    status synchronization.
+If you see "The combination that you selected produce a loop, please change it", two of your choices would keep changing each other. Change one of them and save again.
 
-10) Given the nature of the Teams APIs, one user, once every 90 days
-    will need to log into Teams through ConnectPath to renew the
-    authorization for the integration.
+## Step 3: Sign in to Teams
 
-Setup Instructions for Teams
+1. Open **Team Status**.
+2. Choose **Teams Login** and sign in with the Teams account whose email matches your ConnectPath email.
 
-As far as Azure configuration goes, the steps will result in you
-generating a Client Secret, Client ID, and Tenant ID that you will use
-to configure ConnectPath. The steps are as follows.
+One sign-in covers everyone. ConnectPath then renews it automatically. You need to sign in again only if:
 
-Note that these steps are similar if you are using Office 365 OAUTH for
-E-Mail Webhook SMTP, except for the API Permissions. If your intent is
-to use both features, you will create one Application Registration with
-both sets of API Permissions applied.
+- Someone saves the integration again.
+- The renewal fails, for example because the client secret expired.
 
-Under Azure Active Directory, go to App registrations and click New
-registration.
+In both cases, the **Teams Login** button comes back in Team Status.
 
-![](./Microsoft-Teams-Integration/media/image1.png)
+## Use Teams in Team Status
 
-Enter a name for this App registration, select the Platform Type of Web and enter a URI following the below pattern:
+Your Teams users appear in Team Status with their presence. Right-click a user to see their phone numbers and Teams status message. Choose a number to open it in **Engage**.
 
-https://(aws region).api.dextr.cloud/flex/api/office365/authorization
+Changes to the list of users can take up to an hour to appear. ConnectPath gets phone numbers from the business phone in each user's Microsoft profile.
 
-Your AWS Region is the region your Amazon Connect instance is in and follows the AWS regional naming convention. For example if your instance is in us-east-1, the URI you enter would be https://us-east-1.api.dextr.cloud/flex/api/office365/authorization
+## Replace the client secret
 
-After that, click Register.
+1. Create a new client secret in Microsoft Entra.
+2. In ConnectPath, open the integration, enter the new value in **Client Secret** and save. An empty field keeps the saved secret.
+3. Open **Team Status** and choose **Teams Login** again.
+4. Delete the old secret in Microsoft Entra.
 
-![](./Microsoft-Teams-Integration/media/image2.png)
+## Turn off the integration
 
-On the Overview screen of the App registration, note the Application
-(client) ID and Directory (tenant) ID as you will need those when you
-setup the ConnectPath portion.
+Open the integration, clear **Teams** under **Services to integrate**, and save.
 
-![](./Microsoft-Teams-Integration/media/image3.png)
-
-Go to Certificates & secrets and click + New client secret.
-
-![](./Microsoft-Teams-Integration/media/image4.png)
-
-Give the client secret a name and set an expiration period (note that
-you will need to generate a new client secret ahead of this expiration
-period and update ConnectPath to avoid disruption when sending E-Mail
-from ConnectPath).
-
-![](./Microsoft-Teams-Integration/media/image5.png)
-
-Note the Client Secret VALUE (not ID) as you will use that when you
-configure ConnectPath.
-
-![](./Microsoft-Teams-Integration/media/image6.png)
-
-Go to API Permissions, click Add a permission, select Microsoft Graph,
-select Application, search for offline_access, Presence.Read.All,
-Presence.ReadWrite.All and User.Read.All and add
-them to the App. Once added click Grant admin consent for CloudHesive.
-Once these two steps are completed, your API permissions screen should
-look like the following.
-
-![](./Microsoft-Teams-Integration/media/image7.png)
-
-This completes the Azure portion of the configuration.
-
-Setup Instructions for ConnectPath
-
-As far as ConnectPath configuration goes, the steps are as follows:
-
-Go to Settings, then Integrations, scroll down until you see Office 365
-and click Configure:
-
-![](./Microsoft-Teams-Integration/media/image8.png)
-
-On this screen you will populate the Client Secret, Client ID, and
-Tenant ID from the Azure App Registration you previously created.
-
-Note that some of these steps are similar if you are using Office 365
-OAUTH for E-Mail Webhook SMTP. If your intent is to use both features,
-you will check both SMTP and Teams boxes below:
-
-![](./Microsoft-Teams-Integration/media/image9.png)
-
-After clicking next, you will be able to map Connect (ConnectPath)
-statuses to Teams statuses:
-
-![](./Microsoft-Teams-Integration/media/image10.png)
-
-These include system and custom statuses available in Connect, as well
-as top level statuses available in Teams.
-
-Once done you can click next again and perform the inverse action of
-mapping Teams statuses to Connect (ConnectPath) statuses:
-
-![](./Microsoft-Teams-Integration/media/image11.png)
-
-The checkbox above Cancel or Update in the above screenshot will allow
-you to enable or disable status changes in this direction (e.g., from
-Teams to Connect or ConnectPath).
-
-Once done you can click Save or Update if updating an existing
-configuration.
-
-This concludes the setup of ConnectPath for the Teams Integration.
-
-Usage Instructions
-
-As indicated above, once per day a user will need to re-authorize
-ConnectPath to use the Application Registration and when this is
-required, users will see the following in the Team Status Drawer:
-
-![](./Microsoft-Teams-Integration/media/image12.png)
-
-Upon clicking Teams Login, the user's web browser will open and prompt
-the user to authorize the application.
-
-Teams users in the Team Status Drawer will be presented with a Teams
-Icon like such:
-
-![](./Microsoft-Teams-Integration/media/image13.png)
-
-Right clicking on a Teams user will present the opportunity to display
-the Teams user's phone number and call said number like such:
-
-![](./Microsoft-Teams-Integration/media/image14.png)
-
-This concludes the instructions to setup the Microsoft Teams Integration
-from the perspective of Microsoft Office 365 (Azure AD) and ConnectPath
-as well as the high-level usage of the feature from a day-to-day
-perspective.
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| "Agent email and Teams user email should be same in order to login." | Sign in with a Teams account whose email is the same as your ConnectPath email. |
+| The **Teams Login** button came back | Sign in again. If it comes back once more, check whether the client secret has expired. |
+| Microsoft shows a redirect URI error | Check that the address in the app registration has the right Region and is on the **Web** platform. |
+| A Teams user is missing from Team Status | Check that the user has a Microsoft license that includes Teams. Then wait an hour for the list to update. |
+| An agent's Teams presence doesn't change | Check that the agent's email is the same in Teams and ConnectPath, and that `Presence.ReadWrite.All` has admin consent. |

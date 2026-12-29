@@ -8,300 +8,241 @@ sidebar:
   nav: "docs"
 ---
 
-### Microsoft Dynamics Integration
+This integration connects ConnectPath contacts to Microsoft Dynamics 365. For each contact, ConnectPath can:
 
-ConnectPath supports integration of Microsoft Dynamics integrating the
-full lifecycle of the contact (from start to finish) on both the backend
-(data) and frontend (agent) interfaces.
+- Find a record in Dynamics, or create one, when the contact starts.
+- Open that record for the agent.
+- Update the record when the contact ends.
+- Add links to the recording and the analysis, or the transcript text.
 
-At each step of the contact (creation of the contact, termination of the
-contact and availability of the recording/analysis) the appropriate
-Dynamics record is created or updated. When the contact is routed to the
-agent, the appropriate Dynamics record is opened in ConnectPath, either
-as an embedded application or in a new browser tab.
+It works with every channel, inbound and outbound. ConnectPath doesn't send contacts that were missed, rejected or abandoned.
 
-Setup comprises three parts: Creation of an Azure AD Application
-Registration, applying the correct permissions to the Azure AD
-Application ID within Dynamics and configuration of the integration
-within ConnectPath.
+To only open a Dynamics page for the agent, you can use a [CRM Integration](/CRM-Integration/) instead.
 
-Creation of an Azure AD Application Registration.
+## Before you start
 
-As far as Azure configuration goes, the steps will result in you
-generating a Client Secret, Client ID, and Tenant ID that you will use
-to configure ConnectPath. The steps are as follows.
+You need:
 
-Note that these steps are similar if you are using Office 365 OAUTH for
-E-Mail Webhook SMTP, or Microsoft Teams except for the API Permissions.
+- Edit permission for **Integrations** in ConnectPath. See [Permission Groups](/Permission-Groups/).
+- A Microsoft Entra administrator who can register an application and grant admin consent.
+- An administrator of your Dynamics environment.
+- Someone who knows the Dynamics tables and columns you want to use.
+- For recordings: access to the AWS account that has your Amazon Connect recordings.
 
-Under Azure Active Directory, go to App registrations and click New
-registration:
+Set this up in a Dynamics test environment first if you have one.
 
-![](./Microsoft-Dynamics-Integration/media/image1.png)
+## Step 1: Register an application in Microsoft Entra
 
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) and open **App registrations**.
+2. Choose **New registration**, enter a name such as `ConnectPath Dynamics`, and choose **Register**. You don't need a redirect URI.
+3. On the **Overview** page, copy the **Application (client) ID** and the **Directory (tenant) ID**.
+4. Open **Certificates & secrets**, choose **New client secret**, and add one. Copy the **Value** now, because Microsoft doesn't show it again.
+5. Open **API permissions**, choose **Add a permission** and then **Dynamics CRM**. Add `user_impersonation`.
+6. Choose **Grant admin consent for** your organization, and confirm.
 
-Enter a name for this App registration and click Register.
+The integration stops working when the secret expires. Set yourself a reminder to replace it before then.
 
-![](./Microsoft-Dynamics-Integration/media/image2.png)
+## Step 2: Give the application access to Dynamics
 
+1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com/) and open your environment.
+2. Open the environment's settings and go to **Users + permissions** > **Application users**.
+3. Choose **New app user** and add the application you registered.
+4. Choose the business unit.
+5. Give it a security role that can read, create and update only the tables you plan to use.
 
-On the Overview screen of the App registration, note the Application
-(client) ID and Directory (tenant) ID as you will need those when you
-setup the ConnectPath portion.
+## Step 3: Add recordings (optional)
 
-![](./Microsoft-Dynamics-Integration/media/image3.png)
+Skip this step if you don't need recordings, analysis or transcripts in Dynamics.
 
+1. Find the bucket name. In the AWS console, open **Amazon Connect**, choose your instance, open **Data storage**, and look at **Call recordings**. Use only the bucket name, not the folder path.
+2. In the AWS console, open **S3** and choose the bucket. On the **Properties** tab, find **Event notifications** > **Amazon EventBridge** and turn it on.
+3. In the [Admin portal](/admin-portal/), open your instance and choose **Upgrade/Install**. Deploy **Microsoft Dynamics recordings** and enter the bucket name. If you don't see the Integrations section there, choose **Deploy** on the card in ConnectPath (**Settings** > **Addons** > **Integrations / Extensions**).
 
-Go to Authentication and check the box for Access tokens:
+## Step 4: Set up the integration in ConnectPath
 
-![](./Microsoft-Dynamics-Integration/media/image4.png)
+1. Go to **Settings** > **Addons** > **Integrations / Extensions**.
+2. On the **Microsoft Office Dynamics** card, choose **CONFIGURE**.
+3. Fill in the six steps, then choose **Submit**.
 
+| Step | When it runs | What it is for |
+|---|---|---|
+| 1. **Basic Configuration** | | The connection to Dynamics |
+| 2. **Contact Initiated** | When a contact starts | Find or create a record |
+| 3. **Contact Initiated** | Right after step 2 | A second request, if you need one |
+| 4. **Open URL for Agent** | When the agent handles the contact | Open the record |
+| 5. **Contact Cleared** | When the contact ends | Update the record |
+| 6. **Recordings Ready** | When a recording or an analysis is ready | Add the recording to the record |
 
-Go to Certificates & secrets and click + New client secret.
+Steps 3 and 4 run only if step 2 is active.
 
-![](./Microsoft-Dynamics-Integration/media/image5.png)
+### Basic Configuration
 
+| Field | What to enter |
+|---|---|
+| **Name** | A name for the integration |
+| **Uri** | The address of your Dynamics environment, such as `https://yourorg.crm.dynamics.com`. Don't add a slash at the end. |
+| **Version** | The Dynamics Web API version, such as `9.2`. Don't add a "v". |
+| **AppId** | The ID of the Dynamics app to open for the agent. It is in the address after `appid=` when you open the app. |
+| **TenantId** | The **Directory (tenant) ID** from step 1 |
+| **ClientId** | The **Application (client) ID** from step 1 |
+| **ClientSecret** | The secret **Value**. When you edit the integration later, leave it empty to keep the saved secret. |
+| **Scope** | Your **Uri** followed by `/.default`, such as `https://yourorg.crm.dynamics.com/.default` |
+| **Recording Bucket Name** | The bucket name from step 3 |
 
-Give the client secret a name and set an expiration period (note that
-you will need to generate a new client secret ahead of this expiration
-period and update ConnectPath to avoid disruption when using the
-Microsoft Dynamics Integration with ConnectPath).
+### Fields in steps 2 to 6
 
-![](./Microsoft-Dynamics-Integration/media/image6.png)
+| Field | What it does |
+|---|---|
+| **Active** | Turns the step on or off |
+| **Entity** | The Dynamics table to use, by its plural Web API name, such as `phonecalls` or `contacts`. You must fill it in even if the step is off. |
+| **Action** | **GET** finds a record, **POST** creates one and **PATCH** updates one. In step 2, use **GET** or **POST**. Step 4 is always **GET**. |
+| **Request Body** | The columns to write, as JSON. For **POST** and **PATCH**. |
+| **Query String** | The filter for **GET**, or the record ID for **PATCH** |
+| **URI Preview** | The address that ConnectPath will call |
+| **Queues** | The queues the step applies to. Leave it empty for all queues. |
+| **Tab** | Step 4 only. Turn it on to open the record in a new browser tab. |
 
+If one step uses the result of another, choose the same queues for both.
 
-Note the Client Secret VALUE (not ID) as you will use that when you
-configure ConnectPath.
+## Use contact values
 
-![](./Microsoft-Dynamics-Integration/media/image7.png)
+You can use these values in the request body and the query string:
 
+{% raw %}
 
-Go to API Permissions, click Add a permission, select Dyanmics CRM,
-select Delegated, search for user_impersonation and add it to the App.
-Once added click Grant admin consent for CloudHesive. Once these two
-steps are completed, your API permissions screen should look like the
-following. Note the Microsoft Graph Delegated Permission of user.read
-should be present by default:
+| Value | What it is |
+|---|---|
+| `{{CustomerEndpoint}}` | The customer's phone number or email address |
+| `{{InitiationTimestamp}}` | When the contact started |
+| `{{Channel}}` | The channel |
+| `{{Queue}}` | The queue |
+| `{{Username}}` | The agent's username |
+| `{{InitiationMethod}}` | How the contact started |
+| `{{id}}` | The contact ID |
+| `{{Attributes.name.value}}` | A contact attribute. Replace `name` with the attribute name. |
+| `{{STEP2-Response.column}}` | A column from the record that step 2 found or created. Replace `column` with the column name. |
 
-![](./Microsoft-Dynamics-Integration/media/image8.png)
+How you write a value depends on where it goes:
 
+- **The whole value:** use the curly braces. `"phonenumber": "{{CustomerEndpoint}}"`
+- **Part of a longer text:** leave the curly braces out. `"subject": "Call from CustomerEndpoint"`
 
-Go to Expose an API and enter and create a Default scope with Admin and
-user consent. Note the Application ID URI will correspond to the Azure
-AD Application Registration ID and may be populated by default.
+{% endraw %}
 
-![](./Microsoft-Dynamics-Integration/media/image9.png)
+If you use curly braces inside a longer text, they stay in the result.
 
+Steps 3 and 5 also have a response: `STEP3-Response` and `STEP5-Response`. If **GET** finds more than one record, ConnectPath uses the first.
 
-This completes the creation of the Azure AD Application Registration.
+## Example: log each call
 
-Applying the correct permissions to the Azure AD Application ID within
-Dynamics.
+This example creates a phone call record for each contact, opens it for the agent, and updates it at the end. Change the table and columns to match your environment.
 
-After the Azure AD Application Registration has been completed, you will
-need to apply the correct permissions to this Application within
-Dynamics. To do that you will go to the Power platform admin center:
+### Contact Initiated: create the record
 
-![](./Microsoft-Dynamics-Integration/media/image10.png)
+- **Entity:** `phonecalls`
+- **Action:** **POST**
+- **Request Body:**
 
+{% raw %}
+```json
+{
+  "phonenumber": "{{CustomerEndpoint}}",
+  "actualstart": "{{InitiationTimestamp}}",
+  "subject": "Call from CustomerEndpoint"
+}
+```
+{% endraw %}
 
-Then, you will go to Environments:
+To find an existing customer instead, use **Entity** `contacts`, **Action** **GET** and this query string. Keep the condition inside parentheses.
 
-![](./Microsoft-Dynamics-Integration/media/image11.png)
+```
+?$filter=(telephone1 eq 'CustomerEndpoint')&$top=1
+```
 
+The number in Dynamics must be in the same format as in Amazon Connect, such as `+15555550100`.
 
-After that, you will open the Environment that you wish to integrate
-ConnectPath with and click See all under S2S Apps:
+### Open URL for Agent: open the record
 
-![](./Microsoft-Dynamics-Integration/media/image12.png)
+- **Entity:** `phonecalls`
+- **Query String:**
 
+{% raw %}
+```json
+{
+  "appid": "{{appid}}",
+  "pagetype": "entityrecord",
+  "etn": "phonecall",
+  "id": "{{STEP2-Response.activityid}}"
+}
+```
+{% endraw %}
 
-Then, you will click new App user:
+`etn` is the singular name of the table. {% raw %}`{{appid}}`{% endraw %} is the **AppId** from the first step.
 
-![](./Microsoft-Dynamics-Integration/media/image13.png)
+### Contact Cleared: update the record
 
+- **Entity:** `phonecalls`
+- **Action:** **PATCH**
+- **Query String:** `(STEP2-Response.activityid)`
+- **Request Body:**
 
-Select the Azure AD Application you previously created:
+{% raw %}
+```json
+{
+  "category": "{{Channel}}"
+}
+```
+{% endraw %}
 
-![](./Microsoft-Dynamics-Integration/media/image14.png)
+This step can run more than once for a contact, for example when someone changes the contact later. Use **PATCH**, so that you update one record instead of creating several.
 
+### Recordings Ready: add the recording
 
-Assign the user to the appropriate Business Unit and Security role and
-Click Create:
+- **Entity:** `phonecalls`
+- **Action:** **PATCH**
+- **Query String:** `(STEP2-Response.activityid)`
+- **Request Body:** a column for each value you want to save
 
-![](./Microsoft-Dynamics-Integration/media/image15.png)
+{% raw %}
 
-Verify that the Application user was added:
+| Value | What you get |
+|---|---|
+| `{{recordingUri}}` | The address of the recording file |
+| `{{analysisUri}}` | The address of the analysis file |
+| `{{transcriptContent}}` | The transcript text |
 
-![](./Microsoft-Dynamics-Integration/media/image16.png)
+For example, with your own columns:
 
+```json
+{
+  "new_recordingurl": "{{recordingUri}}",
+  "new_transcript": "{{transcriptContent}}"
+}
+```
 
-After you have completed that step, you will need to note the Dynamics
-App ID (not to be confused with the Azure App ID). To get the Dynamics
-App ID, log into Dynamics and use the App Switcher to find the Dynamics
-App that you wish to integrate with ConnectPath. Place your cursor over
-that App to get the App ID:
+{% endraw %}
 
-![](./Microsoft-Dynamics-Integration/media/image17.png)
+- Each value must be the whole value of its column. Don't add other text to it.
+- The recording and the analysis arrive at different times, so ConnectPath sends two updates. Each update includes only the columns that belong to it.
+- The transcript needs a column that can hold long text.
+- The addresses point to files in your S3 bucket. People can open them only if they have access to that bucket.
 
+## What agents see
 
-This completes the application of the correct permissions to the Azure
-AD Application ID within Dynamics.
+The record opens in the **Dynamics** tab in **Engage**, or in a new browser tab if you turned on **Tab**. Until a contact is connected, the tab shows "Record will populate once connected to a call". The agent must be signed in to Dynamics and have access to the record.
 
-Configuration of the Integration within ConnectPath.
+## Test the integration
 
-After the application of the correct permissions to the Azure AD
-Application ID within Dynamics you may proceed with configuration of
-integration within ConnectPath by following these steps:
+1. Make a test call and answer it.
+2. Check that the record opens and has the right values.
+3. End the call and check that the record is updated.
+4. If you added recordings, wait for the recording to be ready and check the record again.
+5. Repeat for each channel you use.
 
-Go to Settings, then Integrations, scroll down until you see Microsoft
-Dynamics and click Configure:
-
-![](./Microsoft-Dynamics-Integration/media/image18.png)
-
-
-This will initiate the multi-step setup Wizard.
-
-On Step 1 you'll provide the Dynamics environment details:
-
-![](./Microsoft-Dynamics-Integration/media/image19.png)
-
-
-This includes the name of the integration, the Uri for the Dynamics
-environment, the version of the Dynamics API that you wish to use, the
-Dynamics App ID that you noted previously, the Azure AD Tenant ID,
-Client ID and Client Secret that you noted previously and the Scope,
-which tis the Uri with .default appended to the end. The Recording
-Bucket Name is the S3 bucket that Amazon Connect stores Recordings and
-Analysis (Transcripts) in.
-
-On Step 2, you will provide the details that will be passed to Dynamics
-when the contact is created. This creates the record in Dynamics,
-passing the CTR attributes to the Dynamics API at the creation of the
-contact. In this example we are creating a record in the phonecalls
-entity that contains the customer's phone number in the phonenumber
-field, the time the contact started in the actualstart field and the
-subject of the phone call.
-
-Attributes as they come from Amazon Connect must be quoted and wrapped
-in double curly braces like this "{{ATTRIBUTE}}", whereas Dynamics
-fields and static values only need quoted. The entire body needs to be
-formatted as JSON in that multiple key value pairs are separated by
-commas, a key and a value are separated by a colon and the entire body
-is wrapped in curly braces.
-
-The example below can be copied from here:
-
-{\"phonenumber\":\"{{CustomerEndpoint}}\",\"actualstart\":\"{{InitiationTimestamp}}\",\"subject\":\"Call
-between Username and CustomerEndpoint\"}
-
-Based on your specific implementation, you may select Get, Post or Patch
-methods.
-
-Microsoft documentation around Dynamics entities can be found here:
-<https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/reference/phonecall?view=dataverse-latest>
-and documentation around OData, which is how ConnectPath integrations to
-Dynamics via APIs can be found here:
-<https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/odata>
-
-You will also note that there is a preview of the URI to be called as
-well as a Response Object. The Response Object can be requested in the
-steps following this step and an application of this object will be
-explained in Step 3.
-
-![](./Microsoft-Dynamics-Integration/media/image20.png)
-
-
-On Step 3, you will provide the details that will be passed to Dynamics
-when the call is answered (or made) by the agent. This opens the record
-in Dynamics, in the browser, passing the CTR attributes or attributes
-from the previous step to the Dynamics API when the record is opened.
-You may opt to embed Dynamics within the Engage page in ConnectPath or
-open Dynamics in a new tab using the Tab toggle.
-
-The remaining sections in Step 3 reflect that in Step 2, but here you
-can see we use the STEP2-Response Response Object to reference a value
-received from the previous API request to Dynamics.
-
-In this specific example we are opening the record created in Step 2,
-which is based on the phonecalls entity, within ConnectPath. This step
-is different as the action is occurring within the ConnectPath user
-interface whereas the other actions are occurring within the backend of
-ConnectPath to the Dynamics API.
-
-If you are unsure how to format the URI, you may open the corresponding
-record within Dynamics and inspect the URL in the Address bar.
-
-The example below can be copied from here:
-
-Query String: { \"appid\": \"{{appid}}\", \"pagetype\":
-\"entityrecord\", \"etn\": \"phonecall\", \"id\":
-\"{{STEP2-Response.activityid}}\"}
-
-![](./Microsoft-Dynamics-Integration/media/image21.png)
-
-
-On Step 4, you will provide the details that will be passed to Dynamics
-when the call is ended by agent. This appends the record in Dynamics,
-passing the CTR attributes or attributes from the previous steps to the
-Dynamics API.
-
-The remaining sections in Step 4 reflect that in Step 2 and 3, but here
-you can see we use the STEP2-Response Response Object to reference a
-value received from the previous API request to Dynamics.
-
-In this specific example we are updating the record created in Step 2,
-which is based on the phonecalls entity to add the Connect Channel in
-the category field of the record using the PATCH action.
-
-The PATCH action adds an additional field, Query String, which is
-appended to the URI of the record when updating the record and must be
-wrapped in parenthesis.
-
-The example below can be copied from here:
-
-Request Body: {\"category\": \"{{Channel}}\"}
-
-Query String: (STEP2-Response.activityid)
-
-![](./Microsoft-Dynamics-Integration/media/image22.png)
-
-
-On Step 5, you will provide the details that will be passed to Dynamics
-when the recording and/or transcript is available -- this further
-appends the record in Dynamics, passing the CTR attributes or attributes
-from the previous steps to the Dynamics API. This step utilizes a
-CloudFormation template to create an EventBridge rule on the S3 bucket
-previously specified that stores the recordings and transcripts. Note
-that in some cases the S3 bucket must be configured to send these events
-to EventBridge.
-
-In this example, we are providing the path to the call recording under
-the description field of the phonecalls entity record.
-
-The example below can be copied from here:
-
-Request Body: {\"description\": \"Your Recording URI is objectUrl\"}
-
-Query String: (STEP2-Response.activityid)
-
-![](./Microsoft-Dynamics-Integration/media/image23.png)
-
-
-This concludes the configuration of the Integration within ConnectPath.
-
-Usage of the integration by an agent is straightforward in that, based
-on the embedded or Popout option, when a contact is received by an agent
-or made by an agent, the Dynamics record will be opened within
-ConnectPath:
-
-![](./Microsoft-Dynamics-Integration/media/image24.png)
-
-
-The record can also be viewed later, directly within Dynamics:
-
-![](./Microsoft-Dynamics-Integration/media/image25.png)
-
-
-This concludes the setup and use of the Microsoft Dynamics Integration
-within ConnectPath.
+| Problem | What to check |
+|---|---|
+| No record is created | Step 2 is active and includes the queue. The client secret hasn't expired. The application user has a security role that can create the record. |
+| The record is created but doesn't open | Step 4 is active and uses the same queues as step 2. **AppId** is correct. |
+| Curly braces appear in the record | A value in a longer text has curly braces. Remove them. |
+| The record isn't updated at the end | Step 5 uses the same queues as step 2, and its query string has the right ID column. |
+| Recordings don't arrive | **Microsoft Dynamics recordings** is deployed. The bucket name is right in both places. Amazon EventBridge is on for the bucket. |

@@ -31,13 +31,11 @@ integration steps.
 Go to the integrations screen and start the
 three-step process:
 
-![](./pinpoint-chat-integration/media/image2.png)
+![SMS through Chat (Pinpoint) card with the status CREATE COMPLETE](./pinpoint-chat-integration/media/image2.png)
 
 Locate the Amazon Pinpoint card, note that the status will not show
 create complete until you complete the three-step process. To begin,
 click Configure.
-
-![](./pinpoint-chat-integration/media/image3.png)
 
 On the first screen, you will give the integration a name, and then
 enter the Contact Flow, Application ID
@@ -50,7 +48,7 @@ the box Contact Flow is suitable for test or customization purposes.
 Once done and you click next step, you'll be presented with the option
 to deploy the CloudFormation Stack:
 
-![](./pinpoint-chat-integration/media/image4.png)
+![Pinpoint setup, step 2, with the Deploy button](./pinpoint-chat-integration/media/image4.png)
 
 Upon clicking Deploy you will be taken to a new browser window, in which
 you can deploy the integration CloudFormation Stack, like how you
@@ -62,7 +60,7 @@ finished, you can go back to the ConnectPath screen you left off on,
 Click Next and then Validate. Once status shows Create Complete you may
 click Finish, which finishes the three-step process:
 
-![](./pinpoint-chat-integration/media/image5.png)
+![Pinpoint setup, step 3, with the Validate button and the status CREATE COMPLETE](./pinpoint-chat-integration/media/image5.png)
 
 The CloudFormation stack creates additional AWS Resources in your Amazon
 Connect Account required to send and receive SMS messages between the
@@ -72,8 +70,6 @@ resources is an SNS Topic that you will need to point the number to.
 To do that, go to the Pinpoint Project and the number, check the Enable
 two-way SMS box and select the Incoming messages destination of
 \"...InboundSMSTopic...\":
-
-![](./pinpoint-chat-integration/media/image6.png)
 
 This concludes the setup steps required to enable Two Way SMS/MMS with
 Twilio in ConnectPath.

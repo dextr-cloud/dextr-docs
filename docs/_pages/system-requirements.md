@@ -8,50 +8,78 @@ sidebar:
   nav: "docs"
 ---
 
-### System Requirements
+ConnectPath runs in the browser and works with your Amazon Connect instance. Your computers and network must meet the [Amazon Connect requirements](https://docs.aws.amazon.com/connect/latest/adminguide/ccp-agent-hardware.html) and the ones on this page.
 
-***General***
+## Computer
 
-- ConnectPath generally follows AWS' guidance around System Requirements (https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html) except as noted in the sections that follow.
+- A modern computer with a 2-core CPU and 4 GB of memory available for ConnectPath.
+- About 100 Kb/s of bandwidth for each agent who is on a call.
+- A headset, preferably USB. Avoid built-in microphones and speakers, and earbuds. ConnectPath also has built-in support for Jabra headsets.
 
-- ConnectPath generally runs on a modern workstation, with a 2 Core CPU and 4 GB of RAM Available for it's use. No specific storage or storage performance is required, though workstation with low storage or low storage performance may impact the Browser's responsiveness to ConnectPath.
+## Browser
 
-- Typically 100 Kb/s of bandwidth will be utilized while an agent is actively on a call through ConnectPath.
+Use the current version of **Google Chrome**.
 
-***Networking***
+In browsers that ConnectPath does not recognize as Chrome, such as Firefox, you see the message **Browser Compatibility Issue**. You can continue, but results may vary. This message also appears in Chrome on an iPhone or iPad.
 
-- Amazon Connect requires the following network traffic to be permitted to/from your users' workstations, through the Internet:
-https://docs.aws.amazon.com/connect/latest/adminguide/ccp-networking.html
+### Browser permissions
 
-- Twilio, which is utilized by ConnectPath for TURN/STUN services requires the following network traffic to be permitted to/from your users' workstations, through the Internet: https://www.twilio.com/docs/stun-turn/regions
+Allow these for `https://go.connectpath.cx`:
 
-- In a future release, we will be replacing Twilio TURN/STUN services with Chime SDK TURN/STUN services and as such, recommend the following hosts, protocols and ports to be permitted from your users' workstations, through the Internet:
+| Permission | Why |
+| --- | --- |
+| **Pop-ups** | Amazon Connect sign-in opens in a pop-up window. Custom links and some integrations also open in a new window. |
+| **Microphone** | Needed for calls. |
+| **Sound** | Lets the browser play ringtones. |
+| **Notifications** | Shows a desktop alert when a team member raises a hand. |
 
-- *.chime.aws      HTTP/HTTPS
-- *.amazonaws.com      HTTP/HTTPS
-- *.sdkassets.chime.aws      HTTP/HTTPS
-- *.chime.aws      UDP/3478
+In Chrome, select the icon to the left of the web address, open the site settings, and set each one to **Allow**.
 
-- In addition to the above, ConnectPath requires the following hosts, protocols and ports to be permitted from your users' workstations, through the Internet:
+## Network
 
-- *.graphql.flex.dextrflex.com   HTTP/HTTPS
-- *.api.dextr.cloud              HTTP/HTTPS
-- *.ws.dextrflex.com              HTTP/HTTPS
-- *.dextr.cloud      HTTP/HTTPS
-- go.dextr.cloud      HTTP/HTTPS
+Allow outbound traffic from your users' computers to the hosts below. HTTPS and WSS (secure WebSocket) both use TCP port 443. If your network uses a proxy, make sure that it does not block or close WebSocket connections.
 
-- In a future release, we will be introducing connectpath.cx domains, reflective of our change to the ConnectPath brand and as such recommend the following hosts, protocols and ports to be permitted from your users' workstations, through the Internet:
+### ConnectPath
 
-- *.graphql.flex.connectpath.cx   HTTP/HTTPS
-- *.api.connectpath.cx              HTTP/HTTPS
-- *.ws.connectpath.cx              HTTP/HTTPS
-- *.connectpath.cx      HTTP/HTTPS
-- go.connectpath.cx      HTTP/HTTPS
+| Host | Protocol | Used for |
+| --- | --- | --- |
+| `go.connectpath.cx` | HTTPS | The ConnectPath app and the Admin portal |
+| `go.dextrflex.com` | HTTPS | Images in the Admin portal |
+| `*.api.dextr.cloud` | HTTPS | ConnectPath services |
+| `*.graphql.flex.dextrflex.com` | HTTPS and WSS | App data and live updates |
+| `*.ws.dextrflex.com` | WSS | Agent status and live updates |
+| `*.amazonaws.com` | HTTPS and WSS | Sign-in, attachments, recordings, and reports. [Live Lens](/live-lens/) and [SwarmControl](/swarmcontrol/) open a WebSocket to `*.execute-api.<region>.amazonaws.com`. |
+| `fonts.googleapis.com`, `fonts.gstatic.com` | HTTPS | Fonts |
+| `docs.connectpath.cx` | HTTPS | This documentation |
 
-***Browser***
+### Amazon Connect
 
-- ConnectPath officially supports Chrome, as described in AWS' guidance around System Requirements, however, Microsoft Edge and Mozilla Firefox have been observed to work for customers in the field.
+| Host | Protocol | Used for |
+| --- | --- | --- |
+| `*.my.connect.aws` | HTTPS and WSS | Your Amazon Connect instance. Older instances use `*.awsapps.com`. |
+| `tools.connect.aws` | HTTPS | The [endpoint test](/endpoint-test-troubleshooting/) and the call log analyzer |
 
-***Headset***
+Amazon Connect needs more hosts and ports than these, including UDP port 3478 for call audio. See [Set up your network](https://docs.aws.amazon.com/connect/latest/adminguide/ccp-networking.html) in the AWS documentation for the full list.
 
-- Most headsets are suitable, avoid using a compute devices built-in microphone/speakers or earbud style headsets. We offer specific support for certain Jabra Headset models.
+### Agent-to-agent calls and monitoring
+
+ConnectPath uses Twilio STUN and TURN servers to connect audio between ConnectPath users. Allow the hosts and ports in [Twilio STUN/TURN regions](https://www.twilio.com/docs/stun-turn/regions).
+
+### Amazon Chime
+
+Allow these if you use [video calls](/Video-Channels/) or audio through Amazon Chime:
+
+| Host | Protocol |
+| --- | --- |
+| `*.chime.aws` | HTTPS, WSS, and UDP port 3478 |
+| `*.sdkassets.chime.aws` | HTTPS |
+
+## Virtual desktops (VDI)
+
+You can use ConnectPath in a virtual desktop. Test call quality in your own setup before you roll it out. For how to design it, see [Use Amazon Connect in a VDI environment](https://docs.aws.amazon.com/connect/latest/adminguide/using-ccp-vdi.html).
+
+## Session length
+
+A session lasts up to 12 hours, which is the Amazon Connect limit. ConnectPath then signs the user out. Sign out at the end of a shift and sign in again at the start of the next one.
+
+If a computer meets these requirements and still has problems, see [Troubleshooting](/troubleshooting/) or contact [ConnectPath support](mailto:connectpathsupport@cloudhesive.com).

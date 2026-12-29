@@ -1,48 +1,73 @@
 ---
-title: "Configuring Scripts (Pre-Canned Responses)"
+title: "Scripts"
 permalink: /Configuring-Scripts/
 layout: single
 toc: true
 toc_sticky: true
-sidebar: 
+sidebar:
   nav: "docs"
 ---
 
-Scripts (Pre-Canned Responses), allow a privileged user to create one or
-more globally available sets of pre-canned or pre-defined responses for
-an agent to use in responding to an SMS, WhatsApp, Chat or E-Mail
-contact as well as allow users to specify their own individual
-(Private), customized, responses.
+Scripts are prepared text that agents can add to a message or a note. Go to **Settings** > **Setup** > **Scripts**.
 
-Creating the responses can be done under Settings \> Scripts. Upon
-loading this page, you will be presented with a screen like the one
-depicted below and may create a new script, edit an existing script or
-delete an existing script:
+## Before you start
 
-![](./Configuring-Scripts/media/image1.png)
+You need the **Scripts** permission: View, Create, Edit or Remove. See [Permission Groups](/Permission-Groups/).
 
-To create a new script, click the +New button. You will be prompted to
-specify a name, the content of the script (text), queues to apply to,
-channels to apply to, as well as the scope (Globally available or
-Private to the user creating the script).
+## Add a script
 
-![](./Configuring-Scripts/media/image2.png)
+1. Choose **New**.
+2. Enter a **Name** of 3 to 40 characters.
+3. Enter the **Text**.
+4. Choose at least one queue in **Queues**.
+5. Choose at least one **Channel**: SMS, email, chat, voice or task.
+6. Choose the **Type**.
+7. Choose **Save**.
 
-Once set, it's immediately available for users to use, and can be found
-in the Engage page when on an active Contact (SMS, WhatsApp, Chat or
-e-Mail).
+| Type | Who can use it | Where it appears |
+| --- | --- | --- |
+| **Global** | Everyone | SMS, email and chat |
+| **Private** | Only you | SMS, email and chat |
+| **Note Global** | Everyone | Notes |
+| **Note Private** | Only you | Notes |
 
-Within the active contact, the plus sign can be clicked which will bring
-up a list of scripts to choose from:
+Agents see a script only when one of its queues is in their routing profile.
 
-![](./Configuring-Scripts/media/image3.png)
+You can use HTML only when email is the only channel you chose.
 
-Once selected the script text will be placed in the text field, but not
-submitted, which allows the user to edit the response, potentially
-customizing it to the customer's specific scenario, before pressing
-send:
+## Add contact details to a script
 
-![](./Configuring-Scripts/media/image4.png)
+Put an attribute name in double braces to fill in a value from the contact. For example:
 
-That concludes the creation of scripts and the use of scripts within the
-Engage page.
+{% raw %}
+```
+Hello {{customer_name}}, thank you for contacting us.
+```
+{% endraw %}
+
+When an agent chooses the script, ConnectPath fills in the value from the contact's attributes. If the contact does not have that attribute, ConnectPath asks the agent to enter a value.
+
+Use each attribute only once in a script. If you repeat one, you see "Attributes with same name are not allowed."
+
+## Check the text with Spell Check
+
+**Spell Check** uses AI to correct your text. It also rewrites the text in a neutral, formal business style, and it replaces what is in the **Text** field.
+
+Read the result before you save. Check that attribute names in braces have not changed and that the end of a long script has not been cut off. If you don't want the new text, close the window without saving.
+
+## Use a script
+
+- **In a message:** open the scripts list in the SMS, chat or email conversation and choose a script. The text goes into the message box. Edit it if needed, then send it.
+- **In a note:** open **Insert Template** and choose a **Note Global** or **Note Private** script.
+
+## Change or remove a script
+
+Edit a script from the list, then choose **Update**. Delete a script from the same list.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| An agent does not see a script | The script's queue is in the agent's routing profile, the script includes that channel, and its type is not **Private**. |
+| A script is missing in Notes | Its type is **Note Global** or **Note Private**. |
+| "Scripts with HTML are only supported for e-mails." | Remove the HTML, or make email the only channel. |

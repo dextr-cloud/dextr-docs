@@ -25,8 +25,6 @@ Browse to <https://console.cloud.google.com/projectcreate>
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image1.png)
-
  
 
 [Enable Gmail API]
@@ -38,7 +36,7 @@ Browse to
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image2.png)
+![Gmail API page in Google Cloud](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image2.png)
 
  
 
@@ -57,7 +55,7 @@ Browse to <https://console.cloud.google.com/apis/credentials/consent>
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image3.png)
+![OAuth consent screen in Google Cloud](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image3.png)
 
  
 
@@ -70,7 +68,7 @@ information, but you must specify the following authorized domains:
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image4.png)
+![Authorized domains for the consent screen](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image4.png)
 
  
 
@@ -82,7 +80,7 @@ Browse to <https://console.cloud.google.com/apis/credentials>
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image5.png)
+![Credentials page in Google Cloud](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image5.png)
 
  
 
@@ -90,7 +88,7 @@ Select OAuth Client ID
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image6.png)
+![OAuth client ID option for new credentials](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image6.png)
 
  
 
@@ -98,15 +96,13 @@ Select application type Web application
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image7.png)
+![OAuth client form for a web application](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image7.png)
 
  
 
 Specify origins and URIs and click Save
 
  
-
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image8.png)
 
  
 
@@ -122,7 +118,7 @@ Browse to <https://developers.google.com/oauthplayground>
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image9.png)
+![Google OAuth 2.0 Playground](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image9.png)
 
  
 
@@ -132,7 +128,7 @@ step and then click close.
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image10.png)
+![OAuth 2.0 Playground settings for using your own credentials](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image10.png)
 
  
 
@@ -141,15 +137,11 @@ Authorize APIs
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image11.png)
-
  
 
 Select the Workspace account you wish to use.
 
  
-
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image12.png)
 
  
 
@@ -157,15 +149,11 @@ Click Allow
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image13.png)
-
  
 
 Click Exchange authorization code for tokens
 
  
-
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image13.png)
 
  
 
@@ -177,8 +165,6 @@ Go back to Step 2
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image13.png)
-
  
 
 Copy the Refresh token
@@ -189,7 +175,7 @@ Go to ConnectPath \> Settings \> Integrations and click Google OAuth 2
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image14.png)
+![Google OAuth 2 card in ConnectPath](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image14.png)
 
  
 
@@ -198,7 +184,7 @@ previous screens and click Save (or Update)
 
  
 
-![](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image15.png)
+![Google OAuth 2 settings in ConnectPath](Configuring-Google-OAUTH-for-Outbound-E-Mail/media/image15.png)
 
  
 

@@ -38,8 +38,6 @@ What is your Amazon Connect call center trying to tell you? Build, Schedule, Sha
 
 Long overdue, however supervisors can now change the status of other logged in users.
 
-[![Change Status](/assets/images/change-status.jpg)](/assets/images/change-status.jpg)
-
 ### Call Quality (MOS Scores)
 
 Find out if customers are hearing crystal clear voices or garbled one-way audio with ConnectPath Flex’s call quality reporting. Take
@@ -48,8 +46,6 @@ a look at per-agent/queue MOS scores in real-time or via historical reporting.
 ### Query with pinpoint activity retrieval based on any meta data
 
 Want to find records with specific words in your omni-channel transcripts? How about calls with a MOS score less than 3? Do this and more with a powerful and easy to use query language.
-
-[![MOS Query](/assets/images/mos-query.jpg)](/assets/images/mos-query.jpg)
 
 ### Customize columns for all tables
 
@@ -63,12 +59,9 @@ and ConnectPath will remember your preferences.
 Did you know the advantages of Dark Mode include things such as improved visual ergonomics by reducing eye strain and providing
 comfort of use at night or in dark environments? 
 
-[![Dark mode](/assets/images/dark-mode.jpg)](/assets/images/dark-mode.jpg)
-
 ### Enhanced supervisor powers
 
 - Edit global contacts no matter who created them.
-[![Edit Global Supervisor](/assets/images/edit-global-supervisor.jpg)](/assets/images/edit-global-supervisor.jpg)
 - Lower agents “raised hands” after assisting them.
 [![Lower Hand](/assets/images/lower-hand.jpg)](/assets/images/lower-hand.jpg)
 
@@ -79,8 +72,6 @@ Users can now reject a voice call. Any rejected calls will be counted as MISSED 
 ### Make announcements reportable 
 
 Find announcements and their metadata in real-time and/or historically
-
-[![Announcement Activity](/assets/images/announcement-activity.jpg)](/assets/images/announcement-activity.jpg)
 
 ### Dramatic perfomance improvements
 

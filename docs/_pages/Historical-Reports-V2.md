@@ -8,189 +8,190 @@ sidebar:
   nav: "docs"
 ---
 
-Historical Reports V2
+Historical Reports V2 shows dashboards about your contacts, agent activity and queue metrics inside ConnectPath. The data is stored in your own AWS account, in the same Region as your Amazon Connect instance. Amazon QuickSight displays it.
 
-ConnectPath now supports a new version of Historical Reports. This
-version represents a significant change in how historical data is
-ingested and made available (stored) for reporting within ConnectPath.
-Data storage continues to remain within the same AWS Account and Region
-as your Amazon Connect Instance.
+Historical Reports V2 replaces the earlier Historical Reports (V1), which will be removed in the first release in January 2027.
 
-To facilitate the setup of this new feature, two new Integrations have
-been provided, "Datalake Powered by Amazon Athena" and "Historical
-Reports V2" Powered by Amazon".
+- To install it, follow [Set up](#set-up).
+- If it is already installed, go to [Use](#use).
 
-The first is responsible for creating the ingestion services (Kinesis),
-storage services (S3) and retrieval services (Athena), along with the
-views within Athena that will take the raw data and format it for use in
-the reports. The later provides full transparency and customizability to
-privileged users to understand the formulas/calculations used in the
-reports as well as create their own sources of data and corresponding
-reports based on that data.
+## Set up
 
-The second integration card is responsible for deploying an embedded
-version of Quicksight, which is responsible for taking the output of
-Athena and displaying it to users within ConnectPath. Note that this
-requires an Enterprise+Q Plan with Quicksight. Much like the flexibility
-offered by Athena, privileged users have full control over the data
-sources, calculations, data elements and visual presentation of said
-information within ConnectPath.
+You do this once. The main steps are:
 
-Initially we are supporting Amazon Connect CTR and Agent Event Data
-sources and are providing 3 Dashboards (Reports) based on this
-information, but we will be able to make available, by request and
-proactively, updates to these integrations in which additional data
-sources and Dashboards are available.
+1. Install the data lake.
+2. Connect Amazon Connect to its data streams.
+3. Sign up for QuickSight and let it read the data.
+4. Install Historical Reports V2.
+5. Choose who can see each report.
 
-Similarly, most of the setup is a one-time activity and is automated,
-though there are some manual steps which are described below.
+### Before you start
 
-The structure of the data is designed to provide consistency as data
-grows within the data lake by use of Partitions (which are updated
-daily) and data is cached within Quicksight using SPICE, which is
-refreshed hourly. Existing Dashboards can be customized within
-Quicksight, or even new dashboards can be created within Quicksight and
-permissioned to ConnectPath.
+You need:
 
-Note that there are two implications to deleting this integration. The
-first is that the baseline Kinesis streams need reconnected to the
-Amazon Connect Instance. When this integration is deployed, the
-deployment handles updating the Amazon Connect Instance with the new
-Kinesis streams, but the same is not true for deletion of the
-integration. The second consideration is that the S3 bucket, which forms
-the basis of the data lake is not force deleted if there is data
-present. This is intended to retain the data in the event the
-integration is reenabled.
+- **Integration** > **Edit** permission in ConnectPath.
+- **General** > **Edit** permission, to choose who can see each report.
+- Access to Amazon Connect and Amazon QuickSight in the AWS console, in the account that holds your Amazon Connect instance.
+- A **Timezone** set for your instance in **Settings** > **Setup** > **Instance Details**. The dashboards are built in this time zone.
 
-This new feature is being made available as an open preview to all
-privileged users of ConnectPath, with the intent to solicit feedback on
-how the setup process and the resultant reports can be positioned to
-best benefit our customers. Future releases (which can be performed out
-of band of our typical application release cycle) will include
-additional data sources and dashboards.
+AWS charges you for the services this uses, including QuickSight, Kinesis, S3 and Athena.
 
-The prior version of Historical Reports will still be available, and in
-the longer term it will be disabled for new instances as a default, with
-the option for existing instances to disable them as well. As part of
-this a migration path will be provided.
+### Where to install the integrations
 
-This document is divided into initial setup steps and usage of the
-primary functions of the feature.
+Both integrations are installed in the same place:
 
-Feature Setup
+1. In the [ConnectPath Admin portal](/admin-portal/), open your instance and choose **Upgrade/Install**.
+2. Find the integration under **Integrations** and choose **Install**.
 
-To setup the feature, go to Settings \> Integrations:
+If you don't see the Integrations section there, choose **Deploy** on the card in ConnectPath (**Settings** > **Addons** > **Integrations / Extensions**).
 
-![](Historical-Reports-V2/media/image1.png)
+### Step 1: Install the data lake
 
-Under the Datalake Powered by Amazon Athena Card, click Deploy. The
-status will change to Deploying:
+The data lake collects contact records, agent events and metrics. Install the data lake card first. Historical Reports V2 cannot be installed without it.
 
-![](Historical-Reports-V2/media/image2.png)
+The card asks for two Kinesis data stream names: one for contact records and one for agent events.
 
-This process will take approximately 10 minutes and once complete it
-will a status of Deployed:
+| Your situation | What to enter |
+|---|---|
+| Amazon Connect does not stream this data yet | `NA` in **both** fields. The install creates both streams. |
+| Amazon Connect already sends each to its own Kinesis data stream | The name of each stream, not the ARN. Both must be in the same AWS account and Region as your instance. |
+| Amazon Connect sends data to `dextr-<instance alias>-connectStream` | Contact ConnectPath support before you install. ConnectPath reads its live contact and agent data from this stream, so the change must be planned with a stack update. |
 
-![](Historical-Reports-V2/media/image3.png)
+**Do not enter a name in one field and `NA` in the other.** That combination does not install.
 
-While in the AWS Console, you will also need to setup the pre-requisites
-for Quicksight, which can be done by going to
-<https://quicksight.aws.amazon.com/> and completing the following steps.
+Check this before you install: open your instance in the Amazon Connect console, choose **Data streaming**, and see which streams are selected.
 
-When you go to the QuickSight console, you will be prompted to Sign up
-for QuickSight, which you may do so by clicking the button labeled as
-such:
+Wait until the card shows that the data lake is installed.
 
-![](Historical-Reports-V2/media/image7.png)
+### Step 2: Connect Amazon Connect to the streams
 
-On the next screen, you may select either option.
+> **Do not skip this step.** If you entered `NA`, the install creates the streams but does not connect Amazon Connect to them. Your reports stay empty until you do.
 
-![](Historical-Reports-V2/media/image8.png)
+If you entered your own stream names, go to step 3.
 
-On the next screen, you will enter your contact information. Note this
-information for later as you will need it when you setup Quicksight in
-ConnectPath:
+1. Open the Amazon Connect console and choose your instance.
+2. Choose **Data streaming**.
+3. Under **Contact records**, choose **Kinesis Data Stream** and select `connectpath-<instance alias>-CtrStream`.
+4. Under **Agent events**, select `connectpath-<instance alias>-AeStream`.
+5. Save your changes.
 
-![](Historical-Reports-V2/media/image9.png)
+> **If a stream is already selected here, do not replace it.** ConnectPath or another system may read from it. Contact ConnectPath support first.
 
-After you click Continue, you will be prompted to sign up for an
-unnecessary add on, for which you may click No, Maybe later:
+Data is collected from this point on. Earlier contacts do not appear.
 
-![](Historical-Reports-V2/media/image10.png)
+### Step 3: Set up QuickSight
 
-![](Historical-Reports-V2/media/image11.png)
+AWS now also calls this product Amazon Quick, so names in the AWS console may differ from the ones here.
 
-Finally, on the last screen, you will select the region (which should be
-the same region as your Amazon Connect instance), a unique name for the
-QuickSight account (which you will need to note for later), a
-notification E-Mail Address, and finally, what data QuickSight should
-have access to. On that last part, click Select S3 buckets:
+1. Open the [QuickSight console](https://quicksight.aws.amazon.com/) in the same Region as your Amazon Connect instance.
+2. If it asks you to sign up, follow [Signing up for Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/signing-up.html). Write down the account name and email address you use.
+3. In QuickSight, open **Manage QuickSight** and choose **Security & permissions**.
+4. Allow access to **Amazon Athena** and **Amazon S3**.
+5. Under Amazon S3, select the buckets whose names start with `connectpath-<instance alias>-datalake`.
+6. For the bucket that ends in `-datalake-ar`, also allow writing for the Athena workgroup. Athena saves its query results there.
+7. Save your changes.
 
-![](Historical-Reports-V2/media/image12.png)
+You can only select the buckets after the data lake is installed.
 
-![](Historical-Reports-V2/media/image13.png)
+### Step 4: Install Historical Reports V2
 
-From the bucket list, select the ones with datalake in the name by
-checking the boxes to the left and the right:
+Install the Historical Reports V2 card and fill in these fields:
 
-![](Historical-Reports-V2/media/image14.png)
+| Field | What to enter |
+|---|---|
+| **Email** | An email address for the QuickSight administrator. QuickSight sends its invitation here. |
+| **UserName** | The QuickSight administrator's user name. An existing user is reused. Otherwise the install creates one. |
+| **AccountName** | Your QuickSight account name |
+| **ContactNumber** | A phone number, with the country code |
+| **FirstName**, **LastName** | A contact person for the QuickSight account |
 
-Click Finish and Click Finish again. This completes the setup of
-QuickSight, and you may now go back to ConnectPath.
+If your QuickSight account is not on an Enterprise edition, the install requests an Enterprise subscription with these details. This can change what AWS charges you.
 
-Go to Settings \> Integrations, and under the Historical Reports V2
-Powered by Amazon QuickSight Card click Deploy.
+The install takes several minutes, including a planned wait of 5 minutes. You don't need the Athena Views card. That card is for customers who query the data lake with their own reporting tool.
 
-Enter the details previously provided during the QuickSight setup in
-this box -- note that the E-Mail and Username can be the same but must
-be unique. The Time Zone should reflect the Time Zone that your primary
-report user will be based in. Once done click Deploy.
+### Step 5: Choose who can see each report
 
-![](Historical-Reports-V2/media/image15.png)
+Users need the **Reporting V2** permission to open the page. Set it in **Settings** > **Access Control** > **User Permissions**. See [Permission Groups](/Permission-Groups/).
 
-Deployment will complete within Approximately 10 minutes and once done
-the Status will show Deployed, much like the Datalake Powered by Amazon
-Athena Integration:
+Then choose the dashboards for each group:
 
-![](Historical-Reports-V2/media/image16.png)
+1. Go to **Settings** > **Access Control** > **Historical Reports Permissions**.
+2. Under **Please select a security group**, choose a group.
+3. Select **Access** for each dashboard the group can open.
+4. Choose **Save**.
 
-Now you may map your ConnectPath Permission Groups to specific
-QuickSight reports by going to Historical Reports V2 Permissions:
+Until you save a list for a group, its users can open every dashboard. After you save one, dashboards you did not select are greyed out. A dashboard you add later is also greyed out until you select it here.
 
-![](Historical-Reports-V2/media/image17.png)
+### Choose how QuickSight charges for viewing
 
-This completes the initial setup of the Feature.
+**QuickSight Pricing Mode** is in **Settings** > **Setup** > **Instance Details**. It appears after Historical Reports V2 is installed.
 
-Feature Usage
+| Option | When to use it |
+|---|---|
+| **Per Session** | The default. Everyone views dashboards through one read-only QuickSight user. |
+| **Prepaid Capacity** | Only if you have bought QuickSight session capacity from AWS. |
 
-Usage of the feature is relatively straightforward, there is a "V2" icon
-on the left hand side of the ConnectPath screen which will show you all
-of the QuickSight reports that you have access to:
+## Use
 
-![](Historical-Reports-V2/media/image18.png)
+### Open a report
 
-You may either click the row, and it will open the report within
-ConnectPath, or you may click Pop Out under the Action Column and it
-will open the report in a new window, Separate from ConnectPath.
+1. Choose **Historical Reporting V2** from the menu.
+2. Choose a dashboard to open it. To open it in a new browser tab instead, turn on **Pop Out** first.
+3. Use the controls at the top of the dashboard to change what it shows, such as the date range.
 
-An example of a report can be found below:
+To go back to the list, choose the back arrow.
 
-![](Historical-Reports-V2/media/image19.png)
+### How current the data is
 
-Reporting controls can be found at the top and allow for you to make
-changes to the inputs of the query, such as specifying a date range in
-this place. Note that dates are not inclusive, so if you are attempting
-to run a report for the current day, you will need to set the start and
-end dates to the prior and next day, as an example.
+QuickSight loads new data every 15 minutes. An open dashboard does not update by itself. Go back to the list and open it again to see newer data.
 
-Dashboards do not automatically refresh but can be refreshed by clicking
-the back button and clicking back into the Dashboard. Dashboards will
-also use your instance timezone when it comes to calculating any
-applicable timezone offsets.
+### Print or save as PDF
 
-Finally, existing Dashboards can be copied, or new Dashboards created
-and made available to ConnectPath from within the native QuickSight
-interface, if the naming convention of the Dashboard begins with
-connectpath.
+1. Turn on **Pop Out** and open the dashboard.
+2. Use the export option in the dashboard's toolbar.
 
-This concludes the setup and usage of the Historical Reports V2 feature.
+If this doesn't work, ask your QuickSight administrator to add the web address where you open ConnectPath to the allowed domains in QuickSight.
+
+### Add your own dashboards
+
+You can change a copy of a dashboard, or build a new one, in QuickSight. See [Customizing Historical Reports V2](/Customizing-the-out-of-the-box-Reporting-V2/).
+
+## Maintain
+
+These buttons are on the Historical Reports V2 card in **Settings** > **Addons** > **Integrations / Extensions**. You need **Integration** > **Edit** permission.
+
+### Reload report history
+
+**Reingest** reloads all history from the data lake. Dashboards keep showing the current data until it finishes, which can take a while.
+
+### Re-deploy the dashboards
+
+**Re-Deploy** installs the latest ConnectPath dashboards. Use it when a release note tells you to.
+
+> **Before you choose Re-Deploy:**
+>
+> - It deletes and recreates the ConnectPath dashboards. **Changes saved over one of them are lost.** Save your own versions under a new name.
+> - Dashboards are unavailable for at least 5 minutes.
+> - History drops to the last two days until you run a **Reingest**.
+
+1. Choose **Re-Deploy** and confirm.
+2. Fill in the same fields as in [step 4](#step-4-install-historical-reports-v2).
+3. When the card shows **Deployed**, choose **Reingest** to bring back the full history.
+
+### Uninstall
+
+You cannot uninstall Historical Reports V2 from inside ConnectPath. Contact [ConnectPath support](mailto:connectpathsupport@cloudhesive.com).
+
+Uninstalling the data lake also uninstalls Athena Views and Historical Reports V2. The data in your S3 buckets is kept. Before you uninstall the data lake, make sure Amazon Connect no longer uses the streams it created.
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| Reports are empty | Check [step 2](#step-2-connect-amazon-connect-to-the-streams). Then check that QuickSight can read the data lake buckets, as in [step 3](#step-3-set-up-quicksight). New data can take 15 minutes or more to appear. |
+| "Requires Data Lake" | Install the data lake first. |
+| "Quicksight subscription is required in your instance's region" | Sign up for QuickSight in the same Region as your Amazon Connect instance, then install again. |
+| **Historical Reporting V2** is not in the menu | Check that the card is installed and that the user has the **Reporting V2** permission. |
+| A dashboard is greyed out | Select it for the user's group in **Historical Reports Permissions**. |
+| Your own dashboard is not in the list | Check its name. See [Name your dashboard](/Customizing-the-out-of-the-box-Reporting-V2/#name-your-dashboard). |
+| History shows only the last two days | Choose **Reingest** on the card. |

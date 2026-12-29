@@ -1,5 +1,5 @@
 ---
-title: "Implementing Adhoc/Holiday Closures in ConnectPath"
+title: "Adhoc / Holiday Closures"
 permalink: /Implementing-Adhoc-Holiday-Closures-in-ConnectPath/
 layout: single
 toc: true
@@ -8,81 +8,67 @@ sidebar:
   nav: "docs"
 ---
 
-### Implementing Adhoc/Holiday Closures in ConnectPath
+Closure events close one or more queues for a holiday, a meeting or an emergency. You add a check to your contact flow once. After that, you manage closures in ConnectPath and don't need to change the flow.
 
-ConnectPath provides added functionality for administrators that wish to
-set flexible schedules in their Amazon Connect Contact Flows, such as
-specific dates/times or ranges of dates, typical of an organization's
-holiday schedule.
+## Before you start
 
-This is a two-part process with the first process encompassing the
-addition of a Lambda function, branch and (optional) prompt blocks
-within your Contact Flows -- typically where you would check a Schedule
-and the second process encompassing the creation of one or more Closure
-Events.
+You need:
 
-As far as editing your Contact Flow(s) goes, this will vary based on
-your specific implementation, but as mentioned above, you would
-typically set this after you have determined the queue to route your
-customers to, which is generally around where you would typically check
-your native Amazon Connect Schedules.
+- The **Hours of operations** permission: View, Create, Edit or Remove. See [Permission Groups](/Permission-Groups/).
+- **Timezone** set in [Instance Details](/instance-details/#account). All closure times use this time zone. You cannot create an event until it is set.
+- Access to edit and publish contact flows in Amazon Connect.
 
-This solution consists of 4 mandatory and 1 optional block. The
-mandatory blocks set the queue (which you are already doing and is used
-to illustrate the flow), invoking the schedule Lambda function included
-in your ConnectPath deployment, checking the results of the invocation
-of that function, optionally playing a text to speech prompt (which can
-be set in the Adhoc / Holiday Closure in ConnectPath), and disconnecting
-customers in the event the queue or queues are closed. You may customize
-this to do any number of items after the branch, for example, to perform
-an external transfer instead of a disconnect, or to play a fixed message
-NOT defined in the Adhoc / Holiday closure.
+## Step 1: Add the check to your contact flow
 
-![](./Implementing-Adhoc-Holiday-Closures-in-ConnectPath/media/image1.png)
+Do this in each contact flow that sends contacts to a queue you want to close.
 
-Unlike Adhoc / Holiday closures, this is intended to be a one-time
-change -- e.g. every time you create or edit an event in ConnectPath,
-you do not have to edit or otherwise update the Contact Flow.
+1. Add a **Set working queue** block and choose the queue. This must come before the check, because the check uses the contact's queue.
+2. Add an **Invoke AWS Lambda function** block. Choose the ConnectPath function named `dextr-<alias>-schedule`, where `<alias>` is your Amazon Connect instance alias.
+3. Add a **Check contact attributes** block. Set the namespace to **External** and the key to `isClosed`. Add two conditions: equals `true` and equals `false`.
+4. From `true`, add a **Play prompt** block. Set the text dynamically, with the namespace **External** and the key `tts`. This reads the message from the closure event.
+5. After the prompt, disconnect the contact. You can transfer it or send it to another flow instead.
+6. From `false` and **No Match**, continue with your normal routing. Do the same for the **Error** branch of the Lambda block, so that contacts are still served if the check fails.
+7. Save and publish the flow.
 
-Once the blocks have been integrated into your Contact Flows, you may
-move on to creating Adhoc / Holiday closure events within ConnectPath.
+The function returns these values:
 
-To access the Adhoc/Holiday Closures screen in ConnectPath, you will
-first click the Gear, followed by Adhoc / Holiday Closures. On this
-screen you will see Closures that are currently occurring, will occur in
-the future or have occurred in the past:
+| Key | Value |
+| --- | --- |
+| `isClosed` | `true` when a closure event is active for the queue, otherwise `false` |
+| `Reason` | The name of the active closure event |
+| `tts` | The **Text to Speech** message of the event, if it has one |
 
-![](./Implementing-Adhoc-Holiday-Closures-in-ConnectPath/media/image2.png)
+If an event has no message, the prompt has nothing to read. Connect the **Error** branch of the prompt block to the next step, or play a fixed prompt.
 
-For each schedule you will see a name, the date/time frame it takes
-effect, how many queues are assigned, if a text to speech value has been
-assigned, as well as have the option to edit or delete the schedule.
+## Step 2: Create a closure event
 
-Editing a schedule will open the same modal as creating a new closure
-event:
+1. Go to **Settings** > **Configuration** > **Adhoc / Holiday Closures**.
+2. Choose **New Closure Event**.
+3. Enter a name. Each event needs a different name.
+4. Choose the queues, or choose all of them.
+5. For a closure that lasts more than one day, turn on **Multiple days**.
+6. Choose the date. For a multi-day event, choose the start and end dates.
+7. Leave **All Day** on to close for the full day. To close for part of the day, turn it off and enter the start and end times.
+8. Enter a **Text to Speech** message if you want callers to hear one.
+9. Choose **Save**.
 
-![](./Implementing-Adhoc-Holiday-Closures-in-ConnectPath/media/image3.png)
+## Manage closure events
 
-In the model you may give the event a name (or edit the current name),
-select the queue or queues the event should cover (or select All to
-cover all queues), indicate whether the event covers a single or
-multiple days, and if it's an all-day event or not. The selection of
-multiple days and or all-day toggles will display or hide additional
-time fields or end dates, all of which are depicted in the screenshot
-above.
+The page lists events in three groups: **In Progress**, **Upcoming** and **Ended**. Each event shows its name, dates, number of queues and whether it has a text to speech message.
 
-You may save (or cancel your changes), and, if you choose to save you
-will note they are now depicted on the main Adhoc / Holiday closures
-screen.
+To find an event, type at least three characters of its name or of a queue name. You can edit or delete an event from the list.
 
-On an ongoing basis, users with permissions to the Home screen and
-related queues can see the open and close status of each queue without
-needing permissions to Adhoc / Holiday closures. To do this, from the
-Home screen, if you select the Queue Performance table, you'll see a
-column, Open, indicating the Adhoc / Holiday closure status of the given
-queue or queues:
+To reopen a queue early, delete the event.
 
-![](./Implementing-Adhoc-Holiday-Closures-in-ConnectPath/media/image4.png)
+## Check whether a queue is open
 
-This concludes both the initial setup, ongoing configuration and ongoing
-monitoring of the Adhoc / Holiday closures feature within ConnectPath.
+People who can see the [Home](/home/) page don't need the closures permission to check a queue. Open the queue performance table and look at the **Open** column.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| The queue does not close | The flow is published, the queue is set before the Lambda block, and the event includes that queue. |
+| The queue closes at the wrong time | **Timezone** in Instance Details. |
+| Callers hear no message | The event has a **Text to Speech** message, and the prompt uses **External** and `tts`. |
+| The function is not in the list | The function is added to your Amazon Connect instance under **Flows** > **AWS Lambda** in the AWS console. |
