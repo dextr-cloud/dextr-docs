@@ -27,7 +27,7 @@ Introducing ConnectPath Proactive Outreach, which includes a built-in outbound d
 
 ### Re-ingest option on V2 Historical Reporting QuickSight
 
-Added a Re-ingest option to the “V2 Historical Reporting QuickSight” deployment card. This option limits incremental data source refreshes to the last 2 days of new data, reducing the amount of data scanned for new data.
+Added a Re-ingest option to the “V2 Historical Reporting QuickSight” deployment card. Scheduled refreshes now cover only the last 2 days of data, which reduces the amount of data scanned. The Re-ingest option reloads all report history.
 
 ---
 

@@ -33,8 +33,6 @@ users. This E-Mail Address will be what you typically forward your
 public E-Mail Address to, and any Contact Flow that is compatible with
 Tasks is suitable for routing the E-Mail to your users.
 
-![](./E-Mail-Wizard/media/image1.png)
-
 In the second step, you will be prompted to enter an outbound E-Mail
 Address. This is the E-Mail that your customers will see and will
 generally be the E-Mail Address you are forwarding E-Mail from.
@@ -44,7 +42,7 @@ received by the customer when they first send an E-Mail to you and when
 the contact has been terminated by the agent, concluding the
 interaction.
 
-![](./E-Mail-Wizard/media/image2.png)
+![One Click Email Setup, step 2, with the outbound email address, initial response and final response](./E-Mail-Wizard/media/image2.png)
 
 Finally, on the last step, ConnectPath will attempt to create DNS
 records on you behalf and if it is unable to it will provide instruction
@@ -52,19 +50,15 @@ on which records need to be created. As DNS propogation is not
 immediate, visual indicators are also provided to confirm when DNS has
 been propogated and DNS ownership has been validated by SES:
 
-![](./E-Mail-Wizard/media/image3.png)
-
 ConnectPath will deploy the above configuration with CloudFormation and
 once the Stack has been deployed, the ConnectPath instance
 administrators will receive an E-Mail indicating the same:
-
-![](./E-Mail-Wizard/media/image4.png)
 
 After the Wizard has been completed, the E-Mail Webhook will be
 displayed under Webhooks, similar to the manual process, and further
 customization may be performed, if needed:
 
-![](./E-Mail-Wizard/media/image5.png)
+![Webhooks list with the 1-Click-Email webhook](./E-Mail-Wizard/media/image5.png)
 
 At this point you may validate the Configuration and Contact Flow by
 sending an E-Mail to the Inbound E-Mail Address you entered in the first
@@ -77,6 +71,6 @@ the Inbound E-Mail Address.
 To summarize, the end-to-end flow of E-Mail, once the above steps have
 been completed, will look like this:
 
-![](./E-Mail-Wizard/media/image6.png)
+![Email path from the customer, through the forwarding mail server and Amazon SES, to ConnectPath and back](./E-Mail-Wizard/media/image6.png)
 
 This concludes the setup of E-Mail using the E-Mail Wizard.

@@ -48,8 +48,6 @@ Announcements can now be delivered by Screen pop, Persistent Marquee, or display
 High level observability for one or more ConnectPath + Amazon Connect instances from a single interface. Usage, Cost
 Forecasting, Historical Agent and Queue Performance, Real-Time Agent and Queue Performance and more.
 
-[![Admin Portal](/assets/images/admin-portal.jpg)](/assets/images/admin-portal.jpg)
-
 ### Super Admin
 
 Allow users to see metrics for all queues regardless of their routing profile

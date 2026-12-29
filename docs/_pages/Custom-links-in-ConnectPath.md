@@ -1,5 +1,5 @@
 ---
-title: "Custom links in ConnectPath"
+title: "Custom Links"
 permalink: /Custom-links-in-ConnectPath/
 layout: single
 toc: true
@@ -8,45 +8,37 @@ sidebar:
   nav: "docs"
 ---
 
-### Custom links in ConnectPath
+Custom links add websites to the ConnectPath side navigation, so agents can open the tools they use without leaving ConnectPath. Go to **Settings** > **Setup** > **Custom Links**.
 
-In addition to CRM Integration, where a contact can trigger a custom URL
-be opened in an Iframe within ConnectPath, or in a separate Browser tab,
-ConnectPath also supports Custom links. Custom links allow customer
-administrators to specify one or more links that are presented as a sub
-menu under the "chain" icon on the left-hand side of ConnectPath:
+## Before you start
 
-![](./Custom-links-in-ConnectPath/media/image1.png)
+You need the **Custom Links** permission in your [permission group](/Permission-Groups/). View lets you open the page. Create, Edit and Remove must be granted separately.
 
-Upon clicking on one of the links, the link will be opened, as-is, in a
-new Browser Tab. Future capability will also allow the link to be opened
-as an Iframe within ConnectPath, like how a custom URL can be opened
-when a contact is received by way of the CRM Integration feature.
+Agents don't need this permission to use the links.
 
-Maintenance of this configuration can be delegated via Custom Links set
-of Permissions as depicted in the below screenshot. This permission does
-not impact how a general user experiences Custom links, only the
-permissions that may be delegated to a user as it relates to managing
-Custom links on behalf of those users. This can be accessed by clicking
-the Gear, then User Permissions, then the Permission Group that you wish
-to make this permission available to:
+## Add a link
 
-![](./Custom-links-in-ConnectPath/media/image2.png)
+1. Choose **Create**.
+2. Enter the **Tab name**. This is the text people see.
+3. Enter the **URL**. It must start with `https://`.
+4. Enter a **Group**. Type any name.
+5. Choose the **Type**.
+6. Choose whether to open the link in a **Browser Tab**.
+7. Choose **Create**.
 
-Once the user has been given the appropriate permissions, they may
-create a Custom link, update it, delete it, or test it. This can be
-accessed by clicking the Gear then Custom links:
+| Field | Option | Result |
+| --- | --- | --- |
+| **Type** | **Global** | Everyone sees the link. |
+| | **Private** | Only you see the link. |
+| **Browser Tab** | On | The site opens in a new browser tab. This is the default. |
+| | Off | The site opens inside ConnectPath. |
 
-![](./Custom-links-in-ConnectPath/media/image3.png)
+Some websites do not allow other applications to display them. If a site stays blank inside ConnectPath, turn on **Browser Tab**.
 
-Clicking the Create button in the top right-hand corner of the screen
-and you will be prompted to give the link a name, the URL, and a Type,
-the later which will be used to group links in a future release. Once
-done you may save, or in the case of updating an existing link, update,
-or cancel to cancel the change:
+## Change or remove a link
 
-![](./Custom-links-in-ConnectPath/media/image4.png)
+Use the actions in the list to test, edit or delete a link. After you edit a link, choose **Update**.
 
-This concludes the steps involved in assigning permissions to manage
-Custom links, creating Custom links and accessing Custom links within
-ConnectPath.
+## Links that start with http
+
+Links added in the past may start with `http://`. They still open in a new browser tab, but they do not open inside ConnectPath. Edit the link to use `https://`, or turn on **Browser Tab**.

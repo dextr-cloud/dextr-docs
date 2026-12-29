@@ -8,111 +8,84 @@ sidebar:
   nav: "docs"
 ---
 
-### CRM Integration
+A CRM integration opens a web page for the agent when a contact arrives. The page can be a CRM record, a knowledge base or your own application. It opens in a tab inside ConnectPath or in a new browser tab. You can put contact attributes in the address, so the page shows the right customer.
 
-ConnectPath supports fetching resources from external services, such as
-Customer Relationship Management (or CRM) systems. This fetch may
-consist of embedding the service within a tab in the Engage page of
-ConnectPath or opening the URL to the service in a new browser tab.
-Further, part or all the URL to the service may be substituted with the
-value found in one or more attributes, to form complex URLs.
+This integration only opens a page. To create or update CRM records from contacts, see [Microsoft Dynamics Integration](/Microsoft-Dynamics-Integration/) or [Salesforce](/salesforce/).
 
-Common examples of this include opening records in Salesforce,
-ServiceNow or even a custom application.
+## Before you start
 
-To get started, go to Settings, Integrations and click the Configure
-button under CRM Integration:
+- You need edit permission for **Integrations**. See [Permission Groups](/Permission-Groups/).
+- Check whether the site allows other sites to embed it. Many sites block this. If yours does, set **Browser Tab** to **Yes** in the settings below.
+- If you use attributes in the address, set them in your Amazon Connect flow before the contact reaches an agent.
 
-![](./CRM-Integration/media/rId20.png)
+## Add an integration
 
-This will show you previously configured CRM Integrations or allow you
-to create new CRM Integrations by clicking the Add Integration button:
+1. Go to **Settings** > **Addons** > **Integrations / Extensions**.
+2. On the **CRM Integration** card, choose **CONFIGURE**.
+3. Choose **Add Integration** and fill in the form.
+4. Save the integration, then [test it](#test-an-integration).
 
-![](./CRM-Integration/media/rId23.png)
+| Field | What to enter |
+|---|---|
+| **Name** | A name for the integration. Required. |
+| **Tab Name** | The name that agents see on the tab. Required, and it must be unique. |
+| Template list | Optional. Fills in **URL** with a starting address for Salesforce or ServiceNow. |
+| **URL** | The address to open. Required. |
+| **Type** | A label of your choice. Required. The value `CUSTOMER` has a special use: see [Open a page from a customer profile](#open-a-page-from-a-customer-profile). |
+| **Queues** | The queues that the integration applies to. Leave it empty for all queues. |
+| **Channels** | **Chat**, **Voice**, **Email**, **Sms** or **Task**. Leave it empty for all channels. |
+| **Direction** | **Inbound** or **Outbound**. Leave it empty for both. |
+| **Browser Tab** | **No** opens the page in a tab inside ConnectPath. **Yes** opens it in a new browser tab. |
 
-To add an integration, click the Add Integration button and you will be
-prompted to enter the following details:
+## Use contact attributes in the address
 
-![](./CRM-Integration/media/rId26.png)
+Put the attribute name in double curly braces. For example, if your flow sets an attribute called `customerId`:
 
-Name is the name of the integration, the Tab name is the name that will
-be displayed if the integration is not configured to open in a new
-browser tab and Type is for future use (grouping of like integrations).
+{% raw %}
+```
+https://crm.example.com/customers?id={{customerId}}
+```
+{% endraw %}
 
-The Template drop down allows you to select from pre-defined URL
-patterns commonly used in Salesforce and ServiceNow, but does not limit
-you to those patterns -- you may start with them and edit under the URL
-field:
+- The name must match the attribute exactly, including upper and lower case.
+- If the contact doesn't have the attribute, its place in the address is left empty.
 
-![](./CRM-Integration/media/rId29.png)
+Your flow can get a value from a Lambda function or from Customer Profiles and save it as an attribute. For example, it can look up the caller's number and save the CRM record ID.
 
-The URL field itself supports full substitution with attributes
-previously defined in Contact Flows, encased in double curly braces. For
-example, if you had a customerId attribute set in a contact flow you
-would reference it as {{customerId}}. If you wanted to pass it to an URL
-of <https://app.sample.com?id=>, the full URL field would look like
-[https://app.sample.com?id={{customerId}}](https://app.sample.com?id=%7b%7bcustomerId%7d%7d).
+## Use a template
 
-The attributes themselves, in the Contact Flows, may make use of Lambda
-based integrations and/or customer Profiles to resolve details such as
-the caller phone number to an ID value known by the CRM integration (an
-example of this would be looking up the callers phone number and getting
-their Salesforce record ID using the Amazon Connect Salesforce Lambda
-Package available here:
-<https://github.com/amazon-connect/amazon-connect-salesforce-lambda>.
+The templates cover Salesforce accounts, contacts, opportunities, leads and quotes, and ServiceNow accounts, contacts, incidents and cases.
 
-The final two options that may be configured are which queues the
-integration should apply to and whether the URL should be opened within
-ConnectPath or in a new tab. The application's compatibility with
-embedding will determine the later -- Salesforce, for example needs to
-be opened in a new tab, whereas Microsoft Dynamics does not.
+A template is only a starting point. After you choose one:
 
-Once configured, your integration configuration will look like this:
+1. Replace `yoursubdomainhere` with your own Salesforce or ServiceNow subdomain.
+2. Replace the sample text inside the double curly braces with the name of your own attribute.
+3. Open a real record in your CRM and compare its address with the one in **URL**.
 
-![](./CRM-Integration/media/rId26.png)
+## Limits
 
-After that you may test the integration by initiating a contact, in the
-examples below this is an inbound voice call.
+- You can have up to 20 integrations.
+- Each queue can have up to 5. An integration with no queue selected counts towards every queue.
 
-An application embedded in a tab of ConnectPath looks like this, and in
-this case we have not passed any attributes and simply opened the URL to
-the application:
+## Test an integration
 
-![](./CRM-Integration/media/rId37.png)
+1. In the list of integrations, choose **Test Integration**.
+2. If the address uses attributes, enter a sample value for each one.
+3. Choose **Test**.
 
-A simple sample application that simply passes the values of the
-attributes looks like this:
+If the page stays blank or shows an error, the site may be blocking embedding. Edit the integration and set **Browser Tab** to **Yes**.
 
-![](./CRM-Integration/media/rId40.png)
+Then test with a real contact in each channel you selected.
 
-The sample code to display this page is as follows:\
-\
-\<!DOCTYPE html\>
+## What agents see
 
-\<html\>
+- With **Browser Tab** set to **No**, the page appears as a tab in **Engage** while the contact is active.
+- With **Browser Tab** set to **Yes**, the page opens when the agent accepts the contact, or when an outbound call connects. The browser must allow pop-ups from ConnectPath.
 
-\<body\>
+## Open a page from a customer profile
 
-\<h2\>Get the current URL\</h2\>
+Set **Type** to `CUSTOMER`, in capitals, to open the page from a customer profile instead of from a contact:
 
-\<p id=\"demo\"\>\</p\>
-
-\<script\>
-
-document.getElementById(\"demo\").innerHTML =
-
-\"The full URL of this page is:\<br\>\" + window.location.href;
-
-\</script\>
-
-\</body\>
-
-\</html\>
-
-Finally, an example of an application opened in a new browser tab looks
-like this:
-
-![](./CRM-Integration/media/rId43.png)
-
-This concludes the configuration and validation of the CRM Integration
-and your ConnectPath users may begin using it.
+- The customer profile shows a button with the **Tab Name**. It opens the page in a new browser tab.
+- The values in double curly braces come from the customer profile's attributes, not from the contact.
+- The page doesn't open when a contact arrives.

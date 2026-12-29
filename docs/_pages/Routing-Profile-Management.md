@@ -1,48 +1,33 @@
 ---
-title: "Self-Service Routing Profile Management"
+title: "Change Your Routing Profile"
 permalink: /Routing-Profile-Management/
 layout: single
 toc: true
 toc_sticky: true
-sidebar: 
+sidebar:
   nav: "docs"
 ---
 
-ConnectPath supports the ability for a user to change his or her routing
-Profile without intervention from a privileged user. This capability is
-most often used by Contact Centers in which throughout a shift or work
-week, individual agent's responsibilities change, for example on
-Monday's an agent may handle Sales contacts and on Tuesdays an agent may
-handle Support contacts. With this capability the agent can make that
-determination and selection without engaging with a privileged user.
-This capability has its own permission, so that customers can determine
-which agents may make this change to themselves and which agents may
-not.
+A routing profile decides which queues and channels you receive contacts from. If your permission group allows it, you can change your own routing profile in ConnectPath.
 
-To get started, you will need to go to Settings and create either a new
-set of User Permissions or edit an existing set of user permissions. The
-permission users will need to take advantage of this feature is "Routing
-profile -- self":
+To change another person's routing profile, edit the person in [Users](/users/).
 
-![](./Routing-Profile-Management/media/image1.png)
+## Give people permission
 
-Once a user has been enabled with that feature, the user may see his or
-her current Routing Profile and Queue membership, or change his or her
-Routing Profile (and subsequently Queue membership) by clicking on the
-User Info link at the bottom of the Home screen:
+1. Go to **Settings** > **Access Control** > **User Permissions**.
+2. Open the permission group.
+3. Under **Users and Permissions**, give **Routing profile - self** the Edit permission.
+4. Save the group.
 
-![](./Routing-Profile-Management/media/image2.png)
+This permission is off until you grant it. People who have it can choose any routing profile in the instance. See [Permission Groups](/Permission-Groups/).
 
-Upon clicking User Info, the modal will expand and the Routing Profile
-can be changed by clicking on it:
+## Change your routing profile
 
-![](./Routing-Profile-Management/media/image3.png)
+1. Open [Home](/home/).
+2. Expand the **User Info** bar.
+3. Open the **Routing Profile** list. You can type to search it.
+4. Choose the profile.
 
-Upon clicking on it a selection of Routing Profiles will be displayed,
-and the user can select the appropriate one:
+The change applies immediately and ConnectPath shows a confirmation. The bar also lists the queues in your profile.
 
-![](./Routing-Profile-Management/media/image4.png)
-
-Once selected the selection will be updated in Amazon Connect and the
-agent will begin receiving contacts for Queues associated with that
-Routing Profile.
+If you can see your routing profile but cannot change it, your permission group does not allow it. Ask an administrator.

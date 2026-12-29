@@ -40,9 +40,7 @@ As soon as your DNS has been checked you will be needing a subdomain record of t
 
 - Head over to the Hosted zones section.
 - Click the registered domain name you will be using. In this case we're interested in working with "ConnectPath.cx" so we're doing follow up.
-[![DNS](/assets/images/EmailTask/hosted-zone.jpg)](/assets/images/EmailTask/hosted-zone.jpg)
 - You'll enter the Hosted Zone details. Click "Create Record" to start creating your subdomain.
-[![DNS](/assets/images/EmailTask/create-record.jpg)](/assets/images/EmailTask/create-record.jpg)
 - The record name is going to be the prefix of your subdomain. In this example we will be using **test**, which will be followed by **ConnectPath.cx** for a subdomain of **test.ConnectPath.cx**.
 - The required record type is going to be MX which specifies mail servers.
 - The recommended value is going to be "10 inbound" followed by your email provider SMTP (Simple Mail Transfer Protocol) endpoint. If you're using Workmail then your SMTP is region dependent, so you can check it in this page: https://docs.aws.amazon.com/workmail/latest/userguide/using_IMAP.html. Because "ConnectPath.cx" lives in us-west-2 (Oregon),the final value would be: "10 inbound-smtp.us-west-2.amazonaws.com.".
@@ -70,8 +68,6 @@ Once the organization has been created, you're required to verify ownership of d
 [![DNS](/assets/images/EmailTask/add-domain.jpg)](/assets/images/EmailTask/add-domain.jpg)
 - We're required to create more records (they provide the type, record name and required value). Since we're using Route 53 to host our main domain, this can be automatically updated by clicking "Update all in Route 53". If not, you're required to create these records inside of Route 53 Hosted zones (Refer to step 2). Since we already created the MX type, we only need to create two more records, a "TXT" and another one of type "CNAME" using the values they provide (Type, Record name, Value). The verification step can take a while.
 
-[![DNS](/assets/images/EmailTask/update-records.jpg)](/assets/images/EmailTask/update-records.jpg)
-
 Now that domains are verified, you need to create an email with your subdomain.
 
 [![DNS](/assets/images/EmailTask/verified-domain.jpg)](/assets/images/EmailTask/verified-domain.jpg)
@@ -81,11 +77,7 @@ Now that domains are verified, you need to create an email with your subdomain.
 - Add details for user (Username, First Name, Last Name, Display name).
 - In the next step, set up email address and password. For domain remember to choose the subdomain (test.ConnectPath.cx), so at the end we will be having "testemail@test.ConnectPath.cx".
 
-[![DNS](/assets/images/EmailTask/add-user.jpg)](/assets/images/EmailTask/add-user.jpg)
-
 - You're required to create or have another email for your company contact, which will be the one to receive emails from the customers side. Remember to set up it up this time with your original domain, which following our example would be "ConnectPath.cx". For this example we created **customertestsupport@ConnectPath.cx**
-
-[![DNS](/assets/images/EmailTask/customer-test.jpg)](/assets/images/EmailTask/customer-test.jpg)
 
 
 #### 4 - Redirecting email
@@ -109,8 +101,6 @@ For email tasks to work you need to provide a Contact Flow to Amazon Connect. Yo
 - Choose the option to import an existing flow from the top right corner dropdown.
 - Publish the contact flow once you've modified the queues to suit your call center.
 
-[![DNS](/assets/images/EmailTask/contact-flow.jpg)](/assets/images/EmailTask/contact-flow.jpg)
-
 - Once published, per queue you also need to confirm that the number of tasks that an agent can handle is set to 1.
 
 #### 6 - Webhook creation. ConnectPath
@@ -124,9 +114,7 @@ Now that you have email and contact flow set up, you're ready to configure the w
 [![DNS](/assets/images/EmailTask/first-step.jpg)](/assets/images/EmailTask/first-step.jpg)
 - Set Region your instance is IN
 - Set S3 bucket name (pre-requisites). This can be retrieved in Settings -> Instance Details
-[![DNS](/assets/images/EmailTask/reporting bucket.jpg)](/assets/images/EmailTask/reporting bucket.jpg)
 - Set SMTP configuration
-[![DNS](/assets/images/EmailTask/second-step.jpg)](/assets/images/EmailTask/second-step.jpg)
 - Select the Contact flow
 - Setup Auto Responders
 - Create
@@ -144,7 +132,6 @@ Now you're required to create a rule receipt condition inside of SES from the AW
 - You will be asked for a Rule name (enter one). For the first step you can leave both "Status" and "Spam and virus scanning" Enabled. Click Next.
 [![DNS](/assets/images/EmailTask/rule-settings.jpg)](/assets/images/EmailTask/rule-settings.jpg)
 - Click "Add new recipient condition" and enter the email with the subdomain you created. Following the example the resulting condition: "testemail@test.ConnectPath.cx".
-[![DNS](/assets/images/EmailTask/recipient-condition.jpg)](/assets/images/EmailTask/recipient-condition.jpg)
 - For Step 3 "Add actions" you'll want two actions:
     - **Deliver to Amazon S3 bucket** (you can create another one or use the existing one from your Connect Instance, which you can check by going to ConnectPath Settings -> Instance Details -> Reporting Bucket) where emails will be stored, and for "Object key prefix" you need to write "dextr/email".
     - Add another action, which is going to be **Invoke AWS Lambda function** and the chosen function will have the following format: ***ConnectPath-instanceAlias-webhookHandler-email***. The invocation type should be "Event invocation".

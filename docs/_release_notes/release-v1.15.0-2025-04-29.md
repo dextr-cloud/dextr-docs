@@ -19,7 +19,7 @@ nav: "docs"
 
 ----
 
-### Activity Notes can be tied to a specific Contact or to the account in general. In the Contact Details and Activity Details screens you will not have 3 tabs on the left hand side, the Default view is Activity Notes for the specific Contact (Shown with the Contact ID).  You can uses the Arrows on the left and right side to Navigate between tabs (Activity notes for the Caller tied to the phone number), and Recent Activity
+### Activity Notes can be tied to a specific Contact or to the account in general. In the Contact Details and Activity Details screens you will now have 3 tabs on the left hand side, the Default view is Activity Notes for the specific Contact (Shown with the Contact ID).  You can uses the Arrows on the left and right side to Navigate between tabs (Activity notes for the Caller tied to the phone number), and Recent Activity
 CS0029675
  
 ----
@@ -41,11 +41,11 @@ CS0031976
 
 ----
 
-### Support for Multiple Task Templates (now selectable from a drop down list). When Selecting to create a Task, user will not be presented with a list of Task Templated to choose from
+### Support for Multiple Task Templates (now selectable from a drop down list). When Selecting to create a Task, user will now be presented with a list of Task Templates to choose from
 
 ----
 
-### When using Pinpoint SMS integration, add a “Create Char” button to allow the generation of a SMS session with a customer
+### When using Pinpoint SMS integration, add a “Create Chat” button to allow the generation of a SMS session with a customer
 To enable to the services the configurations in Instance Settings
 
 ----

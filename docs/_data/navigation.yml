@@ -12,109 +12,166 @@ main:
 docs:
   - title: Getting Started
     children:
+      - title: "Overview"
+        url: /
       - title: "Onboarding"
         url: /onboarding/
       - title: "Login"
         url: /login/
-      - title: "Enabling Notifications"
-        url: /notification/
-      - title: "Implementing Live Look in your Amazon Connect Instance"
-        url: /update-live-look/
-      - title: "Implementing Adhoc/Holiday Closures in your Amazon Connect Instance"
-        url: /Implementing-Adhoc-Holiday-Closures-in-ConnectPath/
+      - title: "System Requirements"
+        url: /system-requirements/
+      - title: "Best Practices"
+        url: /best-practices/
+      - title: "FAQ"
+        url: /faq/
 
-  - title: ConnectPath Dashboard
+  - title: Agent Desktop
     children:
       - title: "Home"
         url: /home/
-      - title: "Queue Management"
-        url: /queue-management/
       - title: "Engage"
         url: /engage/
-      - title: "Activity Search"
-        url: /activity/
-      - title: "Historical Reporting"
-        url: /historicalReports/
+      - title: "Phone"
+        url: /engage-phone/
+      - title: "Chat"
+        url: /engage-chat/
+      - title: "Email"
+        url: /engage-email/
+      - title: "SMS"
+        url: /engage-sms/
+      - title: "Tasks"
+        url: /tasks/
+      - title: "Video Calls"
+        url: /Video-Channels/
+      - title: "Contact Panel"
+        url: /contact-panel/
+      - title: "Live Lens"
+        url: /live-lens/
+      - title: "Team Status"
+        url: /teamStatus/
       - title: "Directory"
         url: /directory/
-      - title: "Users"
-        url: /users/
-      - title: "Settings"
-        url: /settings/
-      - title: "Team Status Drawer"
-        url: /teamStatus/
+      - title: "Incoming Contact Alerts and Ringtones"
+        url: /notification/
+      - title: "My Preferences"
+        url: /my-preferences/
+      - title: "Change Your Routing Profile"
+        url: /Routing-Profile-Management/
+
+  - title: Supervisors
+    children:
+      - title: "Queues"
+        url: /queue-management/
+      - title: "Active Contacts Registry"
+        url: /active-contacts-registry/
+      - title: "Monitor and Barge In on Contacts"
+        url: /Enabling-Silent-Monitoring/
       - title: "SwarmControl"
         url: /swarmcontrol/
-      - title: "SwarmControl - connect your ACXD agents"
+      - title: "SwarmControl: Connect Your ACXD Agents"
         url: /swarmcontrol-acxd-setup/
+      - title: "Activity Search"
+        url: /activity/
+      - title: "Historical Reports V2"
+        url: /Historical-Reports-V2/
+      - title: "Customize Historical Reports V2"
+        url: /Customizing-the-out-of-the-box-Reporting-V2/
+      - title: "Historical Reporting (Older Version)"
+        url: /historicalReports/
+      - title: "Proactive Outbound Engagement"
+        url: /proactive-outbound-engagement/
 
   - title: Settings
     children:
-      - title: "Multi Level Dispositions"
-        url: /mld/
-      - title: "Scripts (Pre-Canned Responses)"
-        url: /Configuring-Scripts/
-      - title: "Self-Service Routing Profile Management"
-        url: /Routing-Profile-Management/
-      - title: "Custom Links"
-        url: /Custom-links-in-ConnectPath/
-      - title: "Post Contact Surveys"
-        url: /Post-Contact-Surveys/
-      - title: "Enabling Native Amazon Connect Silent Monitoring and Barge-In"
-        url: /Enabling-Silent-Monitoring/
+      - title: "Settings Overview"
+        url: /settings/
+      - title: "Instance Details"
+        url: /instance-details/
+      - title: "Users"
+        url: /users/
       - title: "Permission Groups"
         url: /Permission-Groups/
+      - title: "Announcements"
+        url: /announcements/
+      - title: "Dispositions"
+        url: /dispositions/
+      - title: "Scripts"
+        url: /Configuring-Scripts/
       - title: "Smart Replies"
-        url: /smartscripts/
+        url: /smart-replies/
+      - title: "Post Call Surveys"
+        url: /Post-Contact-Surveys/
+      - title: "Custom Links"
+        url: /Custom-links-in-ConnectPath/
+      - title: "Adhoc / Holiday Closures"
+        url: /Implementing-Adhoc-Holiday-Closures-in-ConnectPath/
+      - title: "Disaster Recovery"
+        url: /disaster-recovery/
 
-  - title: Integrations and Webhooks
+  - title: Integrations
     children:
       - title: "E-Mail Wizard"
         url: /E-Mail-Wizard/
       - title: "Manual E-Mail Configuration"
         url: /emailTask/
-      - title: "Outbound E-Mail using Microsoft Office 365 OAUTH"
+      - title: "Outbound E-Mail with Microsoft 365"
         url: /Microsoft-Office-365-OAUTH/
-      - title: "Outbound E-Mail using Google OAUTH"
+      - title: "Outbound E-Mail with Google"
         url: /Configuring-Google-OAUTH-for-Outbound-E-Mail/
+      - title: "Alternate Email Sender"
+        url: /alternate-email-sender/
       - title: "Outbound SMS"
         url: /outbound-sms/
-      - title: "Pinpoint SMS ConnectPath (Chat) Integration"
+      - title: "Pinpoint SMS (Chat) Integration"
         url: /smspinpoint/
-      - title: "Microsoft Teams Integration"
+      - title: "Microsoft Teams"
         url: /Microsoft-Teams-Integration/
-      - title: "Microsoft Dynamics Integration"
+      - title: "Microsoft Dynamics"
         url: /Microsoft-Dynamics-Integration/
+      - title: "Salesforce"
+        url: /salesforce/
       - title: "CRM Integration"
         url: /CRM-Integration/
-      - title: "Video Channel"
-        url: /Video-Channels/
-      - title: "Caller Blocking"
-        url: /caller-blocking/
-      - title: "Anonymous Caller Blocking"
-        url: /Setting-up-a-block-on-Anonymous-callers/
-      - title: "API"
-        url: /api/
-      - title: "Setting Up Historical Reports V2"
-        url: /Historical-Reports-V2/
-      - title: "Customizing Historical Reports V2"
-        url: /Customizing-the-out-of-the-box-Reporting-V2/
-       
-  - title: Advanced Topics
+      - title: "Gryphon AI"
+        url: /gryphon-ai/
+      - title: "Block Callers"
+        url: /block-callers/
+
+  - title: Administration
     children:
+      - title: "ConnectPath Admin Portal"
+        url: /admin-portal/
+      - title: "Update Your ConnectPath Stack"
+        url: /update-stack/
       - title: "ConnectPath Architecture"
         url: /architecture/
-      - title: "Supplementary Setup Steps"
-        url: /setup-guide/
-      - title: "Use an existing Kinesis Stream"
+      - title: "Set Up Live Look in Your Flows"
+        url: /update-live-look/
+      - title: "Use an Existing Kinesis Stream"
         url: /kinesis/
-      - title: "Dextr Legacy to ConnectPath Migration"
-        url: /migration/
-      - title: "Updating ConnectPath Lambda Function Runtime Version"
-        url: /update-lambda/
-      - title: "Turning Off Exclusive Control of Audio Devices"
-        url: /Turning-Off-Exclusive-Control-of-Audio-Devices/
+      - title: "CCP Logs in Your AWS Account"
+        url: /ccp-logs/
+      - title: "Usage History"
+        url: /usage-history/
+      - title: "Uninstall ConnectPath"
+        url: /uninstall/
+
+  - title: Support
+    children:
+      - title: "Support"
+        url: /support/
+      - title: "Troubleshooting"
+        url: /troubleshooting/
       - title: "Endpoint Test Troubleshooting"
         url: /endpoint-test-troubleshooting/
       - title: "ConnectPath Log Generation"
         url: /ConnectPath-Log-Generation/
+      - title: "Turning Off Exclusive Control of Audio Devices"
+        url: /Turning-Off-Exclusive-Control-of-Audio-Devices/
+      - title: "Release Notes"
+        url: /release-notes/
+
+  - title: API
+    children:
+      - title: "API"
+        url: /api/

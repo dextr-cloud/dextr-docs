@@ -1,5 +1,5 @@
 ---
-title: "Video Channels"
+title: "Video Calls"
 permalink: /Video-Channels/
 layout: single
 toc: true
@@ -8,115 +8,56 @@ sidebar:
   nav: "docs"
 ---
 
-### Video Channels
+Agents can have video calls with customers on the **Video** tab of the **Engage** page. There are two ways to offer video:
 
-ConnectPath supports Video Calling via the Amazon Chime SDK by setting
-up the requisite infrastructure within the same AWS Account as your
-Amazon Connect Instance. Chime Video Calling may be used either
-concurrently with Amazon Connect Voice or independently, based on the
-requirements and workflow of your organization.
+| | Amazon Connect video | Video through Amazon Chime |
+| --- | --- | --- |
+| How it starts | The customer starts a call from your website or app, and it arrives like any other call | The agent creates a meeting and sends the customer a link |
+| Setup in ConnectPath | None | Install a card and give agents permission |
+| Setup in AWS | Set up in-app, web, and video calling in Amazon Connect | None. The card creates what it needs. |
 
-Setup is a two-part process that involves deploying the requisite
-infrastructure (which can be performed entirely within ConnectPath) and
-granting permissions to use the feature to one or more permission
-groups.
+## Amazon Connect video
 
-As this feature uses additional AWS Services, it will incur costs,
-billed by AWS to your AWS Account.
+Set up [in-app, web, and video calling](https://docs.aws.amazon.com/connect/latest/adminguide/inapp-calling.html) in Amazon Connect.
 
-To get started, go to Settings, Integrations and under the Amazon
-Chime Logo, Click Deploy:
+When a call can carry video, the agent sees *"This call has video capabilities. To join the meeting click here."* The video opens on the **Video** tab. The Amazon Chime card and the **Video** permission are not needed.
 
-![](./Video-Channels/media/image1.png)
+## Video through Amazon Chime
 
-Click Deploy again to confirm that you wish to deploy:
+### Before you start
 
-![](./Video-Channels/media/image2.png)
+- You need permission to edit integrations.
+- The card creates resources in your AWS account, including a CloudFront distribution and an S3 bucket for the customer's meeting page. AWS charges you for them and for Amazon Chime usage.
+- Your network must allow the Amazon Chime hosts in [System Requirements](/system-requirements/#amazon-chime).
 
-You will see the status has changed to Deploying:
+### Install the card
 
-![](./Video-Channels/media/image3.png)
+1. Sign in to the [ConnectPath Admin portal](/admin-portal/) and open your instance.
+2. Open the **Upgrade/Install** tab.
+3. Under **Integrations**, find **Video Calling via Amazon Chime** and install it.
+4. Wait for the installation to finish.
 
-Once done Deploying, you will see that the status has changed to
-Deployed:
+If you don't see the Integrations section there, choose **Deploy** on the card in ConnectPath (Settings > Addons > Integrations / Extensions).
 
-![](./Video-Channels/media/image4.png)
+### Give agents permission
 
-Deployment of the requisite infrastructure is performed via
-CloudFormation, and the resulting infrastructure is a CloudFront
-distribution, S3 Bucket and simple serverless application that is
-intended to host the customer-facing side of the solution, including
-joining the already-in-progress meeting. The customer-facing assets are
-designed to be rebranded and may be done so either independently or with
-the support of CloudHesive.
+1. In ConnectPath, go to **Settings > Access Control > User Permissions** and edit the agents' permission group.
+2. Under **Channel**, turn on **Video**.
+3. Save.
 
-After this step, for each group of users that you wish to give access to
-the feature, you will need to add the permission to their permission
-group. The permission is named Video can be found in the Channel
-section:
+### Start a video call
 
-![](./Video-Channels/media/image5.png)
+1. On the **Engage** page, open the **Video** tab.
+2. Choose **Create Meeting**. The meeting starts, with your audio and video connected.
+3. Copy the link next to **Meeting Info**.
+4. Send the link to the customer by email or SMS. To start a new SMS or email from ConnectPath, **Outbound messages** must be set up in **Instance Details**. See [Engage: SMS](/engage-sms/) and [Engage: Email](/engage-email/).
 
-Once setup, agents will see a new Tab under the Engage page, Video. By
-going to this tab, the agent may start a Video Call or return to a
-previously started Video Call.
+Use the controls next to the video to mute, turn the camera on or off, share your screen, choose devices, or end the meeting.
 
-Starting the Video Call is as simple as clicking the Create Meeting
-button:
+### What the customer does
 
-![](./Video-Channels/media/image6.png)
+1. Open the link. It opens in the customer's browser, on a computer or a phone.
+2. Choose **Join Meeting**.
+3. Allow the browser to use the microphone and camera.
 
-Once created, the meeting will start immediately for the agent,
-connecting his/her audio and video. The agent video will be displayed on
-the top right-hand corner with most of the screen being reserved for the
-customer.
-
-Basic meeting controls are found on the left-hand side that allow for
-control of audio, video, screen sharing, and audio/video devices as well
-as a button to end the meeting (in red).
-
-The meeting details can be copied and sent via E-Mail or SMS, if
-configured, within ConnectPath. Click the copy icon next to the Meeting
-Info before proceeding to the next step.
-
-![](./Video-Channels/media/image7.png)
-
-In this example, we will send the meeting details via SMS, using
-ConnectPath, by going to the Tasks tab and clicking the SMS button:
-
-![](./Video-Channels/media/image8.png)
-
-After clicking the SMS button, you will be prompted to provide the phone
-number of the person you wish to SMS.
-
-![](./Video-Channels/media/image9.png)
-
-This will initiate an SMS conversation, and once you click on the
-conversation, you may paste the previously copied meeting details and
-send them to the customer:
-
-![](./Video-Channels/media/image10.png)
-
-From the customer perspective (in this example an Apple iPhone), he or
-she may click the link to join the meeting and it will be opened in
-their default web browser (in this example Safari):
-
-![](./Video-Channels/media/image11.png)
-
-The customer may then click the Join Meeting button and at that point he
-or she will be prompted to share their Microphone and Camera with the
-Application:
-
-![](./Video-Channels/media/image12.png)
-
-Once the customer joins the meeting, he or she will see the agent's
-video but not his or her own video:
-
-![](./Video-Channels/media/image13.png)
-
-By scrolling down, the audio and video settings can be changed, or the
-meeting can be ended:
-
-![](./Video-Channels/media/image14.png)
-
-This concludes the setup and use of Video Calling in ConnectPath.
+The customer can change audio and video settings, or leave the meeting, from the same page.

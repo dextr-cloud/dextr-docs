@@ -32,14 +32,10 @@ There are a number of updates in this version that we hope you like, and some of
 
 Enhanced activity reporting with improved recording playback and/or chat transcription review. From within Activity page, clicking the details button shows a richer metric view and ability to follow the life cycle of the interaction as well as any previous interactions from the same customer. 
 
-[![Activity Details](/assets/images/activity-detail.jpg)](/assets/images/activity-detail.jpg)
-
 ----
 
 ### Activity Notes
 
 Easily leave notes for a specific contact that is being displayed to any new interactions with the same contact. Notes can be created and reviewed by customer endpoint or contact ID. 
-
-[![Activity Notes](/assets/images/activity-notes.jpg)](/assets/images/activity-notes.jpg)
 
 ----

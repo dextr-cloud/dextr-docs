@@ -1,229 +1,103 @@
 ---
+title: "ConnectPath Architecture"
 permalink: /architecture/
-title: "ConnectPath - Architecture, Operations and Security"
+layout: single
+toc: true
+toc_sticky: true
+sidebar:
+  nav: "docs"
 ---
 
-The purpose of this document is to provide a high level overview of the
-Architecture, Operations and Security of the Customer-Deployed
-Components that comprise ConnectPath.
+ConnectPath is a software service that works with the Amazon Connect instance in your own AWS account. Part of it runs in ConnectPath's AWS account, and part of it runs in yours. This page describes the part in your account: what it is, what it is for, and what you are responsible for.
 
-Architecture
+## How it fits together
 
-[![Architecture](/architecture/media/image1.png)](/architecture/media/image1.png)
+To work with your Amazon Connect instance, ConnectPath needs access and permissions. An Identity and Access Management (IAM) role and in-line policy provide them. A CloudFormation template creates the role during [onboarding](/onboarding/), together with the resources on this page.
 
-ConnectPath is delivered as a SaaS Platform that integrates with your
-Amazon Connect Instance in your Amazon Web Services Account. As such we
-require access and permissions, facilitated through an Identity and
-Access Management (IAM) Role and in-line Policy which is deployed via a
-CloudFormation template (in addition to the services listed below)
-during the onboarding process.
+1. Amazon Connect sends contact records and agent events to a Kinesis data stream. Amazon EventBridge adds contact events.
+2. Lambda functions in your account read the data, store it in DynamoDB, and send updates to ConnectPath.
+3. Your users see the result in the ConnectPath app.
 
-The cost of these services is negligible in comparison to Amazon Connect
-usage, with the most expensive service, DynamoDB, estimated to cost 1.00
-USD/User/Month. Deployment of these services within your AWS Account
-allows you to keep your data within your AWS account. In certain
-circumstances we can assist in tuning your data access and storage
-patterns to decrease these costs if you find they do not align with the
-above.
+Contact data, reports, and attachments that ConnectPath stores in DynamoDB and S3 stay in your AWS account. AWS bills you for the resources in your account.
 
-The following AWS Services are created by ConnectPath an/or utilized by
-ConnectPath to deliver the functionality of the service. Note that the
-services created by ConnectPath will either contain Dextr or ConnectPath
-in the name.
+## Names
 
--   Amazon Connect Instance
+The CloudFormation stack is named `dextr-<alias>`, where `<alias>` is your Amazon Connect instance alias. Most resources in it start with the same name. "Dextr" is an earlier name for ConnectPath.
 
-    -   Created by you, the customer
+The resources below are those in the current stack version. An older stack can have fewer. To get the current version, see [Update your ConnectPath stack](/update-stack/).
 
-    -   No quotas are explicitly required to be increased in order for
-        ConnectPath to function but note that for Non-Voice Channels
-        ConnectPath utilizes Tasks and therefore you want to ensure that
-        your maximum concurrent Task Quota is adjusted to account for
-        your anticipated Maximum concurrent Tasks (which equates to your
-        Maximum Concurrent Agents). Generally speaking:
+## AWS services in your account
 
-        -   Routing Profiles that support SMS, Fax and E-Mail Queues
-            should limit concurrent tasks to 1 per Agent.
+| Service | Created by | Used for |
+| --- | --- | --- |
+| Amazon Connect | You | Your contact center |
+| IAM | Stack | The role that ConnectPath uses, and one or more roles for the Lambda functions |
+| Amazon EventBridge | Stack | A rule that forwards Amazon Connect contact events and Contact Lens events, an event bus for ConnectPath, and schedules |
+| Amazon Kinesis Data Streams | Stack, or your own stream | Contact records and agent events |
+| AWS Lambda | Stack | Processing. See [Lambda functions](#lambda-functions). |
+| Amazon SQS | Stack | Queues between the functions, and queues for messages that failed |
+| Amazon DynamoDB | Stack | ConnectPath data, and a second table for Live Lens |
+| Amazon S3 | Stack | Reports and channel attachments |
+| Amazon API Gateway | Stack | The WebSocket connection for [Live Lens](/live-lens/) |
+| AWS KMS | Stack | The encryption key for the Live Lens table |
+| Amazon CloudWatch | Stack | Logs and alarms |
+| AWS Backup | Stack | Daily backups of the DynamoDB tables |
+| Amazon SES | You, or the email setup | The [email channel](/E-Mail-Wizard/), if you use it |
 
-        -   Limits on number of concurrent contacts in Queue (set at the
-            Queue or Contact Flow) will cause Amazon Connect to reject
-            any concurrent SMS, Fax and E-Mail contacts that exceed this
-            value.
+You do not need to create the EventBridge rule by hand. You also do not need to raise AWS quotas for ConnectPath itself. If you use SMS or email channels that create tasks, set your Amazon Connect quota for concurrent tasks to match your expected volume.
 
-    -   ConnectPath also has some helper Contact Flows that you may opt
-        to integrate into your existing Contact Flows to take advantage
-        of some of ConnectPath's capabilities. These include:
+Integrations that you install, such as [SwarmControl](/swarmcontrol/), Historical Reports V2, or [video calls](/Video-Channels/), add more resources.
 
-        -   Livelook Attributes
+### Lambda functions
 
-        -   Holiday Schedule Open/Close Branches
+These functions are always present. Each name starts with `dextr-<alias>-`.
 
-        -   Directory Lookup Attributes
+| Function | Purpose |
+| --- | --- |
+| `streamHandler` | Reads the Kinesis stream and passes on each event |
+| `streamAgentProc` | Processes agent events |
+| `strSubCtr`, `strSubConnect`, `strSubProfile` | Process contact records, contact events, and related updates |
+| `schedule` | Checks [holiday and ad hoc closures](/Implementing-Adhoc-Holiday-Closures-in-ConnectPath/) from your flows |
+| `addCallToQueue` | Used by older flows for Live Look. New flows use [contact attributes](/update-live-look/) instead. |
+| `generalDaemon` | Runs scheduled work |
+| `heartbeat` | Reports the stack's health and version to ConnectPath |
+| `updater` | Installs [stack updates](/update-stack/) |
+| `llWsAuth`, `llWsConnect`, `llWsDisconnect`, `llWsDefault` | Handle Live Lens connections |
+| `llIngest`, `llBroadcast` | Process Live Lens transcripts and send them to users |
 
-        -   Malicious Call Blocking
+If SwarmControl is enabled on the stack, it adds `llAiControl` and `llEscalation`. Email webhook channels add a function with `webhookHandler` in its name.
 
-        -   E911 Lookup Attributes
+Do not change these functions, their runtime, or their triggers by hand. Stack updates manage them.
 
-        -   Outbound SMS and E-Mail Flows
+### Kinesis
 
-    -   CollectPath also makes use of Attributes -- fixed names with
-        customer configurable values or fixed names/values used for
-        integration purposes. Examples of those include:
+The stack creates one stream with one shard, 24 hours of retention, and KMS encryption. This suits most contact centers. To use a stream that you already have, see [Use an Existing Kinesis Stream](/kinesis/).
 
-        -   LiveLook - <https://docs.connectpath.cx/update-live-look/>
+### DynamoDB
 
-        -   Webhook Channels
+The tables use on-demand capacity and are encrypted. Do not read from or write to them directly.
 
-        -   Chat Transcripts/Activities
+### S3
 
-        -   Hydration
+The bucket has versioning turned on. Objects move to the S3 Glacier Instant Retrieval storage class after 2,555 days (about 7 years).
 
-    -   Finally, ConnectPath may make use of the following API families
-        to integrate with Amazon Connect:
+## Backups
 
-        -   User Management
+| Data | What the stack does | What you do |
+| --- | --- | --- |
+| DynamoDB | Backs up both tables every day with AWS Backup, and keeps each backup for 30 days. Point-in-time recovery is also on for the main table. | Add your own backups if you must keep data for longer. |
+| ConnectPath S3 bucket | Keeps earlier versions of objects | Back it up in line with your own policies. |
+| Amazon Connect S3 bucket (recordings and transcripts) | Nothing | Back it up in line with your own policies. |
 
-        -   Queue/Routing Profile Management
+## Third-party services
 
-        -   Metric Ingestion
+| Service | Used for | Required |
+| --- | --- | --- |
+| Twilio STUN and TURN | Audio for agent-to-agent calls and supervisor monitoring | Yes, included with ConnectPath |
+| Twilio | SMS, MMS, and WhatsApp channels | No. You use your own account. See [Outbound SMS](/outbound-sms/). |
 
--   Amazon EventBridge
+## Security reviews
 
-    -   Mandatory, Created by Customer -
-        <https://docs.connectpath.cx/setup-guide/>
+ConnectPath has completed an AWS [Foundational Technical Review](https://aws.amazon.com/partners/foundational-technical-review/). You can check this on the [CloudHesive partner profile](https://partners.amazonaws.com/partners/001E000000qK5f6IAC/CloudHesive).
 
-    -   No quotas are explicitly required to be increased in order for
-        ConnectPath to function
-
-    -   Triggered by Connect Contact and Contact Lens Events and sent to
-        Kinesis Data Stream
-
--   Amazon Kinesis Data Streams (KDS)
-
-    -   Mandatory, Created by CloudFormation, however, customers may opt
-        to utilize an existing Kinesis Data Stream (KDS), in the event
-        that they have already configured a Kinesis Data Stream (KDS)
-        and are utilizing it for other integrations -
-        <https://docs.connectpath.cx/kinesis/>
-
-    -   No quotas are explicitly required to be increased in order for
-        ConnectPath to function
-
-    -   Created with provisioned capacity, 1 shard and 1 day of
-        retention, which is generally suitable for the volume
-        requirements of the majority of ConnectPath use cases
-
--   AWS Lambda
-
-    -   Mandatory, Created by CloudFormation
-
-    -   No quotas are explicitly required to be increased in order for
-        ConnectPath to function
-
-    -   Comprised of the following mandatory functions:
-
-        -   generalDaemon
-
-            -   Used for internal task scheduling
-
-        -   addCallToQueue
-
-            -   Previously used as a helper in Contact Flows in support
-                of the LiveLook feature
-
-        -   schedule
-
-            -   Currently used as a helper in Contact Flows in support
-                of the Holiday Schedules feature
-
-        -   streamHandler
-
-            -   Used to ingest data from Kinesis Data Streams (KDS)
-
-    -   Also comprised of the following optional functions (created by
-        ConnectPath on-demand, not the CloudFormation template
-        referenced previously)
-
-        -   webhookHandler
-
-            -   Used to ingest data from Simple E-Mail Service (SES)
-
-    -   Does not require provisioned concurrency, which is generally
-        suitable for the volume requirements of the majority of
-        ConnectPath use cases
-
--   Amazon Simple Storage Service (S3)
-
-    -   Mandatory, Created by CloudFormation
-
-    -   No quotas are explicitly required to be increased in order for
-        ConnectPath to function
-
-    -   Utilizes SSE-S3 for encryption, by default
-
-    -   Used to store:
-
-        -   Reports generated within ConnectPath
-
-        -   Attachments, if configured, from Webhook based Channel
-            Integrations
-
-    -   We recommend that you utilize your existing backup processes (whether that be lifecycle policies or AWS backup) to back up and retain data contained within this S3 bucket and the Amazon Connect Instance's S3 bucket based on your organizational needs.
-
--   Amazon DynamoDB
-
-    -   Mandatory, Created by CloudFormation
-
-    -   No quotas are explicitly required to be increased in order for
-        ConnectPath to function
-
-    -   Utilizes KMS for encryption, by default
-
-    -   Created with on-demand capacity, which is generally suitable for
-        the volume requirements of the majority of ConnectPath use cases
-
-    -   Direct create, read, update and delete operations against this
-        table are not recommended
-
-    -   We recommend that you utilize your existing backup processes (such as AWS backup) to back up and retain data contained within this table based on your organizational needs.
-
--   Amazon Simple Email Service (SES)
-
-    -   No quotas explicitly required for ConnectPath
-
-    -   Optional, Customer Configured -
-        <https://docs.connectpath.cx/emailTask/>
-
-In addition to AWS Services, the following Third Party Services are
-utilized:
-
--   Twilio, which provides STUN/TURN services utilized by Agent to Agent
-    Calling and Supervisor Monitor/Barge
-
-    -   Included as part of the core ConnectPath service
-
--   Twilio -- SMS, MMS, and/or WhatsApp Endpoints utilized by Twilio
-    Conversation APIs
-
-    -   Optional, Customer Configured) -
-        <https://docs.connectpath.cx/settings/>
-
-Security
-
-ConnectPath has completed a FTR (Foundational Technical Review) with AWS
-(<https://aws.amazon.com/partners/foundational-technical-review/>) that
-can be publicly validated by visiting our Partner Profile:
-<https://partners.amazonaws.com/partners/001E000000qK5f6IAC/CloudHesive>
-
-Further, AWS Marketplace Vendor Insights launched in December 2022 at
-AWS re:Invent (read more about it here:
-<https://aws.amazon.com/blogs/aws/aws-marketplace-vendor-insights-simplify-third-party-software-risk-assessments/>),
-with ConnectPath as one of the launch product's. This allows you, as the
-customer, to request a standard report of the security controls are in
-place with ConnectPath including CloudHesive's Annual SOC 2 Type 2
-report.
-
-There is a dedicated search filter for products in this program
-(<https://aws.amazon.com/marketplace/search?VENDOR_INSIGHTS=SECURITY_PROFILES&filters=VENDOR_INSIGHTS>)
-and it's also included in our listing
-(<https://aws.amazon.com/marketplace/seller-profile?id=8ede04c0-e9d6-45ae-a327-231729732a50>).
+ConnectPath also takes part in [AWS Marketplace Vendor Insights](https://aws.amazon.com/blogs/aws/aws-marketplace-vendor-insights-simplify-third-party-software-risk-assessments/). Through it, you can request a report on ConnectPath's security controls, including CloudHesive's annual SOC 2 Type 2 report. Start from the [AWS Marketplace listing](https://aws.amazon.com/marketplace/seller-profile?id=8ede04c0-e9d6-45ae-a327-231729732a50).

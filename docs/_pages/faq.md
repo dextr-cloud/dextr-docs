@@ -4,113 +4,122 @@ permalink: /faq/
 layout: single
 toc: true
 toc_sticky: true
-sidebar: 
+sidebar:
   nav: "docs"
 ---
 
-### Architecture
+## Getting started
 
-- ***What is the architecture of ConnectPath*** 
+### Who can use ConnectPath?
 
-ConnectPath is a serverless implementation in the same AWS Commercial Regions that Amazon Connect is available in. It makes use of many AWS services including Route 53, CloudFront, S3, API Gateway, AppSync, Lambda, DynamoDB, Cognito, SNS, SQS and SES. It is a fully elastic architecture and can scale on demand.
- 
-- ***What happens if ConnectPath is down?***
+ConnectPath is an agent desktop for Amazon Connect contact centers. You need an Amazon Connect instance.
 
-Because of our architecture we are able to take full advantage of the elasticity, resiliency and redundancy afforded by AWS.  In the highly unlikely event of a ConnectPath falure, you will still have access to the native Amazon Connect interfaces.
- 
-- ***What Browsers are supported by ConnectPath?*** 
+### How long does onboarding take?
 
-Amazon Connect uses technologies similar to SIP based Voice Over IP (VoIP) referred to as WebRTC.
- 
-- ***Does ConnectPath publish an API?***
+Allow 20 to 30 minutes. The person who does it needs access to your AWS account. See [Onboarding](/onboarding/).
 
-Yes, we currently provide APIS for User and Directory Management.
- 
-- ***Who can use ConnectPath?***
+### Which browsers are supported?
 
-ConnectPath is designed to be used as an agent desktop for Amazon Connect call centers only.  Anyone who has system admin permissions can onboard ConnectPath in less than 15 minutes by following the onboarding process elsewhere on this blog.
- 
-- ***Does ConnectPath build anything in our AWS  portal?***
+Google Chrome. See [System Requirements](/system-requirements/).
 
-During the onboarding process, ConnectPath uses a CloudFormation template to create an IAM role that has the permissions necessary to integrate with your Amazon Connect instance.  ConnectPath also generates several Lambda functions, a Dynamo DB table, Kinesis stream and S3 Bucket in your AWS Account.
+### Where is ConnectPath available?
 
-- ***Does ConnectPath use Encryption?***
+In the commercial AWS Regions where Amazon Connect is available. Call audio comes from the Region of your Amazon Connect instance. ConnectPath uses Amazon CloudFront to deliver the app quickly in other locations.
 
-ConnectPath encrypts all data at rest and in transit.
- 
-- ***Is ConnectPath available globally?***
+### Does every agent need ConnectPath?
 
-ConnectPath is globalized and available in any Regional in which AWS has released Amazon Connect.  Though media is streamed from the Region your Connect instance is built it, ConnectPath uses AWS CloudFront (CDN) to distribute static content and reduce latency globally.
- 
-- ***Does every agent need ConnectPath?***
+No. Agents who use only the Amazon Connect softphone still appear in ConnectPath, with their status and activity. Features between ConnectPath users, such as agent chat, do not work with those agents.
 
-ConnectPath works with the users that may be using the CCP.  For example if you are using a CRM with an embedded CCP, ConnectPath will still report your activities and status.  We think the feature set of ConnectPath is such that you may want to run both, but users with ConnectPath will see other agents who only use the CCP.  Some features, like agent to agent chat will not work between ConnectPath and CCP, however.
+### How do administrators sign in?
 
-- ***Where do ConnectPath metrics come from? How can I be sure that the data displayed is accurate?***
+Account settings, stack updates, and usage are in the [ConnectPath Admin portal](/admin-portal/). Everything else is in **Settings** in the ConnectPath app.
 
-ConnectPath metrics comes from Amazon Connect Historical and Real Time Metrics. Historical metrics include data about past, completed activities and perfomance of the contact center. They can be CTR-driven or Agent Activity-driven.
+## Your AWS account
 
-Real Time Metrics on the other hand consists of various agent metrics that can be used to generate reports: their status, personal information, activities and handling of contacts. For more information you can check Amazon Connect [documentation](https://docs.aws.amazon.com/connect/latest/adminguide/real-time-metrics-definitions.html).
+### What does ConnectPath create in our AWS account?
 
-- ***How long do I have to wait for the data to update in the Instance?*** 
+During onboarding, a CloudFormation template creates an IAM role that has the permissions necessary to integrate with your Amazon Connect instance. It also creates the Lambda functions, DynamoDB tables, Kinesis stream, S3 bucket, and other resources that ConnectPath uses. For the full list, see [ConnectPath Architecture](/architecture/).
 
-ConnectPath sends a request every minute. This allows the Instance to keep track and update some metrics (Queues & Routing Profiles metrics) approximately every 60 seconds.
- 
-### Support Maintenance and Software Release Protocol
- 
-- ***How do you release new versions of ConnectPath?***
+### Where are contact data and reports stored?
 
-ConnectPath is in a continual cycle of product improvement and enhancements.   Hot Fixes are pushed out as required to mitigate any issues that effect performance or operation.  Standard releases are every 5 weeks.
- 
-- ***Do All Subscribers get the same features?***
+Contact data, reports, and channel attachments are stored in DynamoDB and S3 in your own AWS account. Call recordings and transcripts stay in your Amazon Connect storage.
 
-Currently, ConnectPath is made available to all subscribers.  Subscribers do not currently have the ability to block new features.  Most features, however, are permission based and to the extent that you create and manage your own security profiles so you may be able to use permissions to control features.
- 
- 
-### Amazon Connect Call Center 
- 
-- ***Do we need to do any special configuration in Amazon Connect to use ConnectPath?***
+### Does ConnectPath use encryption?
 
-ConnectPath has a couple of features that require you to a “Invoke lambda” and/or "Set Attribute" block in your contact flow to check for holiday schedules and ad hoc closings along with configuring Kinesis streams that ConnectPath expects you to use.  
- 
-- ***Does Amazon Connect have redundancy?***
+Yes. ConnectPath encrypts data at rest and in transit.
 
-Amazon Connect has built-in redundancy in a single region and optionally supports multiple region redundancy. 
- 
-### ConnectPath Features 
-  
-- ***What email Server does ConnectPath use?***
+### What happens if ConnectPath is down?
 
- ConnectPath will work with most SMTP servers for sending E-Mail. For receiving E-Mail, Amazon SES is utilized as an SMTP gateway, but other E-Mail servers can be configured to forward to it.
- 
-- ***How often does ConnectPath Check for Email Messages?***
+You can still use the Amazon Connect softphone and admin website.
 
-ConnectPath will check the server for the account configured every 60 seconds and route the email per the configuration.  
+### Do we need to change our Amazon Connect flows?
 
-- ***How does an Agent respond to an Email Message?***
+Only for some features:
 
-ConnectPath provides an option to configure flows of Emails. When configured, any emails sent to the Instance would be shown as an Incoming contact. If accepted by the Agent, he or she will only be able see the emails.
+- [Holiday and ad hoc closures](/Implementing-Adhoc-Holiday-Closures-in-ConnectPath/) use a Lambda function block.
+- [Live Look](/update-live-look/) uses contact attributes.
 
-- ***Does ConnectPath have a wallboard?***
+Amazon Connect must also send contact records and agent events to a Kinesis stream. This is part of onboarding.
 
-Each dashboard has its own wallboard, but you can click the wallboard mode on the dashboard and expand the real time metric display to full screen for display as a wall board.
- 
-### Pricing Strategy
- 
-ConnectPath cost approximately .252 USD per user logged in hour. We offer custom pricing and custom terms for certain circumstances.  Contact us for details.
+### How do we uninstall ConnectPath?
 
-- ***Do we pay for an Admin who only logs in periodically?***
+See [Uninstall ConnectPath](/uninstall/).
 
-Yes, at the rate described above.
- 
-- ***Does ConnectPath have a reseller program?***
+## Releases and updates
 
-Yes, ConnectPath has a revenue sharing program for both referrals and resellers.  Contact us for details.
+### How often is ConnectPath updated?
 
-### Deployment Strategy
+New versions are released every 2 to 3 weeks. Urgent fixes are released when they are needed. See the [release notes](/release-notes/).
 
-When we publish to production it is done only after a published date (unless it is a hotfix).
- 
-- ***Are features permission based and can be turned off?***
+### Can we delay or block a release?
 
-Yes, all features are permission based but not all features are toggleable.
+There are two kinds of update:
+
+- **The ConnectPath app** is updated for all customers at the same time. You cannot block a release, but you can use [permissions](/Permission-Groups/) to control who sees many of the features.
+- **The stack in your AWS account** is updated separately. You can choose the time. See [Update your ConnectPath stack](/update-stack/).
+
+## Data and metrics
+
+### Where do the metrics come from?
+
+From Amazon Connect real-time and historical metrics, contact records, and agent events. For how AWS defines each metric, see the [Amazon Connect documentation](https://docs.aws.amazon.com/connect/latest/adminguide/real-time-metrics-definitions.html).
+
+## Email
+
+### Which email services can we use?
+
+To receive email, ConnectPath uses Amazon SES. Other mail systems can forward to it. To send email, you can use Amazon SES, [Microsoft 365](/Microsoft-Office-365-OAUTH/), [Google](/Configuring-Google-OAUTH-for-Outbound-E-Mail/), or an SMTP server.
+
+### How quickly do emails arrive?
+
+ConnectPath does not check a mailbox on a timer. Amazon SES passes each email to ConnectPath when it arrives, and your flow then routes it to a queue.
+
+### Can agents reply to emails?
+
+Yes. Agents can reply, reply to all, and forward. See [Engage: Email](/engage-email/).
+
+## API
+
+### Does ConnectPath have an API?
+
+Yes, for users and for the directory. See [API](/api/).
+
+## Pricing
+
+### How much does ConnectPath cost?
+
+See the [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-zdjgbrn7qdlg4/). You also pay AWS for Amazon Connect and for the resources in your account.
+
+### Do we pay for an administrator who signs in only now and then?
+
+Yes. Time spent signed in to ConnectPath counts for every user, including administrators.
+
+### Is there a reseller program?
+
+Yes. ConnectPath has a revenue sharing program for referrals and for resellers. Contact your ConnectPath representative.
+
+## Support
+
+### How do we get help?
+
+Start with [Troubleshooting](/troubleshooting/). To open a ticket, see [Support](/support/), or email [ConnectPath support](mailto:connectpathsupport@cloudhesive.com).

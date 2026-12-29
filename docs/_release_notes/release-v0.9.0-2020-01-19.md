@@ -24,15 +24,11 @@ There are a number of updates in this version that we hope you like, and some of
 
 Directory entries created in ConnectPath are now Amazon Connect quick connects. This allows agents to use them for transfer and conference destinations while on a call.
 
-[![Directory Contacts](/assets/images/transfer-directory-contacts.jpg)](/assets/images/transfer-directory-contacts.jpg)
-
 ----
 
 ### Global Directory
 
 Create directory entries that all agents can use for click-to-call, transferring and conferencing. 
-
-[![Global Contacts](/assets/images/global-contacts.jpg)](/assets/images/global-contacts.jpg)
 
 ----
 
@@ -40,15 +36,11 @@ Create directory entries that all agents can use for click-to-call, transferring
 
 The team status drawer now shows status durations alongside each team member’s current status. You can check more information about this in the [Team Status Drawer](/teamStatus/) section.
 
-[![Agent Status Duration](/assets/images/status-duration.jpg)](/assets/images/status-duration.jpg)
-
 ----
 
 ### New Activity filters
 
 Filter current activity results set by Channel (Voice, Chat, Email, SMS and Callbacks), by Queued and Connected Durations. You can check more information about this in [Activity](/activity/).
-
-[![Activity Channel](/assets/images/activity-channel.jpg)](/assets/images/activity-channel.jpg)
 
 ----
 

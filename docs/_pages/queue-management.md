@@ -1,115 +1,78 @@
 ---
+title: "Queues"
 permalink: /queue-management/
-title: "ConnectPath - Queue Management"
+layout: single
+toc: true
+toc_sticky: true
+sidebar:
+  nav: "docs"
 ---
 
-Queue Management, allows users, from a single screen, see the current
-state of their queues, agents associated with those queues (via routing
-profiles), and change, if needed, the routing profile that one or more
-agents of those queues are associated with.
+Use **Queues** to see your queues and the agents who serve them, and to move agents between queues when demand changes. Changes are made to Amazon Connect routing profiles.
 
-Before you can take advantage of the feature, you will need to do the
-following:
+## Before you start
 
-1)  Save a version, which is essentially a snapshot of the current
-    agent, routing profile and queue configuration. The purpose of
-    Saving a version is to allow you to restore the saved version in the
-    event you wish to undo a change made through the feature
+| To do this | You need |
+| --- | --- |
+| Open **Queues** and see queues and agents | The **General** permission, **View** |
+| Save or restore a version, see changes, manage skills, or move and copy agents | The **General** permission, **Edit** |
 
-2)  Define Skills and map those Skills to Agents and Queues
+Permissions are set under **Settings > Access Control > User Permissions**. See [Permission Groups](/Permission-Groups/).
 
-Save a version
+Two steps are recommended before you move anyone. Neither is required.
 
-As mentioned above, Save a version allows you to create a snapshot of
-the current agent, routing profile and queue relationships so that they
-may be reverted as a quick undo to any changes made in the feature.
-Please note that while we currently support saving a version, restoring
-that saved version is not yet available, but will be in the April 2023
-release of ConnectPath.
+- **Save a version**, so that you can undo your changes.
+- **Set up skills**, so that you can find suitable agents faster.
 
-![](./queue-management/media/image1.png)
+## Save a version
 
-Define Skills and map those Skills to Agents and Queues
+A version is a snapshot of your current agents, routing profiles, and queues.
 
-A Skill is an arbitrary tag that can be assigned to one or more agents
-and one or more skills, it has a "3 star" measure that allows you to
-indicate how important that skill is to the queue and the agent's
-proficiency in the skill.
+1. In the left navigation, open **Queues**.
+2. Choose **Save Version**.
+3. Enter a **Version title** and save.
 
-The skill is used as a filter, primarily when identifying agents who can
-handle the type of contact required by a queue, but are not a part of
-the queue, so that they may be assigned to that queue, via a routing
-profile.
+ConnectPath shows a reminder when you have no saved version. Choose **Don't show me this again** to turn it off.
 
-The filter can be accessed from either the agents or queues screens:
+## Restore a version
 
-![](./queue-management/media/image2.png)
+1. Choose **Restore Version**. The **Saved versions** list opens, with the date and time and the person who saved each version.
+2. Find the version and choose the restore icon.
 
-First, you'll define a Skill, which can be achieved by selecting
-Actions, Create skills:
+The restore runs in the background and can take a few minutes. You get an email when it finishes. Only one restore can run at a time.
 
-![](./queue-management/media/image3.png)
+To remove a version that you no longer need, choose the trash icon.
 
-After you've defined a skill, you'll assign that skill to a queue.
+## Set up skills
 
-You can accomplish that by selecting one or more skills, then Actions,
-Assign Skills. This let's you choose which skills you wish to assign and
-high how high that skill is valued within ConnectPath (for filtering
-purposes):
+A skill is a label that you give to agents and queues. ConnectPath uses skills only to filter lists on this page. They do not change how Amazon Connect routes contacts.
 
-![](./queue-management/media/image4.png)
+Each skill has a level of one to three stars. On a queue, the level shows how much of the skill is needed. On an agent, it shows how well the agent has it.
 
-After you've assigned the skill to the queue, you will then need to
-assign that skill to one or more agents. You can change to the agents
-view by clicking My Queues (Summary) and selecting Agents. The process
-of assigning skills to agents is the same as it is with Queues. While in
-the Agents view, you'll select Actions, Assign Skills. This let's you
-choose which skills you wish to assign and high how high that skill is
-supported by the selected agents, which again, is used for down
-filtering candidate agents when potentially making a change to the
-queue's staffing:
+1. Open the actions menu and choose **Manage Skills**. Add the skills that you need.
+2. Select one or more queues, open the actions menu, and choose **Assign Skills**. Choose the skills and a level for each.
+3. Use the menu at the top left to change from **Queues** to **Agents**.
+4. Select one or more agents and assign skills in the same way.
 
-![](./queue-management/media/image5.png)
+## Move or copy agents to a queue
 
-Once the preceding steps are completed, basic use of the feature follows
-the following flow:
+1. In the **Queues** view, find the queue. You can search by name or add filters.
+2. Expand the queue. The agents already on the queue are on the right. Other agents are on the left, with their routing profile, status, skills, and metrics.
+3. To move agents, choose a routing profile in **Target routing profile**.
+4. Select one or more agents on the left and drag them to the right.
+5. Drop them on **Move** or **Copy**.
 
-First you will identify the queue you wish to change agent assignments,
-which you can accomplish by optionally filtering and observing the
-metrics of the queues:
+| Action | What happens |
+| --- | --- |
+| **Move** | The agent is assigned to the routing profile in **Target routing profile**. The agent no longer uses the previous routing profile. |
+| **Copy** | The agent keeps the current queues and gets this one too. ConnectPath creates a routing profile named `<current profile>:::<queue>`, or uses it if it already exists, and assigns the agent to it. The queue is added for voice, chat, and tasks. |
 
-![](./queue-management/media/image6.png)
+Larger changes run in the background. You see a message, and get an email when they finish. Wait for one change to finish before you start another of the same kind.
 
-Once you have identified the queue, you can click the "4 arrow square"
-to drill into the details of the queue, including associated routing
-profiles and current agents (on the right), and candidate agents, based
-on skills to the left:
+### Routing profile limit
 
-![](./queue-management/media/image7.png)
+Copy can create new routing profiles, and AWS limits how many an instance can have. ConnectPath stops copying when you get within 10 of the limit. If you see *"This instance has reached the ConnectPath limit of 90 routing profiles."*, delete routing profiles that you no longer use in Amazon Connect, or use **Move** instead.
 
-Within the details screen, you will also be able to see metrics of the
-agents as well as the queues, to further refine which agents you wish to
-move and how many you wish to move based on desired impact to the queue
-the agents are being moved from, and the queue the agents are being
-moved to.
+## See what changed
 
-If you wish to assign one or more agents to a routing profile, you may
-select them, individually or in bulk, and then drag them to the
-queue/routing profile from left to right.
-
-When hovering over the queue/routing profile you will be given the
-option to "move" or "copy".
-
-Copy will move the agents to an entirely new routing profile
-(ConnectPath will create that routing profile) and assign the
-queue/agents to it.
-
-Move will utilize the existing routing profile and simply update the
-agents' current routing profile to use that one.
-
-Once completed, you'll see those moved or copied agents displayed in the
-right pane:
-
-![](./queue-management/media/image8.png)
-
-That completes the basic operations of Queue Management.
+Choose **Trail Changes** to see agents who were moved or copied, and where they went. Choose **7 Days** or **30 Days**, or set a **Date range**.

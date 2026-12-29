@@ -23,7 +23,7 @@ nav: "docs"
 
 Introducing SwarmControl, a new page where supervisors can monitor AI voice and chat agent conversations as they happen, alongside a view-only list of contacts handled by human agents. Administrators can turn it on from Settings and choose who has access with new permissions.
 
-To see more, visit [SwarmControl for supervisors](https://connectpath.cx/platform/supervisors/swarmcontrol/).
+To see more, visit [SwarmControl for supervisors](https://connectpath.cx/platform/supervisors/swarmcontrol/). To set it up, see [SwarmControl](/swarmcontrol/).
 
 ---
 
@@ -48,7 +48,7 @@ Activity Search can now return more records per search.
 
 ### Updated deprecation notice for legacy reports and search
 
-Updated the deprecation notice for Legacy Historical Reports and Legacy Activity Search to reflect revised dates.
+Updated the deprecation notice for Legacy Historical Reports and Legacy Activity Search to reflect revised dates. Both will be removed in the first release in January 2027.
 
 ---
 

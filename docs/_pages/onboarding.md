@@ -1,144 +1,137 @@
 ---
 title: "Onboarding"
 permalink: /onboarding/
+redirect_from:
+  - /setup-guide/
+  - /migration/
 layout: single
 toc: true
 toc_sticky: true
-sidebar: 
+sidebar:
   nav: "docs"
 ---
 
-### AWS Marketplace
+Onboarding connects one Amazon Connect instance to ConnectPath. You subscribe in AWS Marketplace, create a ConnectPath account, then follow a five-step wizard in the ConnectPath Admin portal. Allow 20 to 30 minutes. You move between the Admin portal and the AWS console.
 
-You can discover ConnectPath now since it is available in all regions via the AWS Marketplace. We offer
-subscription (Pay-as-you-go) and contract (Fixed price) products.
+Repeat the wizard for each instance. You sign up only once.
 
-[![AWS Marketplace](/assets/images/Onboarding/discover.jpg)](/assets/images/Onboarding/discover.jpg)
+## Before you start
 
-#### Subscription
+Make sure that you have:
 
-From AWS Marketplace, you can start your subscription process by clicking ***View Purchase Options***.
+- Permission to deploy CloudFormation stacks in the AWS Region of your Amazon Connect instance. The stack creates IAM roles, so you also need permission to create those.
+- Permission to use **Log in for emergency access** on the instance in the Amazon Connect console.
+- Permission to change **Application integration** and **Data streaming** on the instance.
+- An instance alias of **31 characters or fewer**. AWS does not let you rename an alias. If yours is longer, use another instance or contact [ConnectPath support](mailto:connectpathsupport@cloudhesive.com).
+- A browser that allows pop-ups from `https://go.connectpath.cx`. See [System Requirements](/system-requirements/).
 
-[![AWS Subscription](/assets/images/Onboarding/subscription.jpg)](/assets/images/Onboarding/subscription.jpg)
+## Subscribe and create your account
 
-#### Set up your account
+1. Open the [ConnectPath listing in AWS Marketplace](https://aws.amazon.com/marketplace/pp/B088NHJ9H5) and subscribe. AWS then sends you to the ConnectPath sign-up page.
+2. Check the product shown under **Tier**. You cannot change it here.
+3. Enter your **AWS Account Number** (12 digits).
+4. Enter a **Notification email**. Check it carefully. ConnectPath sends account and deployment notices to it. Until your account is connected to AWS, it can also receive sign-in codes.
+5. Accept the EULA and TOS, then choose **Sign Up**.
+6. Choose **Start onboarding**.
 
-After subscribing, you will be redirected to ConnectPath Admin portal, where you'll set up your account. 
+A free trial lasts **14 days**, counted from the day you finish onboarding.
 
-[![ConnectPath Account](/assets/images/Onboarding/setAccount.jpg)](/assets/images/Onboarding/setAccount.jpg)
+If you leave before you finish, sign in to the Admin portal again with an [email code](/admin-portal/#sign-in-with-an-email-code). To add another instance later, [sign in to the Admin portal](/admin-portal/) and choose **Add instance** on the **Instances** page.
 
-After your subscription to ConnectPath and setting up your account, you'll be redirected to the Onboarding portal in order to claim your instance.
+## Step 1: Verify your Connect instance
 
-{% include figure image_path="/assets/images/dextrLoginOnboarding.gif" alt="Onboarding Portal"%}
+1. In the [Amazon Connect console](https://console.aws.amazon.com/connect/), open your instance.
+2. Under **Application integration**, add `https://go.connectpath.cx` as an approved origin.
+3. Under **Overview**, copy the **Access URL**.
+4. Choose **Log in for emergency access**. This signs you in to the instance as an administrator. Stay signed in, in the same browser.
+5. In the wizard, select your **Subscription**.
+6. Paste the Access URL into **Instance access URL**. It looks like `https://your-alias.my.connect.aws`.
+7. Choose **Verify instance & continue**.
 
-Note that for the addition of subsequent instances, you may use the same username and password previously setup to access the ConnectPath Instance Admin Portal (separate from the ConnectPath Portal) and if those instances are in the same AWS account, you may skip the preceding three steps.
+If the instance is registered under another ConnectPath subscription, the wizard asks whether to replace it. Replacing moves the instance, its settings and its usage to your subscription. You then prove that you own it in step 2.
 
-----
+## Step 2: Grant ConnectPath access
 
-### Onboarding
+This step creates a CloudFormation stack named `dextr-<alias>` in your AWS account.
 
-The Onboarding process consists of 5 steps, and the first 3 steps have an ***Explainer video*** that you can watch for guidance.
+1. Choose **Open CloudFormation**. AWS opens in a new tab with the stack details filled in.
+2. Review the stack, acknowledge the IAM notice, and choose **Create stack**.
+3. Wait for the status **CREATE_COMPLETE**. This usually takes 5 to 15 minutes.
+4. Return to the wizard and choose **Check stack status**.
+5. When **Stack complete**, **IAM role registered** and **Role assumable** are all checked, choose **Stack ready — continue**.
 
-#### Step 1. Verify Ownership
+Going back in the wizard does not delete the stack.
 
-Verify ownership requires you to add ***Application integration origin***  and ***Login into Connect as Root Administrator***. Remember to also whitelist https://go.connectpath.cx to allow incoming popups.
+### If the wizard says the stack already exists
 
-[![Verify Ownership](/assets/images/Onboarding/verifyOwnership.jpg)](/assets/images/Onboarding/verifyOwnership.jpg)
+When you replace a registration, the wizard asks you to tag the existing stack instead of creating one. The tag proves that you can update the stack. It does not change the stack's resources.
 
-#### Step 1.1 - Application integration
+1. Open the `dextr-<alias>` stack in CloudFormation and choose **Update**.
+2. Keep the current template and the current parameters.
+3. On the options page, add a tag. The key is `connectpath-claim`. The value is the code shown in the wizard.
+4. Acknowledge the IAM notice and submit the update.
+5. Return to the wizard. It checks for the tag every 15 seconds.
 
-You require an ***Approved origin*** in Amazon Connect. Through the Amazon Web Service console:
+### What the stack creates
 
-- Go to Amazon Connect and click the name of your instance.
-[![Clicking Instance](/assets/images/Onboarding/clickingInstance.jpg)](/assets/images/Onboarding/clickingInstance.jpg)
+| Resource | Used for |
+| --- | --- |
+| IAM role | Used by ConnectPath to work in your AWS account |
+| DynamoDB tables | ConnectPath data for this instance |
+| Lambda functions | Stream processing, closure schedules and background work |
+| S3 bucket | Files such as reports, exports and email content |
+| Kinesis stream | Contact records, agent events and contact events |
+| EventBridge rule | Sends Amazon Connect contact events to ConnectPath, for Live Look and Live Lens |
 
-- Go to the **Application Integration** tab and click ***Add origin***. Input **https://go.connectpath.cx** and add it.
+AWS bills you for these resources. For the full list, see [ConnectPath Architecture](/architecture/).
 
-[![Application Integration](/assets/images/Onboarding/app-integration.png)](/assets/images/Onboarding/app-integration.png)
-   
-----
-#### Step 1.2 - Login into Amazon Connect as Root Administrator
+> **Do not create the EventBridge rule yourself.** Earlier versions of our setup guide asked for this. The stack now creates it. If your instance was set up a long time ago, [update the stack](/update-stack/) instead.
 
-- In the Overview tab, click ***Log in for emergency access***.
+## Step 3: Turn on data streaming
 
-[![Login As Administrator](/assets/images/Onboarding/connect-login.png)](/assets/images/Onboarding/connect-login.png)
+The wizard shows the name of the stream that the stack created: `dextr-<alias>-connectStream`.
 
-----
-- This will bring you to the **Amazon Connect Dashboard**. If you still haven't claimed a number remember to do so in the **Claim Phone Number** section, where you'll need to select a country, type and phone number. This allows you to set Data Streaming later.
+1. In the Amazon Connect console, open your instance and choose **Data streaming**.
+2. Select **Enable data streaming**.
+3. Under **Contact records**, choose **Kinesis stream** and select the stream.
+4. Under **Agent events**, select the same stream. ConnectPath needs both.
+5. Choose **Save**.
+6. In the wizard, select the checkbox that confirms both settings, then choose **I've enabled streaming — continue**.
 
-[![Claim Phone Number](/assets/images/Onboarding/administrator-first-login.png)](/assets/images/Onboarding/administrator-first-login.png)
-----
+If the stream is not in the list, check that the stack reached **CREATE_COMPLETE**, then use the refresh button on the AWS page.
 
-- After adding ***Application origin*** and being logged as ***Root Administrator*** , type the Login URL of your connect instance and click the Verify button, granting you the ***Verified*** status which allows you to proceed to the next step.
+If the instance already streams to another Kinesis stream that you need to keep, read [Use an existing Kinesis stream](/kinesis/) before you change it.
 
-[![Login URL](/assets/images/Onboarding/amazonConnectLoginUrl.jpg)](/assets/images/Onboarding/amazonConnectLoginUrl.jpg)
+## Step 4: Company and preferences
 
-----
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Notification email** | Yes | Receives account and deployment notices. This entry cannot be used to sign in. |
+| **First name**, **Last name**, **Phone** | No | |
+| **Company name** | Yes | Shown to your agents and on invoices |
+| **Company address** | No | |
+| **Agent sign-in** | Yes | **Local (Cognito)**: usernames and passwords managed in ConnectPath. **SAML**: agents sign in through your identity provider. |
+| **SAML login URL** | With SAML | The link that your identity provider gives agents to start sign-in |
+| **Timezone** | Yes | Used for schedules and reports |
+| **Geolocation tracking** | No | When on, agents' browsers ask for their location at sign-in. ConnectPath stores it with usage records. |
 
-#### Step 2. Grant Access
+Choose **Save preferences & continue**.
 
-The second step is granting access by deploying support resources. 
+## Step 5: Review and finish
 
-[![Grant Access](/assets/images/Onboarding/grantAccess.jpg)](/assets/images/Onboarding/grantAccesss.jpg)
+1. Check the summary. Choose **Edit** to go back to a step.
+2. Choose **Finish onboarding**, then confirm.
 
-- Click **Deploy Resources**.
-- You'll be redirected to AWS console to create a stack. Create it by scrolling down, check ***I acknowledge that AWS CloudFormation might create IAM resources with custom names*** and click ***Create stack***.
+You cannot undo this from the wizard. To start again for the same instance, contact ConnectPath support.
 
-{% include figure image_path="/assets/images/deploy-resources.gif" alt="Deploy Resources"%}
+ConnectPath then checks the stack and the role, and reads your Amazon Connect configuration. The instance appears on the **Instances** page.
 
-- After waiting a few moments the option to **Validate** will be unlocked. Click to proceed and get the **Deployed** status.
+## After onboarding
 
-[![Grant Access](/assets/images/Onboarding/deployed.jpg)](/assets/images/Onboarding/deployed.jpg)
+1. On the **Instances** page, choose **Open** next to the instance, and sign in. See [Login](/login/). The address for your agents is `https://go.connectpath.cx/<alias>`.
+2. Make a test call. Then open **Settings > Addons > Integrations / Extensions** and check that the **Amazon Connect Event Streams** card shows recent events.
+3. In the Admin portal, open **Account Profile** and add the people who should [receive notices](/admin-portal/#account-profile).
+4. Choose [when stack updates install](/update-stack/).
+5. Set up what your team needs: [users](/users/), [notifications](/notification/), [Live Look](/update-live-look/) and [closures](/Implementing-Adhoc-Holiday-Closures-in-ConnectPath/).
 
-####  Step 3. Data Streaming
-
-In this step you can export Contact Tracer Records (CTRs) and Agent Events to perform analysis on your data. You can do so by enabling data streaming in the **Data Streaming** tab in Amazon Connect for both CTR and Agent Events. From Amazon Connect:
-
-- Click Data Streaming TAB.
-- Check **Enable Data Streaming**.
-- Mark **Kinesis Stream**.
-- In the dropdown choose: "dextr-yourInstanceAlias-connectStream" both for Contact Trace Records and Agent Events.
-- Click **Save**.
-
-The connection will be set automatically as soon as you start making calls and interacting with other Agents (e.g. Agent chat). 
-
-[![Kinesis Stream](/assets/images/Onboarding/dataStreaming.jpg)](/assets/images/Onboarding/dataStreaming.jpg)
-
-----
-
-#### Step 4. Info & Preferences
-
-In this step you're required to fill 5 obligatory fields in order to proceed to the next step. These are:
-
-- Choose a product tier (if you want to select 30 day Free trial, Dextr Voice Only or Dextr OmniChannel plan).
-- Write the name of your Company.
-- Write the Login URL.
-- Choose a Timezone.
-- Choose directory (If Local or SAML).
-
-You also have the option to set Track Usage location.
-
-[![Info&Preference](/assets/images/Onboarding/info&preferences.jpg)](/assets/images/Onboarding/info&preferences.jpg)
-
-----
-
-#### Step 5 - Review and Confirm
-
-- You'll be shown a summary of all the data that was chosen in the Onboarding process. You can always go back to a previous step to confirm and change the data you chose in Step 4. 
-
-[![Summary](/assets/images/Onboarding/reviewConfirm.jpg)](/assets/images/Onboarding/reviewConfirm.jpg)
-
-----
-After this, you can click the **Finish** button and you'll be redirected to the dashboard. Click Login, which will redirect you to the Login URL of your company and then click **Secure Login** . 
-
-[![Secure Login](/assets/images/Onboarding/onboarder.jpg)](/assets/images/Onboarding/onboarder.jpg)
-
-And That's it! You have now logged in as the Instance Admin and can start using ConnectPath.
-
-[![Instance Admin Login](/assets/images/Onboarding/IA-login.jpg)](/assets/images/Onboarding/IA-login.jpg)
-
-<style>
-   h4 {
-      font-size: 18px;
-   }
-</style>
+From now on, sign in to the Admin portal [with your AWS account](/admin-portal/#sign-in-with-your-aws-account). Email codes stop working once your account is connected.

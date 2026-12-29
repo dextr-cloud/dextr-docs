@@ -1,79 +1,41 @@
 ---
-title: "Use an existing Kinesis Stream"
+title: "Use an Existing Kinesis Stream"
 permalink: /kinesis/
 layout: single
 toc: true
 toc_sticky: true
-sidebar: 
+sidebar:
   nav: "docs"
 ---
 
-If you already have a Kinesis Stream for your Amazon Connect instance, you may wish to keep that in place. In this section you will learn how to use your existing kinesis stream to feed ConnectPath its required data.
+ConnectPath reads contact records and agent events from Amazon Kinesis Data Streams. By default it uses the stream that your ConnectPath stack creates, named `dextr-<alias>-connectStream`.
 
-### Section 1 - Amazon Connect
+If your Amazon Connect instance already sends this data to a stream of your own, you can keep that stream. Your ConnectPath stack connects to it.
 
-#### 1.1 Click on your Instance Alias
+## Before you start
 
-[![Instance Alias](/assets/images/dextr-instance-alias.jpg)](/assets/images/dextr-instance-alias.jpg)
+- The stream must be a **Kinesis data stream**. ConnectPath cannot read from an Amazon Data Firehose stream.
+- The stream must be in the same AWS account and Region as your Amazon Connect instance.
+- You need access to the AWS console and to the [ConnectPath Admin portal](/admin-portal/).
 
-----
+## Set up the stream
 
-#### 1.2 Click on Data Streaming
+1. In the AWS console, open Amazon Connect and select your instance.
+2. Open **Data streaming**.
+3. Check that streaming is on, and that **Contact records** and **Agent events** each use a Kinesis stream. They can use the same stream or two different ones.
+4. In the Admin portal, open the instance and choose the **Upgrade/Install** tab.
+5. Choose **Update Stack**. The update looks up the streams that Amazon Connect uses and connects them to ConnectPath.
 
+**Update Stack** is shown only when a newer stack version is available. If it is not shown, contact [ConnectPath support](mailto:connectpathsupport@cloudhesive.com) and ask to have your streams connected.
 
-[![Data Streaming](/assets/images/data-streaming.jpg)](/assets/images/data-streaming.jpg)
+Do not add a Kinesis trigger to a ConnectPath Lambda function by hand. A trigger that you add is not part of the stack, so stack updates do not manage it.
 
-#### 1.3 Note the name of your existing kinesis stream(s)
+## Check that it works
 
-[![Kinesis Stream](/assets/images/kinesis-stream.jpg)](/assets/images/kinesis-stream.jpg)
+1. In ConnectPath, go to **Settings > Addons > Integrations / Extensions**.
+2. Find the **Amazon Connect Event Streams** card.
+3. Make a test phone call and stay on the line until it connects.
 
-----
+Within a minute, **CTR**, **Agent**, and **Contact** should each show the time of a recent event.
 
-### Section 2 - Lambda
-
-#### 2.1 Search Lambda for ctrStreamHandler
-
-[![Stream Handler](/assets/images/ctrStreamHandler.jpg)](/assets/images/ctrStreamHandler.jpg)
-
-----
-
-#### 2.2 Click on dextr-"your-instance-id"-ctrStreamHandler.
-
-[![Instance Alias Handler](/assets/images/stream-instance-alias-handler.jpg)](/assets/images/stream-instance-alias-handler.jpg)
-
-----
-
-#### 2.3 Click on + Add trigger.
-
-[![Add trigger](/assets/images/add-trigger.jpg)](/assets/images/add-trigger.jpg)
-
-----
-
-#### 2.4 Click on Kinesis
-
-[![Kinesis Trigger](/assets/images/kinesis-trigger.jpg)](/assets/images/kinesis-trigger.jpg)
-
-----
-
-#### 2.5 Select your existing kinesis stream
-
-[![Kinesis Configuration](/assets/images/kinesis-configuration.jpg)](/assets/images/kinesis-configuration.jpg)
-
-----
-
-#### 2.6 Change batch size to "5" and click Add
-
-[![Batch size](/assets/images/batch-size.jpg)](/assets/images/batch-size.jpg)
-
-----
-
-
-<style>
-   h4 {
-      font-size: 18px;
-   }
-</style>
-
-
-
-
+If you change the stream in Amazon Connect later, the stack must be updated again.

@@ -12,9 +12,10 @@ The Amazon Connect Endpoint Test Utility checks whether an agent's browser, audi
 
 ## Run the test
 
-1. In ConnectPath, open **Support** from the left-hand panel.
-2. Find **Amazon Connect Endpoint Test Utility** and start the test. It opens in a new tab.
-3. Allow microphone access if the browser asks for it.
+1. In ConnectPath, open the user menu in the sidebar and choose **Help & support**.
+2. Choose **Go to Diagnostics**.
+3. Under **Amazon Connect Endpoint Test Utility**, choose **Go to test utility**. It opens in a new tab.
+4. Allow microphone access if the browser asks for it.
 
 Run the test on the affected agent's computer, on the network they normally use. Results from another computer or network may not show the problem.
 
@@ -53,6 +54,6 @@ If the network is set up correctly and the check still fails for everyone, look 
 
 ## If the problem continues
 
-Download the test results from the utility as a JSON file and include them when you report the issue. The [Troubleshooting](/troubleshooting/) page lists the other details to collect, and [ConnectPath Log Generation](/ConnectPath-Log-Generation/) explains how to capture logs.
+Download the test results from the utility as a JSON file and attach them to your [support ticket](/support/#support-tickets). The [Troubleshooting](/troubleshooting/) page lists the other details to collect, and [ConnectPath Log Generation](/ConnectPath-Log-Generation/) explains how to capture logs.
 
 For more about the utility, see the AWS page [Validate connectivity with the Endpoint Test Utility](https://docs.aws.amazon.com/connect/latest/adminguide/check-connectivity-tool.html).

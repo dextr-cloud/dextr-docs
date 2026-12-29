@@ -22,8 +22,6 @@ Fill out the `Name`, `Report Period` input fields, and click on the `Run report 
 
 You can also **Schedule** the release of reports (by day, week, month) and set up the delivery of these by sending a notification to an Email.
 
-[![Schedule Report](/assets/images/Reports/schedule-report.jpg)](/assets/images/Reports/schedule-report.jpg)
-
 ### Report Dashboard
 
 At the top side of the page you can see different details (`Timezone`, `Report time period`) and both a `Download` and `Close` button. The report also displays a summary table with general metrics: `All`, `Handled`, `Abandoned`, `Total Time Queued`, `ASA`, `AACW`, `AHT`,  `Total Time Talking`, `Holds`, `Total Time on Hold`, `Longest Hold`, `Avg. Abandon Time` and `Missed`. 
@@ -42,8 +40,6 @@ By clicking the download button you get the excel file which depicts in greater 
 
 [![Download Report](/assets/images/Reports/download-report.jpg)](/assets/images/Reports/download-report.jpg)
 
-
-[![Excel file](/assets/images/Reports/excel-file.jpg)](/assets/images/Reports/excel-file.jpg)
 
 <style>
    h4 {

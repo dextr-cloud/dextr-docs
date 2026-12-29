@@ -18,7 +18,7 @@ native Amazon Connect features may be displayed/interacted with).
 The users screen looks like the following and can be accessed off of the
 main menu:
 
-![](./Permission-Groups/media/image1.png)
+![Users page in ConnectPath](./Permission-Groups/media/image1.png)
 
 Users that are created in Connect but not ConnectPath (e.g. users that
 have not logged into ConnectPath and ConnectPath instances in which the
@@ -27,7 +27,7 @@ to a defined Permission Group. On new instances this is the admin
 permission group (one of two default permission groups: admin and
 agent), to facilitate initial setup of the ConnectPath instance:
 
-![](./Permission-Groups/media/image2.png)
+![Permission groups list with the two default groups and a custom group](./Permission-Groups/media/image2.png)
 
 In the above screenshot you can see the two default groups as well as a
 custom group. The Admin group is the default that all new users get, in
@@ -51,7 +51,7 @@ removes access to manage permissions.
 Specific permission definitions within each Permissions Group may be
 found below:
 
-![](./Permission-Groups/media/image3.png)
+![Permission group form with the name, description and general options](./Permission-Groups/media/image3.png)
 
 Name -- Name of the group
 
@@ -83,7 +83,7 @@ Create -- Item may be created
 
 Remove -- Item may be removed
 
-![](./Permission-Groups/media/image4.png)
+![Routing and Communication and Presence permissions](./Permission-Groups/media/image4.png)
 
 Routing
 
@@ -108,7 +108,7 @@ outbound call
 
 Toggle Recording -- Controls state of recording while in an active call
 
-![](./Permission-Groups/media/image5.png)
+![Users and Permissions and Activity permissions](./Permission-Groups/media/image5.png)
 
 Users and Permissions
 
@@ -141,7 +141,7 @@ user, based on the user's routing profile
 
 None -- Provides no access to Activity Search
 
-![](./Permission-Groups/media/image6.png)
+![Quality/Analytics permissions](./Permission-Groups/media/image6.png)
 
 Quality/Analytics
 

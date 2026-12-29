@@ -1,0 +1,19 @@
+# Docs addresses that the ConnectPath app links to.
+# The link check fails if one of these stops working. When you rename a page,
+# keep the old address in the new page's redirect_from list.
+/
+/activity/#search
+/alternate-email-sender
+/api/
+/best-practices/
+/endpoint-test-troubleshooting/
+/endpoint-test-troubleshooting/#browser-and-device-checks
+/faq/
+/Historical-Reports-V2/
+/outbound-sms
+/proactive-outbound-engagement/
+/release-notes/
+/smartscripts
+/swarmcontrol/
+/system-requirements/
+/troubleshooting/

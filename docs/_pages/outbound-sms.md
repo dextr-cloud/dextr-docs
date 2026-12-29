@@ -30,7 +30,7 @@ message. This creates a new conversation, which follows the same rules
 as SMS/MMS messages received from Twilio, e.g. it is pinned to the agent
 until the agent ends the conversation:
 
-![](./outbound-sms/media/image1.png)
+![New Message window for choosing who to text, with the SMS button at the bottom of the Tasks tab](./outbound-sms/media/image1.png)
 
 Setup Twilio Webhook in ConnectPath
 
@@ -44,25 +44,19 @@ creating your Twilio Webhook.
 On the first screen, give it a name and description, and set the type to
 SMS and Provider to Twilio:
 
-![](./outbound-sms/media/image2.png)
+![New Webhook step 1, with type Sms and provider Twilio](./outbound-sms/media/image2.png)
 
 Click Next and enter the Account SID, API Key (both values are the same)
-and API Secret, which can be found on the Twilio Project's dashboard:
+and API Secret, which can be found on the Twilio Project's dashboard.
 
-![](./outbound-sms/media/image3.png)
-
-Click Next:
-
-![](./outbound-sms/media/image4.png)
+Click Next.
 
 Finally, select a Contact Flow, Sample inbound flow (first contact
 experience), is an out of the box Contact Flow designed to work with
 Tasks, and can be used or modeled to customize your own Contact Flow,
 enter the default SMS/MMS phone number to use when originating SMS/MMS
 messages from ConnectPath (e.164 format without the leading +), and then
-messages for Initial and Final Responses:
-
-![](./outbound-sms/media/image5.png)
+messages for Initial and Final Responses.
 
 Once done, click Update.
 
@@ -78,36 +72,26 @@ here.
 
 On your Twilio Project's dashboard, note the Account SID and Auth Token
 -- you'll need to provide this information when you setup the Twilio
-Webhook in ConnectPath:
-
-![](./outbound-sms/media/image3.png)
+Webhook in ConnectPath.
 
 Under Phone Numbers, then Buy a number, find a number that suits your
-needs (Country, criteria, etc.) that supports SMS and MMS:
+needs (Country, criteria, etc.) that supports SMS and MMS.
 
-![](./outbound-sms/media/image6.png)
-
-Under Messaging, then Services, click Create Messaging Service. Upon
-doing so, you will be presented with the following screen:
-
-![](./outbound-sms/media/image7.png)
+Under Messaging, then Services, click Create Messaging Service.
 
 Name your messaging service and then select "Engage in a discussion" as
 the Messaging Service use case. After that, click Create Messaging
 Service, then Add Senders, and you will be presented with the following
 screen:
 
-![](./outbound-sms/media/image8.png)
+![Twilio Add Senders window with Phone Number as the sender type](./outbound-sms/media/image8.png)
 
-Select Phone Number, then Continue, and you will be presented with the
-following screen:
-
-![](./outbound-sms/media/image9.png)
+Select Phone Number, then Continue.
 
 Select the phone number you acquired in a prior step, click Add Phone
 Numbers, then click Set up integration:
 
-![](./outbound-sms/media/image10.png)
+![Twilio integration step with Send a webhook selected and the Request URL and Fallback URL fields](./outbound-sms/media/image10.png)
 
 Select the radio button "Send a webhook" and enter the URL provided in
 the ConnectPath Twilio Webhook Screen (more details are under the "Setup
@@ -116,7 +100,7 @@ Twilio Webhook in ConnectPath"
 step) in the Request URL and Fallback URL fields. Once done click Add
 Compliance Info and you will be presented with the following screen:
 
-![](./outbound-sms/media/image11.png)
+![Twilio compliance step with the US A2P 10DLC registration status](./outbound-sms/media/image11.png)
 
 Finally, click Complete Messaging Service Setup.
 
@@ -135,13 +119,13 @@ In the Amazon Connect Console, go to Contact Flows and then Click Create
 contact flow, the default type of Contact Flow is sufficient and there
 is no need to select one of the other options present:
 
-![](./outbound-sms/media/image12.png)
+![Create contact flow menu in Amazon Connect](./outbound-sms/media/image12.png)
 
 In the new Contact Flow screen, select Import, and then select the file
 downloaded from [HERE](./outbound-sms/assign-to-agent)
 
-![](./outbound-sms/media/image13.png)
-![](./outbound-sms/media/image14.png)
+![Import option in the menu next to Save in the flow editor](./outbound-sms/media/image13.png)
+![Assign to Agent flow: Set working queue, then Transfer to queue, with errors going to Disconnect](./outbound-sms/media/image14.png)
 
 Finally, select Save and Publish, setting the name or noting the name of
 the Contact Flow
@@ -159,7 +143,7 @@ Under Settings, Instance Details, set the Outbound messages toggle to
 Yes and select the Contact Flow previously created (default name is
 "Assign to Agent"):
 
-![](./outbound-sms/media/image15.png)
+![Instance Details with Outbound messages turned on and the Contact Flow list](./outbound-sms/media/image15.png)
 
 Upon selecting the Contact Flow, the preference should be saved
 automatically, and no additional steps are required to enable the

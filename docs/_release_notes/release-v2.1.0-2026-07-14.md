@@ -15,7 +15,7 @@ nav: "docs"
 
 ## ConnectPath Release Notes, July 2026
 
-We will be deploying release 2.1 on July 15th at 5am EDT. The release will be available in the beta environment ([https://beta.connectpath.cx](https://beta.connectpath.cx)) starting on July 7th (some items may not be available until the 8th). As always, we highly recommend and appreciate it if you could have some users take production calls from the Beta environment to ensure there are no issues prior to the release.
+Release 2.1 was deployed on July 15th.
 
 Included in this release are the following items:
 
@@ -35,15 +35,6 @@ With Live Lens you can enable the Real Time Contact Lens Summarization, which wi
 
 
 ## Features
-
----
-
-
-
-### ~~Add a feature in which the dashboard filters are now multi-select drop downs~~
-
-~~CS0018976, CS0011950, CS0028640, CS0032270
-The dashboard filters are now multi-select drop downs that allow you to select multiple items that you would like to view in the dashboard (instead of the one or all options previously available).~~
 
 ---
 

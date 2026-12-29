@@ -25,8 +25,6 @@ There are a number of updates in this version that we hope you like, and some of
 
 The Agent Availability widget has been expanded to include each agent's contact metrics for the day. You can see more details in [ConnectPath Home dashboard](/home/#agent-perfomance)
 
-[![Agent Perfomance](/assets/images/perfomance-expanded.jpg)](/assets/images/perfomance-expanded.jpg)
-
 ----
 
 ### ConnectPath Launches in London and Singapore

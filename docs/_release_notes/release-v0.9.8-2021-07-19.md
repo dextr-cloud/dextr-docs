@@ -25,8 +25,6 @@ highlights include:
 
 Introducing a new look and feel. While improving the agent’s experience and supervisors’ insights, we have made it easier to stay on top of your dynamic customer journey.
 
-[![New dashboard](/assets/images/Release-notes/0.9.8/improved-dashboard.jpg)](/assets/images/Release-notes/0.9.8/improved-dashboard.jpg)
-
 ----
 
 ### Amazon Connect Tasks based Omni-Channel
@@ -40,8 +38,6 @@ ConnectPath’s Omni-Channel offering is now tightly coupled with the Amazon Con
 
 While browsing other tabs or working in other applications, ConnectPath will notify you when something requires your attention.
 
-[![OS Notification](/assets/images/Release-notes/0.9.8/OS-notification.jpg)](/assets/images/Release-notes/0.9.8/OS-notification.jpg)
-
 ### Disposition reporting
 
 New Historical reporting around Dispositions and time of day.
@@ -52,20 +48,14 @@ New Historical reporting around Dispositions and time of day.
 
 Allow agent’s to start and stop recording during an active call. Like all features within ConnectPath, this is permission based and at the discretion of your admins.
 
-[![Start/Stop Recording](/assets/images/Release-notes/0.9.8/recording.jpg)](/assets/images/Release-notes/0.9.8/recording.jpg)
-
 ### Change caller ID per call
 
 Agent’s now have the ability to change their outbound caller ID on a call by call basis.
-
-[![Change Outbound](/assets/images/Release-notes/0.9.8/change-outbound.jpg)](/assets/images/Release-notes/0.9.8/change-outbound.jpg)
 
 
 ### Click-to-call Chrome Extension
 
 While browsing other websites, you can now easily click phone numbers to make outbound calls from ConnectPath or Amazon Connect CCP, by installing **Connect Companion** from the Chrome extension store.
-
-[![Connect Companion](/assets/images/Release-notes/0.9.8/connect-companion.jpg)](/assets/images/Release-notes/0.9.8/connect-companion.jpg)
 
 ### Perfomance improvements
 

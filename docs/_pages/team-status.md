@@ -4,99 +4,83 @@ permalink: /teamStatus/
 layout: single
 toc: true
 toc_sticky: true
-sidebar: 
+sidebar:
   nav: "docs"
 ---
 
-This is a ConnectPath component that can be displayed in every ConnectPath TAB. It shows you other agents assigned to your queue or routing profile. 
+The Team Status drawer shows your team members and what they are doing. Use it to chat, call a colleague, ask for help or, as a supervisor, help an agent. It is on the right side of most ConnectPath pages. It is hidden on the Settings and Support pages.
 
-### Right click menu
+Choose the people icon on the right edge to open the drawer. Choose the **X** to close it.
 
-You can right click each agent to engage either in chat, a call, or add them as favorites.
+## Permissions
 
-#### Favorites
+An administrator sets these in **Settings > Access Control > User Permissions**.
 
-By clicking this option you add agents as Favorites. This will put them on the top side of the Team Status. If an agent is already favorited, you can Unfavorite them any time. 
+| Permission | Section | Allows |
+| --- | --- | --- |
+| **Team Status**: Enable | **Communication and Presence** | See the drawer |
+| **Team Status**: Edit | **Communication and Presence** | Change another person's status |
+| **Raise Hand**: Enable | **Communication and Presence** | Ask for help |
+| **Raise Hand**: View | **Communication and Presence** | See who needs help, and get an alert |
+| **Silent Monitor**: Enable | **Communication and Presence** | Monitor a contact |
+| **Recent activity** | **Dashboard** | See the **Recent Activity** tab |
 
-[![Team Status Favorites](/assets/images/Team-Status-Drawer/ts-favorites.jpg)](/assets/images/Team-Status-Drawer/ts-favorites.jpg)
+## Find a person
 
-----
+The **Team** tab groups people:
 
-#### Call (Peer to Peer call)
+- **Help Needed**: people who asked for help.
+- **Favorites**: people you marked as favorites.
+- **Recent**: people you chatted with recently.
 
-You're able to call agents who are online (either Available or in a custom status provided by the Instance Admin). These calls redirect you to the conversation UI and are recorded in ***My Perfomance** in the Recent Activity/Internal (Peer) tab.
+To find someone else, enter their name in **Search**. The icons at the top of the drawer do the following:
 
-[![Agent Call](/assets/images/Team-Status-Drawer/agent-call.jpg)](/assets/images/Team-Status-Drawer/agent-call.jpg)
+| Icon | What it does |
+| --- | --- |
+| People (**Show all users**) | Lists everyone |
+| Eye (**Hide offline users** or **Show online users**) | Hides or shows people who are offline |
+| Hand (**Ask for help**) | Raises your hand |
 
-----
+Each person has a status and the time they have been in it. During a contact, you see the channel, the customer's number or address, and the queue.
 
-#### Chat (Agent to Agent Chat)
+## Right-click menu
 
-This option redirects you to the Chat UI. Here you will be able to communicate with other agents by sending and receiving messages.
+Right-click a person to see what you can do. **Call** and **Change Status** work only for people who are signed in to ConnectPath.
 
-[![Agent Chat](/assets/images/Team-Status-Drawer/agent-chat.jpg)](/assets/images/Team-Status-Drawer/agent-chat.jpg)
+| Option | What it does |
+| --- | --- |
+| **Favorite** or **Unfavorite** | Adds the person to **Favorites**, or removes them. |
+| **Call** | Starts a call between the two of you in ConnectPath. |
+| **Chat** | Opens a chat with the person. You can also select their name. |
+| **Lower hand** | Clears their request for help. |
+| **Change Status** | Sets their status. You cannot change it while they are on a contact. |
+| **Silent Monitor** or **Silent Monitor/Barge** | Lets you listen to their contact, and join it if you have permission. |
+| **Whisper Coach** | Lets you talk to the agent on a call. The customer cannot hear you. |
 
-----
+The monitoring options appear only while the person is on a contact. For the setup, see [Monitor and Barge In on Contacts](/Enabling-Silent-Monitoring/).
 
-#### Change Agent Status
+## Ask for help
 
-As a supervisor, you're also able to change an agent status by clicking the option in the right click menu.
+1. Choose the hand icon (**Ask for help**). You move to **Help Needed** for everyone who can see that group. They also hear a sound and get a notification.
+2. When you no longer need help, choose the icon again (**Stop asking for help**).
 
-[![Change Agent Status](/assets/images/Team-Status-Drawer/change-status2.jpg)](/assets/images/Team-Status-Drawer/change-status2.jpg)
+A supervisor can also right-click your name and choose **Lower hand**.
 
-#### Silent Monitor and Whisper Coach
+For browser notifications, see [Incoming Contact Alerts and Ringtones](/notification/).
 
-When an agent is on call and you see the **Connected** status in the Team Drawer, after a right click you have the option to either Silent Monitor or Whisper Coach.
+## Microsoft Teams
 
-- ***Silent Monitor*** allows you to silently hear the call between the agent and the contact.
-- ***Whisper Coach*** allows you to whisper/speak with the agent without the contact being able to hear you. 
+If your organization uses the [Microsoft Teams integration](/Microsoft-Teams-Integration/), the drawer asks you to sign in to Teams. After that, Teams users appear in the list with a Teams icon. Right-click one to call their phone number or read their Teams status message.
 
-[![Silent monitor](/assets/images/Team-Status-Drawer/silent-monitor.jpg)](/assets/images/Team-Status-Drawer/silent-monitor.jpg)
+## Recent Activity
 
-----
-### Hide Offline / Show all Agents
+The **Recent Activity** tab has two parts.
 
-You have the option to hide offline agents or to display all of them by clicking the corresponding button.
+**My performance** shows how many contacts you handled and missed, and your total talk time.
 
-[![Hide Agents](/assets/images/Team-Status-Drawer/hide-agents.jpg)](/assets/images/Team-Status-Drawer/hide-agents.jpg)
+- **External (ACD)** counts contacts with customers.
+- **Internal (Peer)** counts calls with colleagues.
 
-----
+**Recent Activity** lists the contacts. For external contacts, use the phone, email, SMS and chat icons to filter. Select a contact to open its details, if you have access to [Activity](/activity/). You cannot open missed contacts.
 
-### Team Status Durations
-
-ConnectPath is currently able to show the duration of each agent status. Your Team Status will update whenever an Agent changes status.
-
-[![Team Status Durations](/assets/images/Team-Status-Drawer/agent-status-duration.jpg)](/assets/images/Team-Status-Drawer/agent-status-duration.jpg)
-
-----
-
-### Search Input
-
-At the top of the Status Drawer, you also have a **Search** input to help you find an agent by name.
-
-[![Team Status Search](/assets/images/Team-Status-Drawer/ts-search.jpg)](/assets/images/Team-Status-Drawer/ts-search.jpg)
-
-### Recent Activity
-
-This tab includes your general perfomance through the day and displays your activity.
-
-#### My Perfomance
-
-This shows your perfomance. It displays the amount of ACD (Automatic Call Distributor) and Peer to Peer (Agent to Agent) calls you've had during the day. How many you've handled, missed, and the total talk time.
-
-[![My Perfomance ](/assets/images/Team-Status-Drawer/my-perfomance.jpg)](/assets/images/Team-Status-Drawer/my-perfomance.jpg)
-
-#### Recent Activity
-
-This lists all your activity through the day as records. You'll see Inbound, Outbound and Missed calls. Everytime you make a call or receive one, this will be updated. It also takes into account Email and SMS, and you can filter your activity with the below buttons.
-
-[![Recent Activity](/assets/images/Team-Status-Drawer/recent-activity.jpg)](/assets/images/Team-Status-Drawer/recent-activity.jpg)
-
-
-----
-
-<style>
-    h4 {
-      font-size: 18px;
-    }
-</style>
+To choose whether the list covers the last 24 hours or starts at midnight, set **Recent activity period** in [My Preferences](/my-preferences/).
